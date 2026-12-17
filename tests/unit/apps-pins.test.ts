@@ -79,14 +79,34 @@ describe('captureEnv', () => {
     expect(env.PATH).toBe('/bin');
   });
 
-  it('drops every proxy the shell sets, whatever its case, so only the env file\'s apply', () => {
+  const proxies = (env: NodeJS.ProcessEnv) =>
+    Object.fromEntries(Object.entries(env).filter(([k]) => /_proxy$/i.test(k)));
+  const DEAD = {
+    HTTP_PROXY: DEAD_PROXY, HTTPS_PROXY: DEAD_PROXY, ALL_PROXY: DEAD_PROXY, NO_PROXY: '127.0.0.1,localhost',
+  };
+
+  it('drops every proxy the shell sets, whatever its case, leaving only the dead proxy', () => {
     const env = captureEnv(
       { PATH: '/bin', https_proxy: 'http://real:3128', HTTPS_PROXY: 'http://real:3128', http_proxy: 'x', no_proxy: '*', NO_PROXY: '*', ALL_PROXY: 'x' },
       { HTTPS_PROXY: DEAD_PROXY, NO_PROXY: '127.0.0.1,localhost' },
     );
-    expect(Object.keys(env).filter((k) => /_proxy$/i.test(k)).sort()).toEqual(['HTTPS_PROXY', 'NO_PROXY']);
-    expect(env.HTTPS_PROXY).toBe(DEAD_PROXY);
-    expect(env.NO_PROXY).toBe('127.0.0.1,localhost');
+    expect(proxies(env)).toEqual(DEAD);
+  });
+
+  it('sets the dead proxy even when the env file has no proxy lines (an older setup run)', () => {
+    const env = captureEnv({ PATH: '/bin', HTTPS_PROXY: 'http://real:3128' }, { DEBUG: '1' });
+    expect(proxies(env)).toEqual(DEAD);
+    expect(env.DEBUG).toBe('1');
+  });
+
+  it('ignores a proxy in the env file, so the dead proxy cannot be overridden', () => {
+    const env = captureEnv({ PATH: '/bin' }, { https_proxy: 'http://real:3128', NO_PROXY: '*' });
+    expect(proxies(env)).toEqual(DEAD);
+  });
+
+  it('still lets 127.0.0.1 and localhost through, for sync and sign-in between the apps', () => {
+    const noProxy = captureEnv({}, {}).NO_PROXY!.split(',');
+    expect(noProxy).toEqual(expect.arrayContaining(['127.0.0.1', 'localhost']));
   });
 });
 

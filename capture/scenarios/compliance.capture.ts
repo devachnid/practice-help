@@ -31,7 +31,7 @@ const FORM = 760;
 const SOPHIE = 'Sophie Brennan';
 const GRACE = 'Grace Tanaka';
 const NURSES = ['Lead Nurse', 'Practice Nurse'];
-// A fictional NMC PIN: the right shape, but X is not a letter the NMC uses there.
+// A made-up NMC PIN, not anyone's real number.
 const PIN = '00X0000X';
 
 /** Jo in Practice HR's admin, the menu closed so the forms get the width. */

@@ -55,8 +55,9 @@ export function checkPins(opts: { appsJson?: string; workDir?: string } = {}): v
  *  and the app has no switch to read saved pages instead. So both apps get a
  *  proxy that is not there (port 9 on this machine refuses at once): any
  *  outside request fails as "could not be read" before it leaves, while the two
- *  apps still reach each other on 127.0.0.1. captureEnv drops the proxy
- *  variables of the shell the run starts from, so these are the only ones. */
+ *  apps still reach each other on 127.0.0.1. captureEnv drops every other
+ *  proxy variable (from the shell or the env file) and sets these last, so they
+ *  apply even with an env file written before they existed. */
 export const DEAD_PROXY = 'http://127.0.0.1:9';
 export const NO_OUTSIDE_NETWORK = [
   `HTTP_PROXY=${DEAD_PROXY}`,
@@ -107,14 +108,20 @@ export function captureEnv(base: NodeJS.ProcessEnv, fileEnv: Record<string, stri
   const env: NodeJS.ProcessEnv = { ...base };
   for (const k of REMOVED) delete env[k];
   // Python reads http_proxy before HTTP_PROXY: drop every proxy variable the
-  // shell has, so only NO_OUTSIDE_NETWORK (from the env file) applies.
+  // shell has, so only NO_OUTSIDE_NETWORK (set last, below) applies.
   for (const k of Object.keys(env)) if (/_proxy$/i.test(k)) delete env[k];
   for (const k of Object.keys(env)) if (k.startsWith('VAPID_')) env[k] = '';
   for (const k of BLANKED) env[k] = '';
   env.VAPID_PRIVATE_KEY_FILE = '';
   env.VAPID_PUBLIC_KEY = '';
   env.VAPID_SUBJECT = '';
-  return { ...env, ...fileEnv };
+  const out: NodeJS.ProcessEnv = { ...env, ...fileEnv };
+  for (const k of Object.keys(out)) if (/_proxy$/i.test(k)) delete out[k];
+  for (const line of NO_OUTSIDE_NETWORK) {
+    const i = line.indexOf('=');
+    out[line.slice(0, i)] = line.slice(i + 1);
+  }
+  return out;
 }
 
 export function appEnv(app: string): NodeJS.ProcessEnv {
