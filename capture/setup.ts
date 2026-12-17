@@ -96,8 +96,11 @@ async function main() {
   console.log(hrSeed);
   manageOk('practice-hr', ['shell', '-c', [
     'from accounts.models import User',
-    `n = User.objects.filter(email__in=["staff+morgan.ellis@example.org", "staff+jo.whitaker@example.org"]).update(is_hr_admin=True, is_staff=True)`,
-    'assert n == 2, n',
+    'users = list(User.objects.filter(email__in=["staff+morgan.ellis@example.org", "staff+jo.whitaker@example.org"]))',
+    'assert len(users) == 2, users',
+    'for u in users:',
+    '    u.is_hr_admin = True',
+    '    u.save()',
   ].join('\n')]);
 
   log('Shift Central: migrate, hr_sync from the local Practice HR, seed');

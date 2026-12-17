@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
+import { connect } from 'node:net';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, openSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,10 +60,35 @@ export function readEnvFile(file: string): Record<string, string> {
   return out;
 }
 
+/** Variables that could make an app send mail or push, blanked or removed so
+ *  "nothing is ever sent" does not depend on the shell the run starts from. */
+const BLANKED = ['EMAIL_HOST', 'EMAIL_HOST_USER', 'EMAIL_HOST_PASSWORD'];
+const REMOVED = ['EMAIL_PORT', 'EMAIL_USE_TLS', 'DEFAULT_FROM_EMAIL'];
+
+export function captureEnv(base: NodeJS.ProcessEnv, fileEnv: Record<string, string>): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...base };
+  for (const k of REMOVED) delete env[k];
+  for (const k of Object.keys(env)) if (k.startsWith('VAPID_')) env[k] = '';
+  for (const k of BLANKED) env[k] = '';
+  env.VAPID_PRIVATE_KEY_FILE = '';
+  env.VAPID_PUBLIC_KEY = '';
+  env.VAPID_SUBJECT = '';
+  return { ...env, ...fileEnv };
+}
+
 export function appEnv(app: string): NodeJS.ProcessEnv {
   const p = paths(app);
   if (!existsSync(p.env)) throw new Error(`${app} is not set up: run capture:setup`);
-  return { ...process.env, ...readEnvFile(p.env) };
+  return captureEnv(process.env, readEnvFile(p.env));
+}
+
+/** True when something is already listening on 127.0.0.1:<port>. */
+export function portInUse(port: number, host = '127.0.0.1'): Promise<boolean> {
+  return new Promise((resolve) => {
+    const s = connect({ port, host });
+    s.once('connect', () => { s.destroy(); resolve(true); });
+    s.once('error', () => resolve(false));
+  });
 }
 
 /** Runs `manage.py <args>` for an app with its capture env. */
@@ -95,7 +121,10 @@ async function waitForLogin(port: number, app: string, timeoutMs = 60_000) {
 export async function startApp(app: string): Promise<void> {
   const pin = readPins()[app];
   const p = paths(app);
-  if (existsSync(p.pid)) await stopApp(app);
+  await stopApp(app); // an earlier run of ours
+  if (await portInUse(pin.port)) {
+    throw new Error(`Port ${pin.port} is already in use by something that is not this capture's ${app}. Stop it, then try again.`);
+  }
   const log = openSync(p.log, 'w');
   const child = spawn(p.python, ['manage.py', 'runserver', `127.0.0.1:${pin.port}`, '--noreload'], {
     cwd: p.checkout,
@@ -105,7 +134,12 @@ export async function startApp(app: string): Promise<void> {
   });
   child.unref();
   writeFileSync(p.pid, String(child.pid));
-  await waitForLogin(pin.port, app);
+  try {
+    await waitForLogin(pin.port, app);
+  } catch (e) {
+    await stopApp(app);
+    throw e;
+  }
 }
 
 export async function stopApp(app: string): Promise<void> {
@@ -136,7 +170,12 @@ const anchorClock = () => writeFileSync(ANCHOR_FILE, String(Date.now() / 1000));
 export async function startApps(): Promise<void> {
   checkPins();
   anchorClock();
-  await Promise.all(APP_NAMES.map(startApp));
+  const results = await Promise.allSettled(APP_NAMES.map(startApp));
+  const failed = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
+  if (failed) {
+    await stopApps();
+    throw failed.reason;
+  }
 }
 
 export async function stopApps(): Promise<void> {

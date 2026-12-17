@@ -3,7 +3,8 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkPins } from '../../capture/apps';
+import { createServer } from 'node:net';
+import { checkPins, captureEnv, portInUse } from '../../capture/apps';
 
 const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.org', ...args], { cwd, encoding: 'utf8' }).trim();
@@ -58,5 +59,34 @@ describe('checkPins', () => {
     const hr = makeApp('practice-hr');
     writePins({ 'practice-hr': hr.second, 'shift-central': hr.second });
     expect(() => checkPins({ appsJson, workDir })).toThrowError(/shift-central.*run capture:setup/);
+  });
+});
+
+describe('captureEnv', () => {
+  it('blanks mail and push settings even when the shell sets them', () => {
+    const env = captureEnv(
+      { PATH: '/bin', EMAIL_HOST: 'smtp.real', EMAIL_HOST_USER: 'u', EMAIL_HOST_PASSWORD: 'p', EMAIL_PORT: '25', VAPID_PRIVATE_KEY_FILE: '/k', VAPID_PUBLIC_KEY: 'x', VAPID_SUBJECT: 'mailto:a' },
+      { DEBUG: '1' },
+    );
+    expect(env.EMAIL_HOST).toBe('');
+    expect(env.EMAIL_HOST_USER).toBe('');
+    expect(env.EMAIL_HOST_PASSWORD).toBe('');
+    expect(env.EMAIL_PORT).toBeUndefined();
+    expect(env.VAPID_PRIVATE_KEY_FILE).toBe('');
+    expect(env.VAPID_PUBLIC_KEY).toBe('');
+    expect(env.VAPID_SUBJECT).toBe('');
+    expect(env.DEBUG).toBe('1');
+    expect(env.PATH).toBe('/bin');
+  });
+});
+
+describe('portInUse', () => {
+  it('sees a listener and a free port', async () => {
+    const server = createServer().listen(0, '127.0.0.1');
+    await new Promise((r) => server.once('listening', r));
+    const { port } = server.address() as { port: number };
+    expect(await portInUse(port)).toBe(true);
+    await new Promise((r) => server.close(r));
+    expect(await portInUse(port)).toBe(false);
   });
 });
