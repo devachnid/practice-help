@@ -6,6 +6,7 @@ import {
   ANCHOR_FILE, APP_NAMES, APPS_JSON, SNAPSHOT_DIR, WORK_DIR,
   envLines, manage, paths, readPins, startApp, stopApp, type AppName, type Pins,
 } from './apps';
+import { TIDY_RULES, tidyScript } from './tidy';
 
 const repin = process.argv.includes('--repin');
 const EMAIL_BASE = 'staff@example.org';
@@ -100,6 +101,11 @@ async function main() {
   }
   const scSeed = manageOk('shift-central', ['seed_demo', '--email-base', EMAIL_BASE, '--yes-this-is-staging']);
   console.log(scSeed);
+
+  log('Tidy the demo text (see capture/tidy.ts)');
+  for (const app of APP_NAMES) {
+    console.log(`${app}: ${lastLine(manageOk(app, ['shell', '-c', tidyScript(TIDY_RULES[app])]))} rows changed`);
+  }
 
   log('Snapshot');
   rmSync(SNAPSHOT_DIR, { recursive: true, force: true });
