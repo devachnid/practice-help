@@ -1,6 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const BANNER = 'Draft: not yet approved. Do not rely on this page.';
+
+// Titles of the Pagefind results for a query, run in the browser against the build's own index.
+async function searchTitles(page: Page, query: string): Promise<string[]> {
+  return page.evaluate(async (q) => {
+    const pagefind = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+    const { results } = await pagefind.search(q);
+    return Promise.all(results.map(async (r: { data: () => Promise<{ meta: { title: string } }> }) => (await r.data()).meta.title));
+  }, query);
+}
 
 // The "default" project runs against the build without drafts; the "drafts" project against SHOW_DRAFTS=1.
 test.describe('default build', () => {
@@ -25,9 +34,13 @@ test.describe('default build', () => {
     await expect(page.getByText(BANNER)).toHaveCount(0);
   });
 
-  test('fixtures never appear in the sidebar', async ({ page }) => {
+  test('sidebar and search have the published task but not the draft', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('nav[aria-label="Main"]').getByText('Published task')).toHaveCount(0);
+    const nav = page.locator('nav[aria-label="Main"]');
+    await expect(nav.locator('a', { hasText: 'Published task' })).toHaveCount(1);
+    await expect(nav.locator('a', { hasText: 'Draft task' })).toHaveCount(0);
+    expect(await searchTitles(page, 'task')).toEqual(expect.arrayContaining(['Published task']));
+    expect(await searchTitles(page, 'task')).not.toContain('Draft task');
   });
 });
 
@@ -38,6 +51,14 @@ test.describe('drafts build', () => {
     const res = await page.goto('/_fixtures/draft-task/');
     expect(res?.status()).toBe(200);
     await expect(page.getByText(BANNER)).toBeVisible();
+  });
+
+  test('sidebar and search have both tasks', async ({ page }) => {
+    await page.goto('/');
+    const nav = page.locator('nav[aria-label="Main"]');
+    await expect(nav.locator('a', { hasText: 'Published task' })).toHaveCount(1);
+    await expect(nav.locator('a', { hasText: 'Draft task' })).toHaveCount(1);
+    expect(await searchTitles(page, 'task')).toEqual(expect.arrayContaining(['Published task', 'Draft task']));
   });
 
   test('role page lists both tasks', async ({ page }) => {
