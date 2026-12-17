@@ -15,6 +15,13 @@ const ERROR_WORDS = 400;
 
 const inDir = (p: string, dir: string) => `/${p.replace(/\\/g, '/')}`.includes(`/${dir}/`);
 
+/** The home page and the role pages: navigation, generated from approved pages, never drafts. */
+const isNavigation = (p: string) => /^(index\.mdx?|roles\/[^/]+\.mdx?)$/.test(p.replace(/\\/g, '/'));
+
+/** `reviewed: <date>, <name>`, as the README's approval steps write it. */
+const REVIEWED = /^\d{4}-\d{2}-\d{2}, \S.*$/;
+const IN_SHORT_SENTENCES = 3;
+
 /** Value of a JSX attribute written as name="x", name='x' or name={"x"}; undefined when absent. */
 function attr(tag: string, name: string): string | undefined {
   const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|\\{\\s*(?:"([^"]*)"|'([^']*)'|\`([^\`]*)\`)\\s*\\})`).exec(tag);
@@ -46,11 +53,23 @@ export function lintPage(file: string, source: string, captures: Set<string>): F
     else if (!Array.isArray(data.roles) || data.roles.length === 0) add('error', 'task-needs-roles', 'A task page must list at least one role in roles.');
   }
 
-  if (inDir(file, 'rules')) {
-    const sources: string[] = Array.isArray(data.sources) ? data.sources.map(String) : [];
-    if (sources.length === 0) add('error', 'rule-needs-sources', 'A rules page must list its sources.');
-    if (sources.some((s) => UNDER_REVIEW.includes(s)) && !/<UnderReview\b/.test(content)) {
-      add('error', 'under-review', `Sources include ${sources.filter((s) => UNDER_REVIEW.includes(s)).join(', ')}: add <UnderReview />.`);
+  const sources: string[] = Array.isArray(data.sources) ? data.sources.map(String) : [];
+  if (inDir(file, 'rules') && sources.length === 0) add('error', 'rule-needs-sources', 'A rules page must list its sources.');
+  // Any page, in any folder, that cites a question still with the adviser carries the note.
+  if (sources.some((s) => UNDER_REVIEW.includes(s)) && !/<UnderReview\b/.test(content)) {
+    add('error', 'under-review', `Sources include ${sources.filter((s) => UNDER_REVIEW.includes(s)).join(', ')}: add <UnderReview />.`);
+  }
+
+  // Every content page is either a draft or approved, with the reviewed line.
+  if (!isNavigation(file)) {
+    const draft = data.draft === true;
+    const reviewed = data.reviewed;
+    if (!draft && reviewed === undefined) {
+      add('error', 'draft-or-reviewed', 'A page needs draft: true, or (once approved) reviewed: <date>, <name>.');
+    } else if (draft && reviewed !== undefined) {
+      add('error', 'draft-or-reviewed', 'A page cannot be a draft and reviewed: remove draft: true when it is approved.');
+    } else if (reviewed !== undefined && !(typeof reviewed === 'string' && REVIEWED.test(reviewed))) {
+      add('error', 'draft-or-reviewed', 'Write reviewed as <date>, <name>, for example: reviewed: 2027-03-10, A. Manager');
     }
   }
 
@@ -72,10 +91,19 @@ export function lintPage(file: string, source: string, captures: Set<string>): F
   }
 
   const text = prose(content);
-  if (inDir(file, 'how-to')) {
+  // The spec's how-to limit applies to every task page (how-to/ and getting-started/).
+  if (inDir(file, 'how-to') || data.kind === 'task') {
     const n = wordCount(text);
     if (n > ERROR_WORDS) add('error', 'length', `${n} words of prose; limit is ${ERROR_WORDS}.`);
     else if (n > WARN_WORDS) add('warning', 'length', `${n} words of prose; aim for ${WARN_WORDS} or fewer.`);
+  }
+
+  // A rules page opens with "In short": two or three sentences (spec, Page anatomy).
+  if (inDir(file, 'rules')) {
+    const inShort = /^## In short\s*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/m.exec(prose(content.replace(/<UnderReview\b[\s\S]*?<\/UnderReview>/g, ' ')));
+    const sentences = inShort ? inShort[1].split(/[.!?](?:\s|$)/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length : 0;
+    if (!inShort) add('error', 'in-short', 'A rules page starts with an "## In short" section.');
+    else if (sentences > IN_SHORT_SENTENCES) add('error', 'in-short', `"In short" has ${sentences} sentences; keep it to ${IN_SHORT_SENTENCES}.`);
   }
 
   const lower = text.toLowerCase();

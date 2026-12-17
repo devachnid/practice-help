@@ -105,18 +105,19 @@ const BLANKED = ['EMAIL_HOST', 'EMAIL_HOST_USER', 'EMAIL_HOST_PASSWORD'];
 const REMOVED = ['EMAIL_PORT', 'EMAIL_USE_TLS', 'DEFAULT_FROM_EMAIL'];
 
 export function captureEnv(base: NodeJS.ProcessEnv, fileEnv: Record<string, string>): NodeJS.ProcessEnv {
-  const env: NodeJS.ProcessEnv = { ...base };
-  for (const k of REMOVED) delete env[k];
+  // The shell's variables, then the app's env file, then the blanks: the blanks go last, after the merge
+  // (as NO_OUTSIDE_NETWORK does), so neither the shell nor a line in capture/.work/<app>.env can switch
+  // mail or push back on.
+  const out: NodeJS.ProcessEnv = { ...base, ...fileEnv };
+  for (const k of REMOVED) delete out[k];
   // Python reads http_proxy before HTTP_PROXY: drop every proxy variable the
-  // shell has, so only NO_OUTSIDE_NETWORK (set last, below) applies.
-  for (const k of Object.keys(env)) if (/_proxy$/i.test(k)) delete env[k];
-  for (const k of Object.keys(env)) if (k.startsWith('VAPID_')) env[k] = '';
-  for (const k of BLANKED) env[k] = '';
-  env.VAPID_PRIVATE_KEY_FILE = '';
-  env.VAPID_PUBLIC_KEY = '';
-  env.VAPID_SUBJECT = '';
-  const out: NodeJS.ProcessEnv = { ...env, ...fileEnv };
+  // shell or the file has, so only NO_OUTSIDE_NETWORK (set last, below) applies.
   for (const k of Object.keys(out)) if (/_proxy$/i.test(k)) delete out[k];
+  for (const k of Object.keys(out)) if (k.startsWith('VAPID_')) out[k] = '';
+  for (const k of BLANKED) out[k] = '';
+  out.VAPID_PRIVATE_KEY_FILE = '';
+  out.VAPID_PUBLIC_KEY = '';
+  out.VAPID_SUBJECT = '';
   for (const line of NO_OUTSIDE_NETWORK) {
     const i = line.indexOf('=');
     out[line.slice(0, i)] = line.slice(i + 1);

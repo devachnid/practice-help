@@ -63,7 +63,7 @@ describe('contextOptions', () => {
   it('phone keeps the iPhone 13 viewport and agent', () => {
     const c = contextOptions({ phone: true });
     expect(c.viewport).toEqual({ width: 390, height: 664 });
-    expect(c.userAgent).toMatch(/iPhone/);
+    expect('userAgent' in c ? c.userAgent : undefined).toMatch(/iPhone/);
   });
   it('video is 1280x800 on desktop and the phone viewport on a phone', () => {
     expect(contextOptions({ video: true }).recordVideo?.size).toEqual({ width: 1280, height: 800 });

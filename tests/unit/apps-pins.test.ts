@@ -79,6 +79,32 @@ describe('captureEnv', () => {
     expect(env.PATH).toBe('/bin');
   });
 
+  it('blanks mail and push settings even when the app env file sets them (finding I6)', () => {
+    const env = captureEnv(
+      { PATH: '/bin' },
+      {
+        DEBUG: '1',
+        EMAIL_HOST: 'smtp.real',
+        EMAIL_HOST_PASSWORD: 'p',
+        EMAIL_PORT: '587',
+        DEFAULT_FROM_EMAIL: 'a@b',
+        VAPID_PRIVATE_KEY_FILE: '/keys/vapid.pem',
+        VAPID_PUBLIC_KEY: 'BExample',
+        VAPID_SUBJECT: 'mailto:a@b',
+        VAPID_EXTRA: 'x',
+      },
+    );
+    expect(env.EMAIL_HOST).toBe('');
+    expect(env.EMAIL_HOST_PASSWORD).toBe('');
+    expect(env.EMAIL_PORT).toBeUndefined();
+    expect(env.DEFAULT_FROM_EMAIL).toBeUndefined();
+    expect(env.VAPID_PRIVATE_KEY_FILE).toBe('');
+    expect(env.VAPID_PUBLIC_KEY).toBe('');
+    expect(env.VAPID_SUBJECT).toBe('');
+    expect(env.VAPID_EXTRA).toBe('');
+    expect(env.DEBUG).toBe('1');
+  });
+
   const proxies = (env: NodeJS.ProcessEnv) =>
     Object.fromEntries(Object.entries(env).filter(([k]) => /_proxy$/i.test(k)));
   const DEAD = {

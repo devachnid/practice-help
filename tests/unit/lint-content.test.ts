@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { captureNames, lintPage } from '../../scripts/lint-content';
 
 const caps = new Set(['leave/request']);
+// Pages are drafts unless a test says otherwise (the draft-or-reviewed rule).
 const fm = (data: Record<string, string>) =>
-  `---\n${Object.entries(data)
+  `---\n${Object.entries({ draft: 'true', ...data })
+    .filter(([, v]) => v !== '')
     .map(([k, v]) => `${k}: ${v}`)
     .join('\n')}\n---\n`;
 const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
@@ -41,7 +43,7 @@ describe('lintPage', () => {
       expect(rules(f)).toContain('error:rule-needs-sources');
     });
     it('passes with sources', () => {
-      expect(lintPage('rules/a.mdx', ruleFm('[Q-05]') + '\nBody.\n', caps)).toEqual([]);
+      expect(lintPage('rules/a.mdx', ruleFm('[Q-05]') + '\n## In short\n\nBody.\n', caps)).toEqual([]);
     });
   });
 
@@ -52,8 +54,13 @@ describe('lintPage', () => {
         expect(rules(f)).toContain('error:under-review');
       });
     }
+    it('applies outside rules/ too (finding M6a)', () => {
+      const f = lintPage('how-to/payroll/a.mdx', fm({ title: 'T', kind: 'task', roles: '[employee]', sources: '[Q-02]' }) + '\nBody.\n', caps);
+      expect(rules(f)).toEqual(['error:under-review']);
+      expect(lintPage('how-it-works/a.mdx', fm({ title: 'C', sources: '[Q-13]' }) + '\n<UnderReview topic="Q-13">x</UnderReview>\n', caps)).toEqual([]);
+    });
     it('passes with <UnderReview>', () => {
-      const f = lintPage('rules/a.mdx', ruleFm('[Q-01]') + '\n<UnderReview />\n\nBody.\n', caps);
+      const f = lintPage('rules/a.mdx', ruleFm('[Q-01]') + '\n<UnderReview />\n\n## In short\n\nBody.\n', caps);
       expect(f).toEqual([]);
     });
   });
@@ -112,8 +119,43 @@ describe('lintPage', () => {
       const src = taskFm + `\n# ${words(301)}\n`;
       expect(rules(lintPage('how-to/a.mdx', src, caps))).toEqual(['warning:length']);
     });
-    it('does not apply outside how-to', () => {
-      expect(lintPage('rules/a.mdx', ruleFm('[Q-05]') + `\n${words(500)}\n`, caps)).toEqual([]);
+    it('does not apply to rules or concept pages', () => {
+      expect(lintPage('rules/a.mdx', ruleFm('[Q-05]') + `\n## In short\n\nOne.\n\n${words(500)}\n`, caps)).toEqual([]);
+      expect(lintPage('how-it-works/a.mdx', fm({ title: 'C', kind: 'concept' }) + `\n${words(500)}\n`, caps)).toEqual([]);
+    });
+    it('applies to task pages outside how-to, such as getting-started (finding M6c)', () => {
+      expect(rules(lintPage('getting-started/a.mdx', taskFm + `\n${words(401)}\n`, caps))).toEqual(['error:length']);
+    });
+  });
+
+  describe('in-short', () => {
+    it('errors on a rules page without In short', () => {
+      expect(rules(lintPage('rules/a.mdx', ruleFm('[Q-05]') + '\n## Example\n\nText.\n', caps))).toEqual(['error:in-short']);
+    });
+    it('errors on more than three sentences', () => {
+      const src = ruleFm('[Q-05]') + '\n## In short\n\nOne. Two. Three. Four.\n\n## A worked example\n\nMore. Text. Here. Now.\n';
+      expect(rules(lintPage('rules/a.mdx', src, caps))).toEqual(['error:in-short']);
+    });
+    it('passes three sentences and ignores the under-review note', () => {
+      const src = ruleFm('[Q-05]') + '\n## In short\n\nOne. Two. Three.\n\n<UnderReview topic="Q-03">Checked. By the adviser.</UnderReview>\n';
+      expect(lintPage('rules/a.mdx', src, caps)).toEqual([]);
+    });
+  });
+
+  describe('draft-or-reviewed (finding M6b)', () => {
+    it('errors on a page with neither draft nor reviewed', () => {
+      expect(rules(lintPage('glossary.mdx', fm({ title: 'G', draft: '' }) + '\nText.\n', caps))).toEqual(['error:draft-or-reviewed']);
+    });
+    it('passes an approved page with its reviewed line', () => {
+      expect(lintPage('glossary.mdx', fm({ title: 'G', draft: '', reviewed: '2027-03-10, A. Manager' }) + '\nText.\n', caps)).toEqual([]);
+    });
+    it('errors on a reviewed line without a name, or on a page that is both', () => {
+      expect(rules(lintPage('glossary.mdx', fm({ title: 'G', draft: '', reviewed: '2027-03-10' }) + '\nText.\n', caps))).toEqual(['error:draft-or-reviewed']);
+      expect(rules(lintPage('glossary.mdx', fm({ title: 'G', reviewed: '2027-03-10, A. Manager' }) + '\nText.\n', caps))).toEqual(['error:draft-or-reviewed']);
+    });
+    it('exempts the home page and the role pages', () => {
+      expect(lintPage('index.mdx', fm({ title: 'H', draft: '' }) + '\nText.\n', caps)).toEqual([]);
+      expect(lintPage('roles/employee.mdx', fm({ title: 'E', draft: '' }) + '\nText.\n', caps)).toEqual([]);
     });
   });
 

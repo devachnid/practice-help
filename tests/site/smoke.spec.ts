@@ -35,6 +35,8 @@ test.describe('Content Security Policy', () => {
 });
 
 const ROLES = ['employee', 'line-manager', 'hr-manager', 'practice-manager'];
+// Passed into the page as a value, so TypeScript does not try to resolve the site's own module.
+const PAGEFIND = '/pagefind/pagefind.js';
 
 test('favicon is served', async ({ request }) => {
   const res = await request.get('/favicon.svg');
@@ -73,10 +75,10 @@ test.describe('with drafts shown', () => {
 
   test('a search for "leave" finds pages', async ({ page }) => {
     await page.goto('/');
-    const count = await page.evaluate(async () => {
-      const pagefind = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+    const count = await page.evaluate(async (url) => {
+      const pagefind = await import(/* @vite-ignore */ url);
       return (await pagefind.search('leave')).results.length;
-    });
+    }, PAGEFIND);
     expect(count).toBeGreaterThan(0);
   });
 
