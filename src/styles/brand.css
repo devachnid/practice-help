@@ -1,0 +1,72 @@
+/* Brand for Practice Help. Colours and font follow the practice apps front door
+   (practice-apps/public/styles.css): ink #06283D, navy #013856, link #1570A6,
+   rule #C9D6DC. White on link blue is 5.4:1; link blue on white is 5.4:1;
+   #7CC0EA on the dark ground #06141F is 9:1. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Latin Extended carries the Welsh w and y with circumflex. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --sl-font: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+  --brand-navy: #013856;
+  --brand-teal: #096E5E;
+  --brand-green: #3D7D3B;
+  --brand-blue: #1570A6;
+}
+
+/* Dark theme (Starlight's default). */
+:root {
+  --sl-color-white: #EEF4F6;
+  --sl-color-gray-1: #D5E1E7;
+  --sl-color-gray-2: #BFD0D8;
+  --sl-color-gray-3: #A9BCC6;
+  --sl-color-gray-4: #7A92A0;
+  --sl-color-gray-5: #3A5565;
+  --sl-color-gray-6: #24404F;
+  --sl-color-gray-7: #12293A;
+  --sl-color-black: #06141F;
+
+  --sl-color-accent-low: #0E2C42;
+  --sl-color-accent: #1570A6;
+  --sl-color-accent-high: #7CC0EA;
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #06283D;
+  --sl-color-gray-1: #1D3D50;
+  --sl-color-gray-2: #2B4B5D;
+  --sl-color-gray-3: #3D5566;
+  --sl-color-gray-4: #5B7080;
+  --sl-color-gray-5: #8097A5;
+  --sl-color-gray-6: #C9D6DC;
+  --sl-color-gray-7: #E8EFF2;
+  --sl-color-black: #FFFFFF;
+
+  --sl-color-accent-low: #DCEBF4;
+  --sl-color-accent: #1570A6;
+  --sl-color-accent-high: #013856;
+}
+
+/* The logo is dark navy artwork; give it a light backing on the dark theme. */
+:root:not([data-theme='light']) .site-title img {
+  background: #FFFFFF;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+}
