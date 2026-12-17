@@ -3,8 +3,8 @@ import { randomBytes } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  ANCHOR_FILE, APP_NAMES, APPS_JSON, CAPTURE_DIR, CAPTURE_NOW, SNAPSHOT_DIR, WORK_DIR,
-  manage, paths, readPins, startApp, stopApp,
+  ANCHOR_FILE, APP_NAMES, APPS_JSON, SNAPSHOT_DIR, WORK_DIR,
+  envLines, manage, paths, readPins, startApp, stopApp, type AppName, type Pins,
 } from './apps';
 
 const repin = process.argv.includes('--repin');
@@ -47,20 +47,8 @@ function venv(app: string) {
   run(p.python, ['-m', 'pip', 'install', '-q', '--disable-pip-version-check', '-r', join(p.checkout, 'requirements.txt'), 'time-machine']);
 }
 
-function writeEnv(app: string, token: string, port: number) {
-  const p = paths(app);
-  const lines = [
-    'DEBUG=1',
-    `DB_PATH=${p.db}`,
-    `MEDIA_ROOT=${p.media}`,
-    `CAPTURE_NOW=${CAPTURE_NOW}`,
-    `CAPTURE_ANCHOR_FILE=${ANCHOR_FILE}`,
-    `PYTHONPATH=${join(CAPTURE_DIR, 'timeshim')}`,
-    'PYTHONDONTWRITEBYTECODE=1',
-  ];
-  if (app === 'practice-hr') lines.push(`HR_API_TOKENS=${token}`);
-  else lines.push(`PRACTICE_HR_URL=http://127.0.0.1:${port}`, `HR_API_TOKEN=${token}`);
-  writeFileSync(p.env, lines.join('\n') + '\n');
+function writeEnv(app: AppName, token: string, pins: Pins) {
+  writeFileSync(paths(app).env, envLines(app, token, pins).join('\n') + '\n');
 }
 
 async function main() {
@@ -81,8 +69,7 @@ async function main() {
 
   log('Environment files');
   const token = randomBytes(24).toString('hex');
-  writeEnv('practice-hr', token, pins['practice-hr'].port);
-  writeEnv('shift-central', token, pins['practice-hr'].port);
+  for (const app of APP_NAMES) writeEnv(app, token, pins);
   for (const app of APP_NAMES) {
     const p = paths(app);
     for (const s of ['', '-wal', '-shm']) rmSync(p.db + s, { force: true });

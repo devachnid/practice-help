@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
-import { checkPins, captureEnv, portInUse } from '../../capture/apps';
+import { checkPins, captureEnv, envLines, portInUse, type Pins } from '../../capture/apps';
 
 const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.org', ...args], { cwd, encoding: 'utf8' }).trim();
@@ -77,6 +77,31 @@ describe('captureEnv', () => {
     expect(env.VAPID_SUBJECT).toBe('');
     expect(env.DEBUG).toBe('1');
     expect(env.PATH).toBe('/bin');
+  });
+});
+
+describe('envLines', () => {
+  const pins: Pins = {
+    'practice-hr': { repo: 'https://example.org/hr', commit: 'a', port: 9001 },
+    'shift-central': { repo: 'https://example.org/sc', commit: 'b', port: 9002 },
+  };
+  const asEnv = (lines: string[]) => Object.fromEntries(lines.map((l) => l.split(/=(.*)/s).slice(0, 2)));
+
+  it('holds leave in Shift Central: Practice HR gets SHIFT_CENTRAL_URL on Shift Central\'s port', () => {
+    const env = asEnv(envLines('practice-hr', 'tok', pins, '/w'));
+    expect(env.SHIFT_CENTRAL_URL).toBe('http://127.0.0.1:9002');
+    expect(env.HR_API_TOKENS).toBe('tok');
+    expect(env.DEBUG).toBe('1');
+    expect(env.DB_PATH).toBe('/w/practice-hr.sqlite3');
+    expect(env.PRACTICE_HR_URL).toBeUndefined();
+  });
+
+  it('points Shift Central at Practice HR with the same token', () => {
+    const env = asEnv(envLines('shift-central', 'tok', pins, '/w'));
+    expect(env.PRACTICE_HR_URL).toBe('http://127.0.0.1:9001');
+    expect(env.HR_API_TOKEN).toBe('tok');
+    expect(env.SHIFT_CENTRAL_URL).toBeUndefined();
+    expect(env.CAPTURE_ANCHOR_FILE).toBe('/w/clock.anchor');
   });
 });
 

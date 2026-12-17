@@ -50,6 +50,28 @@ export function checkPins(opts: { appsJson?: string; workDir?: string } = {}): v
   }
 }
 
+/** The env file lines capture:setup writes for an app. Both apps share the feed token.
+ *  Practice HR gets SHIFT_CENTRAL_URL, as in production: leave is held in Shift Central,
+ *  so Practice HR's own leave pages are switched off (DEBUG=1 silences its https check). */
+export function envLines(app: AppName, token: string, pins: Pins, workDir = WORK_DIR): string[] {
+  const p = paths(app, workDir);
+  const lines = [
+    'DEBUG=1',
+    `DB_PATH=${p.db}`,
+    `MEDIA_ROOT=${p.media}`,
+    `CAPTURE_NOW=${CAPTURE_NOW}`,
+    `CAPTURE_ANCHOR_FILE=${join(workDir, 'clock.anchor')}`,
+    `PYTHONPATH=${join(CAPTURE_DIR, 'timeshim')}`,
+    'PYTHONDONTWRITEBYTECODE=1',
+  ];
+  if (app === 'practice-hr') {
+    lines.push(`HR_API_TOKENS=${token}`, `SHIFT_CENTRAL_URL=http://127.0.0.1:${pins['shift-central'].port}`);
+  } else {
+    lines.push(`PRACTICE_HR_URL=http://127.0.0.1:${pins['practice-hr'].port}`, `HR_API_TOKEN=${token}`);
+  }
+  return lines;
+}
+
 /** KEY=VALUE lines, as capture:setup writes them. */
 export function readEnvFile(file: string): Record<string, string> {
   const out: Record<string, string> = {};

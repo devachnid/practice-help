@@ -7,6 +7,7 @@ sources:
   - shift-central/docs/admin/people.md
   - shift-central/docs/admin/sync.md
   - shift-central/docs/admin/leave.md
+  - shift-central/leave/services/entitlement.py
   - practice-hr/docs/guides/manager.md
 draft: true
 ---
@@ -20,7 +21,7 @@ Shift Central copies some of your details from Practice HR. You cannot change th
 
 ## Where each detail is changed
 
-An HR admin makes these changes in Practice HR. Line managers cannot.
+An HR admin makes these changes in Practice HR. Line managers cannot. Hours and allowances depend on the contract: see below.
 
 | Detail | Where to change it | When Shift Central shows it |
 | --- | --- | --- |
@@ -29,7 +30,7 @@ An HR admin makes these changes in Practice HR. Line managers cannot.
 | Team | Practice HR, on the person's position | Within 15 minutes |
 | Start and finish dates | Practice HR | Within 15 minutes |
 | Weekly hours | Practice HR, on the contract | Within 15 minutes |
-| Leave allowance | Practice HR, on the contract's leave terms | Within 15 minutes. A manager may need to check the new figure. |
+| Leave allowance, when the contract has leave terms | Practice HR, on the contract's leave terms | Within 15 minutes. A manager may need to check the new figure. |
 
 ## Why do my weekly hours say "from Practice HR"?
 
@@ -37,13 +38,15 @@ Your contract in Practice HR has fixed hours, so Shift Central takes them from i
 
 <Shot src="how-it-works/why-cant-i-edit-this-2" alt="The Pay and time off tab of Sophie Brennan's profile. Weekly hours shows 37.50 from Practice HR, as text with no box. It is highlighted." caption="Weekly hours from the contract cannot be typed in Shift Central." />
 
-## What if there is no contract in Practice HR?
+## What if the contract does not give the figure?
 
-Some people have no contract in Practice HR, a contract for 0 hours, or a contract with no leave terms. For them, a manager types the weekly hours or allowances on the **Pay & time off** tab in Shift Central. The change shows at once.
+Some people have no contract in Practice HR, or a contract for 0 hours. A manager types their weekly hours on the **Pay & time off** tab in Shift Central.
 
-## Does the new allowance count straight away?
+If the contract has no leave terms, a manager types the allowances there too. Managers see these as "typed" under **Where the allowances come from**. A change shows at once.
 
-Yes. You can book against it at once. It can show as "worked out, not yet checked" until a manager selects **Confirm** on **Staff** > **Allowances**.
+## Does a worked-out allowance count straight away?
+
+Yes. When the contract has leave terms, Shift Central works the allowance out and you can book against it at once. It can show as "worked out, not yet checked" until a manager selects **Confirm** on **Staff** > **Allowances**.
 
 ## Can I change my own details?
 
