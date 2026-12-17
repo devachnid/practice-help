@@ -36,8 +36,8 @@ test('roles-and-permissions: the Permissions link sets a team manager', async ({
   const dialog = page.locator('.dialog');
   await expect(dialog.getByText(/^Fiona Marsh.s profile$/)).toBeVisible();
   await dialog.getByRole('link', { name: 'Permissions' }).click();
-  const nursing = dialog.getByLabel('Nursing');
+  const nursing = dialog.getByRole('checkbox', { name: 'Nursing', exact: true });
   await expect(nursing).toBeChecked();
-  await highlight(page, nursing.locator('xpath=..'), '1');
+  await highlight(page, nursing); // no badge: it would cover the "Management" label above
   await shot(page, 'how-it-works/roles-and-permissions-1', { clip: dialog });
 });
