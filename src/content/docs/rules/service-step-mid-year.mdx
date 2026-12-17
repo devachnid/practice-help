@@ -8,6 +8,7 @@ sidebar:
   order: 4
 sources:
   - D-41
+  - Q-01
   - shift-central/docs/requirements/12-decisions-and-open-questions.md
   - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
   - shift-central/docs/admin/leave.md#allowances-and-hours-changes
@@ -19,10 +20,11 @@ draft: true
 import Shot from '../../../components/Shot.astro';
 import Sources from '../../../components/Sources.astro';
 import Timeline from '../../../components/Timeline.astro';
+import UnderReview from '../../../components/UnderReview.astro';
 
 ## In short
 
-Some contracts give more leave for length of service, such as "22 days, 23 after 1 year". The extra leave starts on the anniversary that reaches the step, not at the next leave year. Shift Central adds a new allowance from that day, and shares the year between the two figures by weeks, as for a [change of hours](/rules/hours-change-mid-year/).
+Some contracts give more leave for length of service, such as "22 days, 23 after 1 year". The extra leave starts on the anniversary that reaches the step, not at the next leave year. Shift Central adds an allowance from that day and shares the year by weeks, as for a [change of hours](/rules/hours-change-mid-year/).
 
 ## A worked example
 
@@ -48,6 +50,8 @@ Ines Costa, Pharmacy Technician, works 30 h a week over 4 days. She started on M
 | The year, rounded once to the half hour | | 52 | **137 h** |
 
 From 2028 she has the full 138 h. Her bank holiday allowance is 8 bank holidays × 30 h ÷ 5 = 48 h on both rows, so it does not change.
+
+<UnderReview topic="Q-01">The practice's HR adviser is checking that rounding the year's total to the nearest half hour meets the law. It can round down.</UnderReview>
 
 ## Variations
 
