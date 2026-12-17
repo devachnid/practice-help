@@ -16,7 +16,8 @@
     "capture:setup": "tsx capture/setup.ts",
     "apps:start": "tsx -e \"import('./capture/apps.ts').then(m=>m.startApps())\"",
     "apps:stop": "tsx -e \"import('./capture/apps.ts').then(m=>m.stopApps())\"",
-    "login": "tsx capture/login.ts"
+    "login": "tsx capture/login.ts",
+    "capture": "tsx -e \"import('./capture/apps.ts').then(m=>m.checkPins())\" && playwright test -c capture/playwright.config.ts"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
@@ -27,6 +28,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "gray-matter": "^4.0.3",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

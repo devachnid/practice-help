@@ -1,0 +1,155 @@
+import { chromium, devices, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import sharp from 'sharp';
+import { ROOT, WORK_DIR } from './apps';
+import { login, type AppKey } from './login';
+import type { PersonaKey } from './personas';
+
+export const OUT_DIR = join(ROOT, 'src', 'assets', 'captures');
+export const RAW_DIR = join(WORK_DIR, 'raw');
+export const MAX_CLIP_SECONDS = 15;
+export const FIXED_TIME = new Date('2027-03-03T10:00:00Z');
+export const DESKTOP = { width: 1280, height: 800 };
+export const HIGHLIGHT_COLOUR = '#E8A33D';
+
+export const launchOptions = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {};
+
+export function checkDuration(seconds: number, name: string): void {
+  if (seconds > MAX_CLIP_SECONDS) {
+    throw new Error(`Clip "${name}" is ${seconds.toFixed(1)} s, longer than ${MAX_CLIP_SECONDS} seconds`);
+  }
+}
+
+export function ffmpegArgs(raw: string, out: string): string[] {
+  return [
+    '-y', '-i', raw,
+    '-an',
+    '-c:v', 'libx264', '-crf', '28', '-pix_fmt', 'yuv420p',
+    '-movflags', '+faststart',
+    out,
+  ];
+}
+
+const run = (cmd: string, args: string[]) => {
+  const r = spawnSync(cmd, args, { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`${cmd} failed: ${r.stderr}`);
+  return r.stdout;
+};
+
+/** A browser context holding one persona's fresh session in one app. One app
+ *  per context: both apps use the cookie name "sessionid" on 127.0.0.1. */
+export async function personaContext(
+  browser: Browser,
+  persona: PersonaKey,
+  app: AppKey,
+  opts: { phone?: boolean; video?: boolean } = {},
+): Promise<{ context: BrowserContext; baseURL: string }> {
+  const c = login(persona, app);
+  const baseURL = `http://127.0.0.1:${c.port}`;
+  const device = opts.phone ? devices['iPhone 13'] : { viewport: DESKTOP, deviceScaleFactor: 2 };
+  const context = await browser.newContext({
+    ...device,
+    baseURL,
+    ...(opts.video
+      ? { recordVideo: { dir: join(RAW_DIR, 'video'), size: opts.phone ? device.viewport : DESKTOP } }
+      : {}),
+  });
+  await context.addCookies([{ name: c.name, value: c.value, url: baseURL }]);
+  return { context, baseURL };
+}
+
+/** A page frozen at the capture date. Timers keep running (setFixedTime only
+ *  fixes what Date reports). */
+export async function openPage(context: BrowserContext): Promise<Page> {
+  const page = await context.newPage();
+  await page.clock.setFixedTime(FIXED_TIME);
+  return page;
+}
+
+/** PNG in .work/raw, then WebP (quality 82) in src/assets/captures. */
+export async function shot(page: Page, name: string, opts: { fullPage?: boolean; clip?: Locator } = {}): Promise<void> {
+  const png = join(RAW_DIR, `${name}.png`);
+  const out = join(OUT_DIR, `${name}.webp`);
+  mkdirSync(dirname(png), { recursive: true });
+  mkdirSync(dirname(out), { recursive: true });
+  await page.evaluate(() => document.fonts.ready);
+  if (opts.clip) await opts.clip.screenshot({ path: png });
+  else await page.screenshot({ path: png, fullPage: opts.fullPage ?? false });
+  await sharp(png).webp({ quality: 82 }).toFile(out);
+}
+
+const HL_ATTR = 'data-capture-highlight';
+
+/** Outline box (3 px, amber, 6 px radius, 4 px offset) and optional numbered badge. */
+export async function highlight(page: Page, locator: Locator, label?: string): Promise<void> {
+  await locator.scrollIntoViewIfNeeded();
+  const box = await locator.boundingBox();
+  if (!box) throw new Error('highlight: the element has no box (is it visible?)');
+  await page.evaluate(
+    ({ box, label, colour, attr }) => {
+      const sx = window.scrollX;
+      const sy = window.scrollY;
+      const mk = (css: string, text?: string) => {
+        const d = document.createElement('div');
+        d.setAttribute(attr, '');
+        d.setAttribute('aria-hidden', 'true');
+        d.style.cssText = `position:absolute;z-index:2147483647;pointer-events:none;${css}`;
+        if (text) d.textContent = text;
+        document.body.appendChild(d);
+      };
+      const off = 4;
+      const bw = 3;
+      mk(
+        `left:${box.x + sx - off - bw}px;top:${box.y + sy - off - bw}px;` +
+          `width:${box.width + 2 * off}px;height:${box.height + 2 * off}px;` +
+          `border:${bw}px solid ${colour};border-radius:6px;box-sizing:content-box;`,
+      );
+      if (label) {
+        mk(
+          `left:${box.x + sx - off - bw - 12}px;top:${box.y + sy - off - bw - 12}px;width:26px;height:26px;` +
+            `border-radius:50%;background:${colour};color:#06283D;font:700 15px/26px system-ui,sans-serif;text-align:center;`,
+          label,
+        );
+      }
+    },
+    { box, label, colour: HIGHLIGHT_COLOUR, attr: HL_ATTR },
+  );
+}
+
+export async function clearHighlights(page: Page): Promise<void> {
+  await page.evaluate((attr) => document.querySelectorAll(`[${attr}]`).forEach((e) => e.remove()), HL_ATTR);
+}
+
+/** Records fn as a clip: <name>.mp4 (H.264, no audio, at most 15 s) and
+ *  <name>.poster.webp from its last frame. Pass phone: true for an iPhone 13 view. */
+export async function clip(
+  name: string,
+  fn: (page: Page) => Promise<void>,
+  persona: PersonaKey,
+  app: AppKey,
+  opts: { phone?: boolean } = {},
+): Promise<void> {
+  const browser = await chromium.launch(launchOptions);
+  try {
+    const { context } = await personaContext(browser, persona, app, { video: true, phone: opts.phone });
+    const page = await openPage(context);
+    const video = page.video()!;
+    await fn(page);
+    await context.close();
+    const raw = await video.path();
+    const out = join(OUT_DIR, `${name}.mp4`);
+    mkdirSync(dirname(out), { recursive: true });
+    const seconds = Number(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', raw]).trim());
+    checkDuration(seconds, name);
+    run('ffmpeg', ffmpegArgs(raw, out));
+    const lastPng = join(RAW_DIR, `${name}.poster.png`);
+    mkdirSync(dirname(lastPng), { recursive: true });
+    run('ffmpeg', ['-y', '-sseof', '-0.2', '-i', out, '-update', '1', '-frames:v', '1', lastPng]);
+    await sharp(lastPng).webp({ quality: 82 }).toFile(join(OUT_DIR, `${name}.poster.webp`));
+    rmSync(raw, { force: true });
+  } finally {
+    await browser.close();
+  }
+}

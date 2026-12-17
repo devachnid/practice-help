@@ -1,7 +1,10 @@
 export type PersonaKey = 'employee' | 'parttime' | 'linemanager' | 'allteams' | 'hr' | 'pm' | 'partner';
 export type Persona = { name: string; email: string; allTeams: boolean };
 
-const email = (first: string, last: string) => `staff+${first.toLowerCase()}.${last.toLowerCase()}@example.org`;
+/** Demo address: staff+<first>.<last>@example.org, lower case. */
+export const personaEmail = (first: string, last: string) =>
+  `staff+${first.toLowerCase()}.${last.toLowerCase()}@example.org`;
+const email = personaEmail;
 
 export const PERSONAS: Record<PersonaKey, Persona> = {
   employee: { name: 'Sophie Brennan', email: email('Sophie', 'Brennan'), allTeams: false },
