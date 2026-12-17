@@ -18,6 +18,7 @@ describe('vercel.json', () => {
     expect(map['X-Content-Type-Options']).toBe('nosniff');
     expect(map['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
     expect(map['Permissions-Policy']).toBe('camera=(), microphone=(), geolocation=()');
+    expect(map['Content-Security-Policy']).toBe("frame-ancestors 'none'");
     expect(map['Strict-Transport-Security']).toBe('max-age=63072000');
   });
 });

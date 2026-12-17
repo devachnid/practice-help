@@ -18,18 +18,23 @@ async function* htmlFiles(dir) {
   }
 }
 
-export function addInlineScriptHashes(html) {
-  const match = html.match(META);
-  if (!match) return html;
+export function addInlineScriptHashes(html, name = 'page') {
   const hashes = new Set();
   for (const [, body] of html.matchAll(INLINE_SCRIPT)) {
     if (body.trim()) hashes.add(`'sha256-${createHash('sha256').update(body).digest('base64')}'`);
   }
+  if (hashes.size === 0) return html;
+  const match = html.match(META);
+  if (!match) throw new Error(`${name}: has inline scripts but no CSP <meta>. Did Astro change its CSP output?`);
+  if (!/script-src [^;]*/.test(match[2])) throw new Error(`${name}: CSP <meta> has no script-src directive.`);
   const policy = match[2].replace(/script-src ([^;]*)/, (whole, sources) => {
     const have = new Set(sources.split(/\s+/));
     const extra = [...hashes].filter((h) => !have.has(h));
     return extra.length ? `script-src ${sources} ${extra.join(' ')}` : whole;
   });
+  for (const h of hashes) {
+    if (!policy.includes(h)) throw new Error(`${name}: inline script hash ${h} missing from CSP.`);
+  }
   return html.replace(META, (_, a, __, c) => `${a}${policy}${c}`);
 }
 
@@ -40,7 +45,7 @@ export default function inlineScriptHashes() {
       'astro:build:done': async ({ dir }) => {
         for await (const file of htmlFiles(fileURLToPath(dir))) {
           const html = await readFile(file, 'utf8');
-          const next = addInlineScriptHashes(html);
+          const next = addInlineScriptHashes(html, file);
           if (next !== html) await writeFile(file, next);
         }
       },
