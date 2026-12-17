@@ -1,0 +1,61 @@
+---
+title: Grant team manager permission
+description: Make someone a team manager in Shift Central, so they write their team's rota and approve its leave, or take it away.
+kind: task
+roles: [practice-manager]
+area: Leave set-up
+sidebar:
+  order: 7
+sources:
+  - shift-central/docs/admin/access.md#the-permissions-link
+  - shift-central/docs/admin/access.md#what-each-role-can-see-and-do
+  - shift-central/templates/people/permissions_dialog.html
+  - shift-central/people/views/permissions.py
+  - shift-central/people/services/managers.py
+draft: true
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Only an all-teams manager can do this. A team manager writes the team's rota, and books and approves its leave.
+
+<Steps>
+
+1. Select **Staff**, then the person's name.
+
+2. In their profile, select **Permissions**.
+
+   <Shot src="leave-admin/grant-team-manager-permission-1" alt="Elena Fischer's profile: Admin/Secretarial, Medical Secretary. The Permissions link, beside History and Uploads, is highlighted and numbered 2." />
+
+3. Under **Manager access**, tick their team, then select **Update permissions**.
+
+   <Shot src="leave-admin/grant-team-manager-permission-2" alt="Permissions — Elena Fischer. 'Saved.' is highlighted. Under Manager access, Admin/Secretarial is ticked, highlighted and numbered 3. Cleaning, GPs, Management, Nursing, Pharmacy and Reception are unticked. Below: Own leave needs no approval, and Update permissions." />
+
+</Steps>
+
+"Saved." shows. From their next page, they manage everyone whose team it is. If Practice HR moves someone to another team, they pass to that team's managers. Nobody is emailed, so tell them. The grant is in the Activity log.
+
+## Undoing it
+
+Untick the team and select **Update permissions**. It takes effect on their next page, with no sign-out needed. The log keeps a record of the grant and its removal.
+
+## All-teams managers
+
+An HR admin makes someone an all-teams manager in Practice HR, by ticking **Admin of shift-central** on their login account. It takes effect at their next sign-in to Shift Central. Their **Permissions** has no team ticks.
+
+<Shot src="leave-admin/grant-team-manager-permission-3" alt="Permissions — Rosa Delgado. Highlighted: 'Manager access: all teams, set in Practice HR (Login accounts › Apps › Admin of shift-central).' Below: Own leave needs no approval, unticked, and Update permissions." />
+
+**Own leave needs no approval** is for the practice manager. Another all-teams manager sets it for you: nobody approves their own leave.
+
+<Aside type="caution" title="Line managers and leave">
+A Practice HR line manager does not approve leave in Shift Central. They do only if they are also a team manager or an all-teams manager there.
+</Aside>
+
+## Related tasks
+
+- [Roles and permissions](/how-it-works/roles-and-permissions/)
+- [Approve or decline leave](/how-to/managing-leave/approve-or-decline-leave/)
+
+<Sources />

@@ -1,0 +1,60 @@
+---
+title: Make a leave adjustment
+description: Add or take away hours from someone's annual leave, bank holiday allowance or TOIL, with a reason they can read.
+kind: task
+roles: [practice-manager]
+area: Leave set-up
+sidebar:
+  order: 4
+sources:
+  - shift-central/docs/admin/leave.md#adjustments
+  - shift-central/templates/leave/adjust_dialog.html
+  - shift-central/leave/views/statement.py
+  - shift-central/leave/services/adjustments.py
+  - shift-central/leave/forms.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+import UnderReview from '../../../../components/UnderReview.astro';
+
+An adjustment adds hours to a balance, or takes them away. Use it for carry-over, or to put a balance right.
+
+<Steps>
+
+1. Select **Staff**, then the person's name. Select the **Pay & time off** tab.
+
+2. Under the statement, select **Adjust…**.
+
+3. Choose the **Leave year** and the **Account**: **Annual leave**, **Bank holiday allowance** or **TOIL**.
+
+4. Enter the **Hours**, such as 15:00 or 7.5. A minus sign takes hours away. Enter a **Reason**: they will read it.
+
+   <Shot src="leave-admin/make-a-leave-adjustment-1" alt="Adjust leave — Sophie Brennan. Leave year: Starting 1 Jan 2027. Account: Annual leave. Highlighted and numbered 4: Hours 15:00, with the help 'Hours to add, e.g. 15:00; a minus sign takes hours away', and Reason 'carried over from FindMyShift 2026'." />
+
+5. Select **Add adjustment**.
+
+</Steps>
+
+The balance changes at once. The person sees the line and your reason on their statement, on **My leave**. Nobody is emailed. It is in the Activity log.
+
+<Shot src="leave-admin/make-a-leave-adjustment-2" alt="Sophie Brennan's My leave on a phone. In How it is worked out, the line 'carried over from FindMyShift 2026 (annual)', 15 h, is highlighted." />
+
+## Undoing it
+
+An adjustment cannot be edited or deleted. Add the opposite one, such as -15:00, with a reason. Both lines stay on the statement.
+
+## Carry-over
+
+Carry-over from FindMyShift for 2026 goes into the 2027 leave year as an annual leave adjustment. Use the reason "carried over from FindMyShift 2026". From January 2028, year-end decisions write the adjustments for you.
+
+<UnderReview topic="Q-02">The practice's HR adviser is checking that carry-over after sickness or family leave meets the law.</UnderReview>
+
+## Related tasks
+
+- [Check someone's balance](/how-to/managing-leave/check-someones-balance/)
+- [Check and confirm allowances](/how-to/leave-admin/check-and-confirm-allowances/)
+
+<Sources />

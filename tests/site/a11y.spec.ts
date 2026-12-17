@@ -55,6 +55,13 @@ const DRAFT_PAGES = [
   '/how-to/compliance/record-a-professional-registration/',
   '/how-to/compliance/set-who-needs-a-course/',
   '/how-to/compliance/issue-a-policy-for-signing/',
+  '/how-to/leave-admin/check-the-health-card-and-sync/',
+  '/how-to/leave-admin/check-and-confirm-allowances/',
+  '/how-to/leave-admin/add-an-hours-change-by-hand/',
+  '/how-to/leave-admin/make-a-leave-adjustment/',
+  '/how-to/leave-admin/add-bank-holidays/',
+  '/how-to/leave-admin/set-a-blackout/',
+  '/how-to/leave-admin/grant-team-manager-permission/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

@@ -1,0 +1,64 @@
+---
+title: Set a blackout
+description: Stop staff requesting leave on chosen days, for some teams or for everyone.
+kind: task
+roles: [practice-manager]
+area: Leave set-up
+sidebar:
+  order: 6
+sources:
+  - shift-central/docs/admin/leave.md#blackouts
+  - shift-central/templates/leave/blackouts.html
+  - shift-central/templates/leave/blackout_dialog.html
+  - shift-central/leave/views/blackouts.py
+  - shift-central/leave/services/blackouts.py
+  - shift-central/leave/services/bookings.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+A blackout stops staff requesting leave on a run of days. Managers can still book leave on those days.
+
+<Steps>
+
+1. Select **Time off** › **Blackouts**, then **Add blackout +**.
+
+2. Enter the **First day** and **Last day**.
+
+3. Under **Teams**, tick the teams it is for. Leave none ticked for everyone.
+
+   <Shot src="leave-admin/set-a-blackout-1" alt="Add blackout. First day 17/05/2027, last day 21/05/2027. Under Teams, Reception is ticked, highlighted and numbered 3; the hint below reads 'Leave none ticked for everyone'. Note: 'New phone system goes live'." />
+
+4. Add a **Note** for other managers, then select **Add blackout**.
+
+</Steps>
+
+<Shot src="leave-admin/set-a-blackout-2" alt="The Blackouts list, under 'Staff cannot request time off on these days. Managers can still book it.' The row 17 May 2027 to 21 May 2027, Reception, 'New phone system goes live', with Edit and Delete, is highlighted." />
+
+## What staff see
+
+Staff see blackouts nowhere until they request a day in one. Then the request page says "Leave cannot be requested on one of these days (a blackout period)". It does not say which day. There is no **Send request** button. Your own requests are checked too.
+
+<Shot src="leave-admin/set-a-blackout-3" alt="Sophie Brennan's request for Holiday on 18/05/2027. The message 'Leave cannot be requested on one of these days (a blackout period)' is highlighted above the form. Below, the cost: Tue 18 May, 7 h 30 min." />
+
+Nobody is emailed, so tell the team yourself. See [Message your team](/how-to/rota/message-your-team/).
+
+Leave already waiting or approved is not affected. A blackout holds for the whole practice, and any manager can set one for any team.
+
+## Undoing it
+
+Select **Edit** on its row to change it. **Delete** removes it at once, with no question first. Staff can then request those days again.
+
+## If something goes wrong
+
+- "The last day is before the first": swap the dates.
+
+## Related tasks
+
+- [Approve or decline leave](/how-to/managing-leave/approve-or-decline-leave/)
+- [Book leave for someone](/how-to/managing-leave/book-leave-for-someone/)
+
+<Sources />

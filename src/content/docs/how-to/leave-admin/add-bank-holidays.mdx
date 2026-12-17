@@ -1,0 +1,62 @@
+---
+title: Add bank holidays
+description: Add next year's bank holidays before 1 January, so leave on those days and the bank holiday allowance come out right.
+kind: task
+roles: [practice-manager]
+area: Leave set-up
+sidebar:
+  order: 5
+sources:
+  - shift-central/docs/admin/leave.md#bank-holidays
+  - shift-central/templates/leave/bank_holidays.html
+  - shift-central/leave/views/bank_holidays.py
+  - shift-central/leave/services/bank_holidays.py
+  - https://www.gov.uk/bank-holidays
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Shift Central adds no bank holidays itself. Add next year's before 1 January. Take the dates for England and Wales from [GOV.UK](https://www.gov.uk/bank-holidays).
+
+<Steps>
+
+1. Select **Time off** › **Bank holidays**.
+
+2. Select the **›** arrow beside the year until it shows the year you want.
+
+3. Enter the **Day** and its **Name**, then select **Add bank holiday**.
+
+   <Shot src="leave-admin/add-bank-holidays-1" alt="Bank holidays for 2028, with 'No bank holidays are listed for 2028.' The › arrow beside 2028 is highlighted and numbered 2. Under Add a bank holiday, Day 03/01/2028 and Name 'New Year's Day (substitute day)' are highlighted and numbered 3." />
+
+4. Repeat step 3 for each day.
+
+</Steps>
+
+<Shot src="leave-admin/add-bank-holidays-2" alt="The 2028 list, highlighted: Mon 3 Jan New Year's Day (substitute day), Fri 14 Apr Good Friday, Mon 17 Apr Easter Monday, Mon 1 May Early May bank holiday, Mon 29 May Spring bank holiday, Mon 28 Aug Summer bank holiday, Mon 25 Dec Christmas Day, Tue 26 Dec Boxing Day. Each is Not booked, with Add for everyone and Delete." />
+
+## What the list changes
+
+The list is the whole practice's. Any manager can change it, and nobody is emailed.
+
+- Holiday on a listed day draws on the bank holiday allowance.
+- Counting working days skips listed days.
+- Worked-out bank holiday allowances change at the next read of Practice HR. They go back to "worked out, not yet checked", so [check and confirm them](/how-to/leave-admin/check-and-confirm-allowances/).
+
+Until a year has its days, the Health card shows **Bank holidays not entered**.
+
+## Undoing it
+
+**Delete** takes a day off the list straight away, with no question first. Leave already booked on that day stays. Adding and deleting are both in the Activity log.
+
+## If something goes wrong
+
+- "[Name] is already on the list for that day": that day is listed already.
+
+## Related tasks
+
+- [Check the Health card and sync now](/how-to/leave-admin/check-the-health-card-and-sync/)
+
+<Sources />

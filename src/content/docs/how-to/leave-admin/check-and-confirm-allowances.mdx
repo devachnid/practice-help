@@ -1,0 +1,60 @@
+---
+title: Check and confirm allowances
+description: Check the allowances Shift Central works out from each contract, confirm them, and deal with typed figures that differ from the contract.
+kind: task
+roles: [practice-manager]
+area: Leave set-up
+sidebar:
+  order: 2
+sources:
+  - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
+  - shift-central/templates/people/allowances.html
+  - shift-central/people/views/allowances.py
+  - shift-central/people/services/profiles.py
+  - shift-central/leave/services/entitlement.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When a contract in Practice HR has leave terms, Shift Central works out this year's and next year's allowances. A worked-out figure counts at once. It shows "worked out, not yet checked" until a manager selects **Confirm**.
+
+<Steps>
+
+1. Select **Staff** › **Allowances**.
+
+2. Under **Allowances to check**, read **How it was worked out**. It gives the days, the years of service, the weekly hours and the bank holidays. A row starting part-way through the year can have a **Days per week** box. It must be blank or 1 to 7.
+
+3. If the row is right, select **Confirm**. **Confirm all shown** confirms every row listed.
+
+   <Shot src="leave-admin/check-and-confirm-allowances-1" alt="Allowances to check. Bethan Lloyd's 2027 row: 99 h annual leave, 36 h bank holidays. 'worked out, not yet checked' and '22 days (no complete years on 1 Jan 2027) × 22.5 h ÷ 5 = 99 h; 8 bank holidays × 22.5 h ÷ 5 = 36 h' are highlighted and numbered 2. Confirm is highlighted and numbered 3." />
+
+</Steps>
+
+The message "1 allowance confirmed." shows and the row leaves the list.
+
+<Shot src="leave-admin/check-and-confirm-allowances-2" alt="The message '1 allowance confirmed.' is highlighted. Bethan Lloyd's 2027 row is no longer listed; her 2028 rows and those for Aisha Rahman and Tomasz Kowal remain." />
+
+Confirming changes no figure. Their profile then reads "worked out, checked by" with your name and the date. Nobody is emailed. Staff see the figures, never whether they were checked. You cannot confirm your own rows. A confirm cannot be undone, but **Change…** stays open.
+
+## If a figure is wrong
+
+If the contract is wrong, fix it in Practice HR. Otherwise select **Change…**, type the figures and give a reason. The row is then typed: it stops following the contract.
+
+## Allowances that differ from the contract
+
+This list shows typed figures that are not what the contract gives. **Use the worked-out figure** puts the contract's figures in, checked by you. To go back, use **Change…**. For a leave year that has ended, make an adjustment instead.
+
+<Shot src="leave-admin/check-and-confirm-allowances-3" alt="Allowances that differ from the contract. Each row gives the typed figures, what the contract gives with its working, and 'typed figures that are not the contract's'. Sophie Brennan's 2027 row: typed 187 h 30 min and 60 h; the contract gives 202 h 30 min and 60 h. Its Use the worked-out figure button is highlighted." />
+
+Nobody is emailed about any of these. Each is in the Activity log and the person's **History**.
+
+## Related tasks
+
+- [Add a new employee](/how-to/people/add-a-new-employee/)
+- [Why can't I edit this?](/how-it-works/why-cant-i-edit-this/)
+- [Make a leave adjustment](/how-to/leave-admin/make-a-leave-adjustment/)
+
+<Sources />
