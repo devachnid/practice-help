@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
-import { checkPins, captureEnv, envLines, portInUse, type Pins } from '../../capture/apps';
+import { checkPins, captureEnv, envLines, portInUse, DEAD_PROXY, type Pins } from '../../capture/apps';
 
 const git = (cwd: string, ...args: string[]) =>
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.org', ...args], { cwd, encoding: 'utf8' }).trim();
@@ -78,6 +78,16 @@ describe('captureEnv', () => {
     expect(env.DEBUG).toBe('1');
     expect(env.PATH).toBe('/bin');
   });
+
+  it('drops every proxy the shell sets, whatever its case, so only the env file\'s apply', () => {
+    const env = captureEnv(
+      { PATH: '/bin', https_proxy: 'http://real:3128', HTTPS_PROXY: 'http://real:3128', http_proxy: 'x', no_proxy: '*', NO_PROXY: '*', ALL_PROXY: 'x' },
+      { HTTPS_PROXY: DEAD_PROXY, NO_PROXY: '127.0.0.1,localhost' },
+    );
+    expect(Object.keys(env).filter((k) => /_proxy$/i.test(k)).sort()).toEqual(['HTTPS_PROXY', 'NO_PROXY']);
+    expect(env.HTTPS_PROXY).toBe(DEAD_PROXY);
+    expect(env.NO_PROXY).toBe('127.0.0.1,localhost');
+  });
 });
 
 describe('envLines', () => {
@@ -94,6 +104,16 @@ describe('envLines', () => {
     expect(env.DEBUG).toBe('1');
     expect(env.DB_PATH).toBe('/w/practice-hr.sqlite3');
     expect(env.PRACTICE_HR_URL).toBeUndefined();
+  });
+
+  // Practice HR's register lookups fetch the real GMC, NMC and GPhC pages and the
+  // app has no fixture switch: in a capture they must fail before leaving the machine.
+  it.each(['practice-hr', 'shift-central'] as const)('sends %s\'s outside requests to a proxy that is not there', (app) => {
+    const env = asEnv(envLines(app, 'tok', pins, '/w'));
+    expect(DEAD_PROXY).toBe('http://127.0.0.1:9');
+    expect(env.HTTP_PROXY).toBe(DEAD_PROXY);
+    expect(env.HTTPS_PROXY).toBe(DEAD_PROXY);
+    expect(env.NO_PROXY).toBe('127.0.0.1,localhost');
   });
 
   it('points Shift Central at Practice HR with the same token', () => {

@@ -50,6 +50,21 @@ export function checkPins(opts: { appsJson?: string; workDir?: string } = {}): v
   }
 }
 
+/** No capture run may reach a host outside this machine. Practice HR's register
+ *  lookups (Check now, and the nightly) fetch the real GMC, NMC and GPhC pages,
+ *  and the app has no switch to read saved pages instead. So both apps get a
+ *  proxy that is not there (port 9 on this machine refuses at once): any
+ *  outside request fails as "could not be read" before it leaves, while the two
+ *  apps still reach each other on 127.0.0.1. captureEnv drops the proxy
+ *  variables of the shell the run starts from, so these are the only ones. */
+export const DEAD_PROXY = 'http://127.0.0.1:9';
+export const NO_OUTSIDE_NETWORK = [
+  `HTTP_PROXY=${DEAD_PROXY}`,
+  `HTTPS_PROXY=${DEAD_PROXY}`,
+  `ALL_PROXY=${DEAD_PROXY}`,
+  'NO_PROXY=127.0.0.1,localhost',
+];
+
 /** The env file lines capture:setup writes for an app. Both apps share the feed token.
  *  Practice HR gets SHIFT_CENTRAL_URL, as in production: leave is held in Shift Central,
  *  so Practice HR's own leave pages are switched off (DEBUG=1 silences its https check). */
@@ -63,6 +78,7 @@ export function envLines(app: AppName, token: string, pins: Pins, workDir = WORK
     `CAPTURE_ANCHOR_FILE=${join(workDir, 'clock.anchor')}`,
     `PYTHONPATH=${join(CAPTURE_DIR, 'timeshim')}`,
     'PYTHONDONTWRITEBYTECODE=1',
+    ...NO_OUTSIDE_NETWORK,
   ];
   if (app === 'practice-hr') {
     lines.push(`HR_API_TOKENS=${token}`, `SHIFT_CENTRAL_URL=http://127.0.0.1:${pins['shift-central'].port}`);
@@ -90,6 +106,9 @@ const REMOVED = ['EMAIL_PORT', 'EMAIL_USE_TLS', 'DEFAULT_FROM_EMAIL'];
 export function captureEnv(base: NodeJS.ProcessEnv, fileEnv: Record<string, string>): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = { ...base };
   for (const k of REMOVED) delete env[k];
+  // Python reads http_proxy before HTTP_PROXY: drop every proxy variable the
+  // shell has, so only NO_OUTSIDE_NETWORK (from the env file) applies.
+  for (const k of Object.keys(env)) if (/_proxy$/i.test(k)) delete env[k];
   for (const k of Object.keys(env)) if (k.startsWith('VAPID_')) env[k] = '';
   for (const k of BLANKED) env[k] = '';
   env.VAPID_PRIVATE_KEY_FILE = '';

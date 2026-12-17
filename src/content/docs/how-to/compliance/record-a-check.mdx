@@ -1,0 +1,71 @@
+---
+title: Record a check
+description: Record a check someone has had, such as DBS or right to work, from their Compliance tab in Practice HR's admin.
+kind: task
+roles: [hr-manager, practice-manager]
+area: Compliance
+sidebar:
+  order: 1
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#how-to-record-a-check
+  - practice-hr/docs/admin/compliance.md#recording-a-check
+  - practice-hr/docs/admin/compliance.md#what-each-status-means
+  - practice-hr/checks/admin.py
+  - practice-hr/checks/forms.py
+  - practice-hr/checks/services/checks.py
+  - practice-hr/people/admin.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Checks are what someone must have for their job, such as right to work, DBS or references. A check shows on someone's record once their job title needs it: see [Set who needs a course or check](/how-to/compliance/set-who-needs-a-course/).
+
+<Steps>
+
+1. In the admin, under **People**, open **Employees**, choose the person and select the **Compliance** tab.
+
+2. Under **Checks**, select **Record** beside the check.
+
+   <Shot src="compliance/record-a-check-1" alt="The Checks part of Sophie Brennan's Compliance tab. DBS, status Missing, with a Record link, highlighted and numbered 2." />
+
+3. Fill in **Done on**, the date of the check, and choose the **Outcome**: **Clear**, **Clear with notes** or **Not clear**.
+
+4. Leave **Expires on** empty: it is worked out from the check type. Fill it in only if the certificate says a different date.
+
+5. For a check with a number, such as DBS, type it in **Reference**. For DBS, also choose the **DBS disclosure level**, and switch on **On the DBS update service** if they subscribe.
+
+   <Shot src="compliance/record-a-check-2" alt="The add check form for Sophie Brennan, DBS. Done on 20/11/2026 and Outcome Clear are highlighted and numbered 3. Reference 000000000001 is highlighted and numbered 5, and DBS disclosure level Enhanced is highlighted. Expires on and Note are empty." />
+
+6. For a check with a document, such as right to work, choose the file in **Evidence file**.
+
+7. Select **Save**.
+
+</Steps>
+
+The check now shows as **Current** on their Compliance tab, with its expiry date.
+
+<Shot src="compliance/record-a-check-3" alt="The Checks part of Sophie Brennan's Compliance tab after saving. DBS, Current, expires 20 Nov 2029, with an Open link." />
+
+**Do not keep a copy of a DBS certificate.** Record its number, date and level, and give it back.
+
+**Note** is for HR only: the person and their manager never see it.
+
+A saved check cannot be changed or deleted. If you got something wrong, record the check again: the newest one counts.
+
+## If something goes wrong
+
+Nothing is saved, and the form says what to fix:
+
+- "A DBS check needs its disclosure level." or "DBS needs its reference number." Fill in step 5.
+- "Right to work needs its evidence file." (or another check's name). Add the file in step 6.
+- "The date done cannot be after today." Check **Done on**.
+
+## Related tasks
+
+- [Ask someone for evidence](/how-to/compliance/ask-someone-for-evidence/)
+- [See your team's checks](/how-to/team/see-your-teams-checks/)
+
+<Sources />

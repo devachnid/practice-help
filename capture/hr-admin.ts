@@ -16,10 +16,14 @@ export async function reloads(page: Page, action: () => Promise<unknown>): Promi
   await Promise.all([page.waitForEvent('load'), action()]);
 }
 
-/** Jo opens a check type or course in the admin and adds position titles to its Positions. */
+/** The admin lists whose items say, in Positions, which titles need them. */
+export type NeedList = 'checks/checktype' | 'training/course' | 'registers/registerbody' | 'documents/policy';
+
+/** Jo opens a check type, course, register body or policy in the admin and adds
+ *  position titles to its Positions. */
 export async function needFor(
   asPersona: AsPersona,
-  list: 'checks/checktype' | 'training/course',
+  list: NeedList,
   name: string,
   titles: string[],
 ): Promise<void> {
@@ -43,6 +47,38 @@ export async function askForEvidence(asPersona: AsPersona, person: string, check
   await reloads(page, () => page.getByRole('button', { name: 'Ask for evidence' }).click());
   await expect(page.getByText(`${person} has been asked for their ${check} evidence.`)).toBeVisible();
   await page.close();
+}
+
+/** Jo adds a policy and issues its first version, as she would: Positions
+ *  (empty: everyone), then Issue new version with today's date and `days` to sign. */
+export async function issuePolicy(
+  asPersona: AsPersona,
+  title: string,
+  label: string,
+  opts: { titles?: string[]; days?: number } = {},
+): Promise<void> {
+  const page = await asPersona('hr', 'hr');
+  await page.goto('/admin/documents/policy/add/');
+  await page.getByLabel('Title').fill(title);
+  if (opts.titles?.length) {
+    await page.locator('#id_positions_from').selectOption(opts.titles.map((t) => ({ label: t })));
+    await page.locator('#id_positions_add').click();
+  }
+  await reloads(page, () => page.getByRole('button', { name: 'Save and continue editing' }).click());
+  await page.getByRole('link', { name: 'Issue new version' }).click();
+  await fillIssue(page, title, label, opts.days);
+  await reloads(page, () => page.getByRole('button', { name: 'Issue this version' }).click());
+  await expect(page.getByText(`${title} (${label}) issued.`)).toBeVisible();
+  await page.close();
+}
+
+/** The Issue new version form, filled in with an example PDF (not submitted). */
+export async function fillIssue(page: Page, title: string, label: string, days?: number): Promise<void> {
+  await page.getByLabel('Label').fill(label);
+  if (days !== undefined) await page.getByLabel('Sign within (days)').fill(String(days));
+  await page
+    .locator('#id_upload')
+    .setInputFiles(pdfUpload('example-policy.pdf', 'Example policy', [`${title} (${label})`, 'Not a real policy: for the help site pictures.']));
 }
 
 /** Jo records a clear check for someone in the admin (Checks > Add). `evidence`

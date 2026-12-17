@@ -1,0 +1,90 @@
+---
+title: Record a professional registration
+description: Record a doctor's, nurse's or pharmacist's registration number, look it up on the register, and what to do when a lookup fails.
+kind: task
+roles: [hr-manager, practice-manager]
+area: Compliance
+sidebar:
+  order: 3
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#professional-registrations
+  - practice-hr/docs/admin/compliance.md#professional-registrations
+  - practice-hr/docs/admin/compliance.md#register-bodies
+  - practice-hr/docs/admin/compliance.md#check-now-and-on-the-register
+  - practice-hr/docs/admin/compliance.md#when-a-page-cannot-be-read
+  - practice-hr/registers/views.py
+  - practice-hr/registers/numbers.py
+  - practice-hr/registers/services/lookups.py
+  - practice-hr/registers/services/nightly.py
+  - practice-hr/registers/adapters/fixtures/README.md
+  - practice-hr/templates/registers/check_now.html
+  - practice-hr/people/admin.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Practice HR keeps each clinician's registration number and looks it up on their register.
+
+## Say which titles need the register
+
+Once for each register:
+
+<Steps>
+
+1. In the admin, under **Compliance**, open **Register bodies** and choose the register, such as **NMC**.
+
+2. In **Positions**, move each title that needs it to **Chosen positions**, then select **Save**. For GPs, also do this for the **Welsh medical performers list**.
+
+   <Shot src="compliance/record-a-professional-registration-1" alt="The NMC register body. Under Positions, Chosen positions holds Lead Nurse and Practice Nurse, highlighted and numbered 2." />
+
+</Steps>
+
+## Record the number
+
+<Steps>
+
+1. Under **People**, open **Employees** and choose the person.
+
+2. Below **NI number**, type the number in **GMC number**, **NMC PIN number** or **GPhC number**, then select **Save**.
+
+   <Shot src="compliance/record-a-professional-registration-2" alt="Grace Tanaka's Details tab. Below NI number, NMC PIN number holds 00X0000X, a made-up number, highlighted and numbered 2." />
+
+</Steps>
+
+A GMC or GPhC number is seven digits. An NMC PIN is two digits, a letter, four digits and a letter. The **GMC number** also covers the Welsh list.
+
+## Look it up now
+
+<Steps>
+
+1. Select the **Compliance** tab. **Registrations** is first.
+
+2. Beside the register, select **Check now**.
+
+   <Shot src="compliance/record-a-professional-registration-3" alt="Grace Tanaka's Compliance tab. Registrations: NMC, 00X0000X, Not checked yet (not verified), next check 3 Mar 2027. The links Check now and On the register are highlighted and numbered 2." />
+
+3. Select **Check now** again on the page that asks.
+
+   <Shot src="compliance/record-a-professional-registration-4" alt="The page 'Check Grace Tanaka's NMC registration now?', saying only the lookup is recorded, not a check, because this register's parser is not yet verified. The Check now button is highlighted and numbered 3." />
+
+</Steps>
+
+The message at the top gives the register's own words and name, such as "NMC: Effective registration (Grace Tanaka)".
+
+<Shot src="compliance/record-a-professional-registration-5" alt="Registrations after a lookup: NMC, 00X0000X, last result Effective registration (not verified), name shown Grace Tanaka, checked 3 Mar 2027, next check 10 Mar 2027." />
+
+**Not verified** means Practice HR has not yet been tested against that register. Until then, lookups run only from **Check now** and record no check: the message ends "No check was recorded: this register's parser is not yet verified."
+
+## When a lookup fails
+
+- "the number was not found on the register." Check the number with the person, or use **On the register**.
+- "the register shows [name], not this person." The number is probably wrong. Correct it on the **Details** tab.
+- A problem, such as "Suspended", shows in amber. Speak to the person and their manager that day.
+- "the page could not be read". The last result stands; try later. After three in a row, that register's scheduled lookups pause until a **Check now** reads the page.
+
+<Shot src="compliance/record-a-professional-registration-6" alt="Registrations after a lookup that failed: last result 'Could not be read on 3 Mar 2027; last result: Effective registration (not verified)', checked 24 Feb 2027." />
+
+<Sources />

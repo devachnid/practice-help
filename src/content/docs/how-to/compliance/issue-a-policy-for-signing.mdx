@@ -1,0 +1,76 @@
+---
+title: Issue a policy for signing
+description: Add a practice policy, say who must sign it, and issue a version for them to read and sign.
+kind: task
+roles: [hr-manager, practice-manager]
+area: Compliance
+sidebar:
+  order: 5
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#issuing-a-policy
+  - practice-hr/docs/admin/compliance.md#policies
+  - practice-hr/docs/admin/compliance.md#re-authentication
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/documents/admin.py
+  - practice-hr/documents/forms.py
+  - practice-hr/documents/services/policies.py
+  - practice-hr/documents/services/due.py
+  - practice-hr/templates/documents/admin/issue.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Staff sign each practice policy that applies to them. Issuing a new version asks them to sign again.
+
+<Steps>
+
+1. In the admin, under **Compliance**, open **Policies** and select **+**.
+
+2. Type the **Title**.
+
+3. In **Positions**, move the titles that must sign it to **Chosen positions**. Leave it empty for everyone.
+
+   <Shot src="compliance/issue-a-policy-for-signing-1" alt="The add policy form. Title Chaperone policy, and under Positions, Chosen positions holds Healthcare Assistant, Lead Nurse and Practice Nurse, highlighted and numbered 3." />
+
+4. Select **Save and continue editing**.
+
+5. Select **Issue new version** at the top.
+
+6. Type a **Label**, such as v1 or October edition.
+
+7. Check **Issued on** and set **Sign within (days)**.
+
+8. In **File**, choose the policy: a PDF, JPEG, PNG or DOCX.
+
+9. Select **Issue this version**.
+
+   <Shot src="compliance/issue-a-policy-for-signing-2" alt="The Issue a new version form: Label v1, Issued on 03/03/2027, Sign within (days) 28, File example-policy.pdf, and the Issue this version button, highlighted and numbered 9." />
+
+</Steps>
+
+You see "Chaperone policy (v1) issued. Everyone it applies to is asked to sign it."
+
+## What happens next
+
+Everyone it applies to sees it under **Policies** in their menu, including anyone who signed an earlier version. A later starter has the same number of days from their first day.
+
+Each person's **Compliance** tab shows its status and sign-by date. **Compliance** › **Signatures** lists who has signed.
+
+<Shot src="compliance/issue-a-policy-for-signing-3" alt="The Policies part of Grace Tanaka's Compliance tab: Chaperone policy, v1, Awaiting signature, sign by 31 Mar 2027, with an Open the policy link." />
+
+Nobody is emailed when you issue it. The morning email reminds each person from 60 days before the sign-by date (see **Reminder settings**), if their login is switched on. Once it is overdue, HR admins are reminded too.
+
+You cannot sign for anyone. Each person signs for themselves, with their password or a passkey, every time: see [Read and sign a policy](/how-to/my-record/read-and-sign-a-policy/).
+
+A version cannot be changed or deleted: to put a mistake right, issue another.
+
+## If something goes wrong
+
+- "This policy already has a version with that label." Use a new label.
+- "The issue date cannot be after today." or "The issue date cannot be before the current version's…" Change **Issued on**.
+- "This file is not a PDF." The file is not what its name says. Save it again as a PDF.
+
+<Sources />

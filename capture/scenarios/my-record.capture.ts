@@ -6,6 +6,7 @@ import { pdfUpload } from '../example-file';
 import { PERSONAS } from '../personas';
 import {
   askForEvidence as askFor,
+  issuePolicy,
   needFor,
   recordCheck as recordCheckFor,
   recordTraining as recordTrainingFor,
@@ -32,24 +33,6 @@ const needForReceptionists = (asPersona: AsPersona, list: 'checks/checktype' | '
 const askForEvidence = (asPersona: AsPersona, check: string) => askFor(asPersona, SOPHIE, check);
 const recordCheck = (asPersona: AsPersona, check: string, doneOn: string) => recordCheckFor(asPersona, SOPHIE, check, doneOn);
 const recordTraining = (asPersona: AsPersona, course: string, doneOn: string) => recordTrainingFor(asPersona, SOPHIE, course, doneOn);
-
-/** Jo adds a policy for everyone and issues its first version (today, 14 days to sign). */
-async function issuePolicy(asPersona: AsPersona, title: string, label: string) {
-  const page = await asPersona('hr', 'hr');
-  await page.goto('/admin/documents/policy/add/');
-  await page.getByLabel('Title').fill(title);
-  await reloads(page, () => page.getByRole('button', { name: 'Save and continue editing' }).click());
-  await page.getByRole('link', { name: 'Issue new version' }).click();
-  await page.getByLabel('Label').fill(label);
-  await page
-    .locator('#id_upload')
-    .setInputFiles(pdfUpload('example-policy.pdf', 'Example policy', [`${title} (${label})`, 'Not a real policy: for the help site pictures.']));
-  await reloads(page, () => page.getByRole('button', { name: 'Issue this version' }).click());
-  await expect(page.getByText(`${title} (${label}) issued.`)).toBeVisible();
-  await page.close();
-}
-
-
 
 /** Jo adds a file to Sophie's record that she may see (Files > Add). */
 async function addDocument(asPersona: AsPersona, category: string, title: string) {

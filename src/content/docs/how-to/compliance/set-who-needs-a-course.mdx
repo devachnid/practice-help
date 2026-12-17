@@ -1,0 +1,68 @@
+---
+title: Set who needs a course or check
+description: Say which job titles need a training course or a check, and what changes for the people in those jobs.
+kind: task
+roles: [hr-manager, practice-manager]
+area: Compliance
+sidebar:
+  order: 4
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#how-to-say-who-needs-a-course
+  - practice-hr/docs/guides/hr-administrator.md#how-to-say-which-titles-need-a-check
+  - practice-hr/docs/admin/compliance.md#courses
+  - practice-hr/docs/admin/compliance.md#check-types
+  - practice-hr/docs/admin/compliance.md#how-training-works
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/training/models.py
+  - practice-hr/training/services/training.py
+  - practice-hr/training/services/due.py
+  - practice-hr/checks/services/checks.py
+  - practice-hr/checks/services/due.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Each course and check lists the job titles that need it, in **Positions**. A person needs it while the title of their main position is on that list. Nobody needs anything until you set this.
+
+## Before you start
+
+Record the training people already have, and verify what they uploaded, first. Otherwise the next morning's email tells everyone their training is missing. See [Record training for someone](/how-to/team/record-training-for-someone/).
+
+<Steps>
+
+1. In the admin, under **Compliance**, open **Courses** and choose the course.
+
+2. For a course everyone needs, switch on **Required of everyone**.
+
+3. Otherwise, move each title that needs it to **Chosen positions**.
+
+   <Shot src="compliance/set-who-needs-a-course-1" alt="The Fire safety course: Validity months 12, Required of everyone off, and under Positions, Chosen positions holds Reception Manager and Receptionist, highlighted and numbered 3. Delivery is Online." />
+
+4. Check **Validity months** and **Delivery**, then select **Save**.
+
+</Steps>
+
+For a check, do the same under **Compliance** › **Check types**. A check type has no **Required of everyone**.
+
+## When it takes effect
+
+At once. Everyone already in those jobs needs it from that moment, and the pages show it straight away: the training matrix, their record and their manager's **My team**. Anyone with no record shows as **Missing**.
+
+<Shot src="compliance/set-who-needs-a-course-2" alt="The training matrix for the Reception team. Fire safety: Sophie Brennan Current to 5 Oct 2027; Rosa Delgado, Liam Doyle, Tomasz Kowal and Aisha Rahman Missing. The Fire safety column is highlighted." />
+
+The next morning's email tells HR. For a course, it tells each person who owes it too. For a check, it tells them only if the check type has **Remind person** on. A person is emailed only if their login is switched on.
+
+Someone who moves into one of those jobs needs it from the day their new position starts.
+
+If you take a title off, nobody in that job is chased for it any more. Their records stay, shown as **Not required**.
+
+## Related tasks
+
+- [Record a check](/how-to/compliance/record-a-check/)
+- [Issue a policy for signing](/how-to/compliance/issue-a-policy-for-signing/)
+- [Record a professional registration](/how-to/compliance/record-a-professional-registration/)
+
+<Sources />

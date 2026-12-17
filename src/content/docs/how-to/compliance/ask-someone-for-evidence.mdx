@@ -1,0 +1,82 @@
+---
+title: Ask someone for evidence
+description: Ask someone to upload a document for one of their checks, such as a new passport, then record the result.
+kind: task
+roles: [hr-manager, practice-manager]
+area: Compliance
+sidebar:
+  order: 2
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#asking-someone-for-evidence
+  - practice-hr/docs/admin/compliance.md#asking-the-person-for-evidence
+  - practice-hr/docs/admin/compliance.md#what-each-status-means
+  - practice-hr/docs/admin/compliance.md#who-sees-what
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/checks/admin.py
+  - practice-hr/checks/services/checks.py
+  - practice-hr/checks/services/due.py
+  - practice-hr/templates/checks/admin/ask.html
+  - practice-hr/templates/checks/admin/complete.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Use this when someone has a document you need for a check, such as a new passport. They upload it on their **My record** page.
+
+<Steps>
+
+1. In the admin, under **Compliance**, open **Checks** and select **Ask for evidence** at the top.
+
+   <Shot src="compliance/ask-someone-for-evidence-1" alt="The Checks list, with three References checks. The Ask for evidence button at the top right is highlighted." />
+
+2. Choose the **Person** and the **Check**, then select **Ask for evidence**.
+
+   <Shot src="compliance/ask-someone-for-evidence-2" alt="The Ask for evidence form. Person Sophie Brennan, Check Right to work, and the Ask for evidence button, highlighted and numbered 2." />
+
+</Steps>
+
+You see "Sophie Brennan has been asked for their Right to work evidence. They see it on My record."
+
+<Shot src="compliance/ask-someone-for-evidence-3" alt="The waiting check, Right to work for Sophie Brennan, with the message 'Sophie Brennan has been asked for their Right to work evidence. They see it on My record.' highlighted. Record the result is at the top right." />
+
+**Practice HR does not email them**, so tell them. A starter sees the request on **Getting started** until their first day.
+
+To renew a check someone already has, open that check, select **Ask the person for evidence**, then **Ask for evidence**.
+
+## While you wait
+
+The check shows as **Awaiting** on their record and in their line manager's counts. A renewal is different: the check keeps its status, such as **Due soon**, until you record the new one.
+
+Until they upload, the check is still owed, so the morning email lists it as missing. Once they have uploaded, nobody is reminded: it waits for you. A renewal is still reminded of as due soon or lapsed until you record it.
+
+For a check with only a number, such as DBS, they are told you will record it with them.
+
+## Record what they send
+
+<Steps>
+
+1. Under **Compliance**, open **Checks** and choose their waiting check.
+
+2. Select **Record the result**. Their file is linked at the top of the form.
+
+3. Fill in the result as in [Record a check](/how-to/compliance/record-a-check/), then select **Record the result**.
+
+   <Shot src="compliance/ask-someone-for-evidence-4" alt="The Record the result form for Right to work for Sophie Brennan. The uploaded file example-evidence.pdf is highlighted at the top. Done on 03/03/2027, Outcome Clear, and the Record the result button, highlighted and numbered 3." />
+
+</Steps>
+
+You see "Right to work for Sophie Brennan: recorded."
+
+## If something goes wrong
+
+- "Already asked." A request for that check is still waiting. Record its result instead.
+
+## Related tasks
+
+- [Upload evidence HR asked for](/how-to/my-record/upload-evidence-hr-asked-for/)
+- [See your team's checks](/how-to/team/see-your-teams-checks/)
+
+<Sources />
