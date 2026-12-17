@@ -4,7 +4,7 @@ const launchOptions = process.env.PW_CHROMIUM_PATH ? { executablePath: process.e
 
 // Two builds, both with the _fixtures test pages:
 //   default  -> dist/        on :4321  (runs every spec; what later site tests run against)
-//   drafts   -> dist-drafts/ on :4322  (SHOW_DRAFTS=1; drafts.spec.ts and the draft pages in a11y.spec.ts)
+//   drafts   -> dist-drafts/ on :4322  (SHOW_DRAFTS=1 OUT_DIR=dist-drafts, set only by serve-test-sites.sh; drafts.spec.ts and the draft pages in a11y.spec.ts)
 export default defineConfig({
   testDir: 'tests/site',
   webServer: {

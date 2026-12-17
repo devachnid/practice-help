@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // Later tasks add one page of each kind to these lists. Published pages are checked
-// against the default build; draft pages against the SHOW_DRAFTS=1 build (the "drafts"
+// against the default build; draft pages against the SHOW_DRAFTS=1 build (dist-drafts/, the "drafts"
 // project), since the default build leaves them out. Move a page across when it is approved.
 const PAGES = ['/', '/_fixtures/components/'];
 const DRAFT_PAGES = [

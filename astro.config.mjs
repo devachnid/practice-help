@@ -2,10 +2,12 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import inlineScriptHashes from './integrations/inline-script-hashes.mjs';
+import { chooseOutDir } from './integrations/out-dir.mjs';
 
 export default defineConfig({
-  // SHOW_DRAFTS=1 builds into its own folder so both builds can exist side by side.
-  outDir: process.env.SHOW_DRAFTS === '1' ? './dist-drafts' : './dist',
+  // Always ./dist, with or without SHOW_DRAFTS (Vercel serves dist). Only the local site tests
+  // set OUT_DIR=dist-drafts, so the two builds can sit side by side.
+  outDir: chooseOutDir(),
   site: 'https://help.ashgrovemedicalgroup.app',
   // Strict CSP: Astro hashes the inline scripts and styles Starlight emits.
   // frame-ancestors is ignored in a <meta>, so it is sent as a header (vercel.json).

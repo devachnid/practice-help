@@ -52,7 +52,7 @@ Two Vercel projects are built from this repo's `main` branch. Both use `vercel.j
 
 Rules for both projects:
 
-- Leave the build command and output directory as `vercel.json` sets them. Do not set `FIXTURES`, and do not point either project at `dist-drafts/`. That folder is only for local tests.
+- Leave the build command and output directory as `vercel.json` sets them. Do not set `FIXTURES` or `OUT_DIR`. Both projects build into `dist/`, drafts or not. `dist-drafts/` is only for the local site tests, which set `OUT_DIR` themselves.
 - Do not set `SHOW_DRAFTS` on `practice-help`. Without it, draft pages are not built, so they cannot be published by mistake.
 - Set `SHOW_DRAFTS=1` on `practice-help-review` for Production and Preview.
 
