@@ -37,6 +37,23 @@ async function hrAs(browser: Browser, persona: 'employee' | 'pm'): Promise<Page>
   return openPage(context);
 }
 
+/** Gives Sophie a passkey through her Account page, as she would add one. A
+ *  virtual authenticator stands in for the device's own prompt. */
+async function addPasskeyForSophie(browser: Browser, name: string): Promise<void> {
+  const page = await hrAs(browser, 'employee');
+  await page.goto('/accounts/account/');
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('WebAuthn.enable');
+  await cdp.send('WebAuthn.addVirtualAuthenticator', {
+    options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true },
+  });
+  const form = page.locator('#passkey-form');
+  await form.getByLabel('Passkey name').fill(name);
+  await form.getByRole('button', { name: 'Add a passkey' }).click();
+  await expect(page.getByRole('row', { name: new RegExp(name) })).toBeVisible();
+  await page.context().close();
+}
+
 /** Runs Python in Practice HR's shell (capture env, same clock) and returns its last line. */
 function hrShell(code: string, env: Record<string, string> = {}): string {
   const r = manage('practice-hr', ['shell', '-c', code], env);
@@ -165,9 +182,12 @@ test('forgotten-password: the link, the form, the email page, a new password and
   await shot(page, 'getting-started/forgotten-password-3', { clip: page.locator('.auth-wrap') });
 
   // The link in "Reset your Practice HR password" (Sophie given a password first).
+  // She has a passkey too, made here, so the page offers Also remove all my passkeys.
+  await addPasskeyForSophie(browser, 'Work PC');
   const reset = await signedOut(browser, HR);
   await reset.goto(passwordLink(SOPHIE, true));
   await expect(reset.getByRole('heading', { name: 'Choose a new password' })).toBeVisible();
+  await expect(reset.getByLabel('Also remove all my passkeys')).toBeVisible();
   await highlight(reset, reset.getByRole('button', { name: 'Change password and sign in' }), '4');
   await shot(reset, 'getting-started/forgotten-password-4', { clip: reset.locator('.auth-wrap') });
 
@@ -188,9 +208,12 @@ test('forgotten-password: the link, the form, the email page, a new password and
 test('finding-your-way: the menus of both apps, as an employee and as a manager', async ({ browser, asPersona }) => {
   for (const [persona, n] of [['employee', 1], ['pm', 2]] as const) {
     const hr = await hrAs(browser, persona);
+    // Keep the passkey offer away (it shows only to some browsers, just after
+    // signing in): the snooze the Not now button sets, set before the page loads.
+    await hr.addInitScript(() => localStorage.setItem('rota-passkey-snooze', '99999999999999'));
     await hr.setViewportSize({ width: 1280, height: 260 });
     await hr.goto('/');
-    await hr.getByRole('button', { name: 'Not now' }).click();
+    await expect(hr.locator('#passkey-nudge')).toBeHidden();
     // The left part only: the menu, without the email address and Log out at the far right.
     await shot(hr, `getting-started/finding-your-way-hr-${n}`, { rect: { x: 0, y: 0, width: 720, height: 140 } });
   }

@@ -1,0 +1,60 @@
+---
+title: Claim an open shift
+description: Offer to work a shift a manager has posted in Shift Central, and what happens after you claim it.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Shifts and messages
+sidebar:
+  order: 2
+sources:
+  - shift-central/docs/admin/engagement.md#claiming
+  - shift-central/docs/admin/engagement.md#deciding
+  - shift-central/docs/admin/engagement.md#what-staff-see-who-is-told-and-when
+  - shift-central/templates/shifts/open_shifts.html
+  - shift-central/templates/shifts/open_claim_dialog.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+An open shift is a gap a manager wants filled. You see the ones offered to your team or to everyone, and you are emailed when one is posted.
+
+<Steps>
+
+1. Select **Rota** › **Open shifts**. Each card shows the day, the times, the department and any comment.
+
+2. On the shift you want, select **Claim**.
+
+   <Shot src="shifts/claim-an-open-shift-1" alt="Two open shift cards. Tue 9 Mar 09:00–13:00 already says 'You've claimed this.' with Withdraw my claim. Sat 13 Mar 09:00–12:00, Reception AG, Saturday flu clinic, for Reception, has its Claim button highlighted and numbered 2." />
+
+3. Under **How will you work it?**, choose **Normal hours**, **Overtime – paid** or **Overtime – TOIL**. Add a **Note for the manager** if you want. Only managers see it.
+
+4. Select **Claim it**.
+
+   <Shot src="shifts/claim-an-open-shift-2" alt="The Claim this shift box for Saturday 13 March, 09:00–12:00, Reception AG. Under How will you work it?, Overtime – paid is chosen. The Note for the manager reads 'Happy to do this one.' The Claim it button is highlighted and numbered 4." />
+
+</Steps>
+
+The card now says **You've claimed this.**
+
+<Shot src="shifts/claim-an-open-shift-3" alt="The Sat 13 Mar 09:00–12:00 card now reads 'You've claimed this.' Its Withdraw my claim link is highlighted." />
+
+## What happens next
+
+The team's managers are emailed. Other people may claim the same shift, and a manager chooses one.
+
+- **Approved:** you are emailed, and the shift appears on your rota.
+- **Declined:** you are emailed, and the shift stays open for others.
+- **Filled by someone else, or withdrawn:** you are told.
+
+A manager cannot approve your claim if you have approved leave at that time. Sort out the leave with them first.
+
+## Change your mind
+
+Select **Withdraw my claim** on the card. Nobody is told.
+
+Once the day has passed, the shift cannot be claimed and shows as "expired".
+
+<Sources />

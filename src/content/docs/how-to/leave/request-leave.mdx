@@ -1,0 +1,64 @@
+---
+title: Request leave
+description: Ask your manager for time off in Shift Central, for whole days, half a day or a few hours.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 1
+sources:
+  - shift-central/docs/admin/leave.md#requesting-leave-staff
+  - shift-central/docs/admin/leave.md#emails-and-the-reminder
+  - shift-central/templates/leave/request.html
+  - shift-central/leave/views/request.py
+  - shift-central/templates/leave/mine.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Clip from '../../../../components/Clip.astro';
+import Sources from '../../../../components/Sources.astro';
+
+You ask for time off in Shift Central. Your manager approves or declines it.
+
+<Steps>
+
+1. Select **Time off** › **My leave**, then **Request time off +**. The page shows your annual leave remaining, what is available to request and your TOIL.
+
+2. Choose the **Type of time off**. Only the types you can ask for are listed, such as Holiday and TOIL. A manager records sickness.
+
+3. Choose the **First day off** and **Last day off**. For one day, give the same date twice.
+
+4. Choose **Days to include**: **Whole day**, **Morning**, **Afternoon** or **Times**. The last three are for one day only. With **Times**, give the **Start** and **Finish**.
+
+   <Clip src="leave/request-leave-1" caption="One day off on Thursday 18 March. Whole day costs 7 h 30 min, Morning 3 h 45 min, and Times from 14:00 to 16:15 costs 2 h 15 min." />
+
+5. Check each day's cost and your balance before and after. Add a **Note for your manager** if you want, then select **Send request**.
+
+   <Shot src="leave/request-leave-2" alt="The request form for Holiday, 15 to 19 March 2027, whole days. A table shows 7 h 30 min for each day, 37 h 30 min in total, and 'Balance before 210 h, after 172 h 30 min'. The Send request button is highlighted and numbered 5." />
+
+</Steps>
+
+Your request appears in **My leave** as **Waiting for approval**.
+
+<Shot src="leave/request-leave-3" alt="The My leave table. The new row, Waiting for approval, Holiday, 15 Mar 2027 to 19 Mar 2027, Whole day, is highlighted." />
+
+## What happens next
+
+- Your managers are emailed. Colleagues see the request on the rota, hatched and marked "requested".
+- It comes off **Available to request** straight away, but not off your annual leave remaining until it is approved.
+- You get an email when it is approved or declined, with any note from your manager.
+
+You cannot withdraw a waiting request yourself. Ask your manager to decline it.
+
+## If Send request does not appear
+
+The page says why, at the top or where the button would be:
+
+- the request costs more than you have available
+- a day is in a blackout period, when your team cannot take leave
+- you already have leave on one of the days, waiting or approved
+- the dates are outside this leave year and the next.
+
+<Sources />

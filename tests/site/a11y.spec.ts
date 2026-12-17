@@ -12,6 +12,13 @@ const DRAFT_PAGES = [
   '/getting-started/forgotten-password/',
   '/getting-started/finding-your-way/',
   '/getting-started/put-shift-central-on-your-phone/',
+  '/how-to/leave/request-leave/',
+  '/how-to/leave/cancel-or-change-leave/',
+  '/how-to/leave/read-your-leave-statement/',
+  '/how-to/leave/check-your-sick-pay/',
+  '/how-to/shifts/see-your-shifts/',
+  '/how-to/shifts/claim-an-open-shift/',
+  '/how-to/shifts/read-messages-and-notices/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

@@ -1,0 +1,51 @@
+---
+title: See your shifts
+description: Find your shifts on the Shift Central rota, on a computer or on your phone.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Shifts and messages
+sidebar:
+  order: 1
+sources:
+  - shift-central/docs/admin/rota.md#options-and-filters
+  - shift-central/docs/admin/rota.md#on-a-phone
+  - shift-central/docs/admin/rota.md#time-off-on-the-grid
+  - shift-central/templates/shifts/grid.html
+  - shift-central/templates/shifts/_grid_phone.html
+  - shift-central/templates/shifts/options_dialog.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Your shifts are on the rota in Shift Central, with everyone else's.
+
+## On a computer
+
+<Steps>
+
+1. Select **Rota**. It shows one week, with today's column shaded. Use **‹** and **›** to move a week, and **Today** to come back. **Show** and **from** choose how many weeks and where they start.
+
+2. To put your own row first, select **Options**, tick **My shifts on top**, then select **Save options**. **Only my shifts** hides everyone else.
+
+   <Shot src="shifts/see-your-shifts-1" alt="The rota Options box with a list of tick boxes. My shifts on top is ticked, highlighted and numbered 2." />
+
+</Steps>
+
+Your options are saved for you, wherever you open the rota.
+
+<Shot src="shifts/see-your-shifts-2" alt="The rota for the week of Monday 1 March 2027. Sophie Brennan's row is first and highlighted: 08:00–16:15, 45 min break, Reception PMC, Monday to Friday. Other staff follow, and Wednesday 3 March is shaded." />
+
+Approved leave shows on the rota in place of the shift it covers. Leave still waiting for approval is hatched and marked "requested".
+
+## On a phone
+
+On a phone the rota is a list: a card for each day, with your shift first, or **No shift**. Today's card has a coloured border. Open **Whole team** to see who else is working.
+
+<Shot src="shifts/see-your-shifts-3" alt="The rota on a phone. Day cards for Monday 1, Tuesday 2 and Wednesday 3 March, each showing 08:00-16:15 45 min break Reception PMC. On today's card, Wednesday, the shift is highlighted and Whole team is open, listing colleagues and their shifts. The bottom bar has Rota, Time off, Messages and Menu." phone />
+
+On most phones, turning the phone sideways shows the full grid.
+
+<Sources />

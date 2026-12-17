@@ -135,6 +135,24 @@ export async function highlight(page: Page, locator: Locator, label?: string): P
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (!box) throw new Error('highlight: the element has no box (is it visible?)');
+  await drawHighlight(page, box, label);
+}
+
+/** One outline round two elements (a label and its value, say), from the top
+ *  left of the first to the bottom right of the second. */
+export async function highlightBoth(page: Page, first: Locator, second: Locator, label?: string): Promise<void> {
+  await first.scrollIntoViewIfNeeded();
+  const a = await first.boundingBox();
+  const b = await second.boundingBox();
+  if (!a || !b) throw new Error('highlightBoth: an element has no box (is it visible?)');
+  const x = Math.min(a.x, b.x);
+  const y = Math.min(a.y, b.y);
+  const right = Math.max(a.x + a.width, b.x + b.width);
+  const bottom = Math.max(a.y + a.height, b.y + b.height);
+  await drawHighlight(page, { x, y, width: right - x, height: bottom - y }, label);
+}
+
+async function drawHighlight(page: Page, box: Box, label?: string): Promise<void> {
   const vp = page.viewportSize() ?? DESKTOP;
   const g = highlightGeometry(box, vp);
   await page.evaluate(
@@ -199,4 +217,22 @@ export async function clip(
   } finally {
     await browser.close();
   }
+}
+
+/** A rect (CSS pixels) from the top of `top` to the bottom of `bottom`, padded,
+ *  for shot(..., { rect }). The viewport is first made as tall as the page and
+ *  scrolled to the top, so the rect, highlights and screenshot all use the same
+ *  coordinates. Call it before highlight(). */
+export async function spanRect(page: Page, top: Locator, bottom: Locator, pad = 12) {
+  const vp = page.viewportSize() ?? DESKTOP;
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (height > vp.height) await page.setViewportSize({ width: vp.width, height });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const a = await top.boundingBox();
+  const b = await bottom.boundingBox();
+  if (!a || !b) throw new Error('spanRect: an element has no box (is it visible?)');
+  const x = Math.max(0, Math.min(a.x, b.x) - pad);
+  const y = Math.max(0, a.y - pad);
+  const right = Math.min(vp.width, Math.max(a.x + a.width, b.x + b.width) + pad);
+  return { x, y, width: right - x, height: b.y + b.height + pad - y };
 }

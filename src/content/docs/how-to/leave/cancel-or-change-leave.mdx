@@ -1,0 +1,59 @@
+---
+title: Cancel or change leave
+description: Ask your manager to cancel approved leave, and what to do when you want different dates.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 2
+sources:
+  - shift-central/docs/admin/leave.md#requesting-leave-staff
+  - shift-central/docs/admin/leave.md#cancelling-editing
+  - shift-central/docs/admin/leave.md#emails-and-the-reminder
+  - shift-central/templates/leave/mine.html
+  - shift-central/templates/leave/cancel_dialog.html
+  - shift-central/leave/services/bookings.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Your manager cancels leave. You ask them to, from **My leave**.
+
+## Ask to cancel approved leave
+
+<Steps>
+
+1. Select **Time off** › **My leave**.
+
+2. Find the leave and select **Request cancellation**. The link shows on approved leave that has not ended yet.
+
+   <Shot src="leave/cancel-or-change-leave-1" alt="The My leave table. The Request cancellation link on the approved Holiday, 5 Apr 2027 to 9 Apr 2027, is highlighted and numbered 2." />
+
+3. Add a **Note** if you want, then select **Ask to cancel**. The note replaces the one you sent with the request.
+
+   <Shot src="leave/cancel-or-change-leave-2" alt="The Ask to cancel time off box for Sophie Brennan's Holiday, 5 Apr 2027 to 9 Apr 2027. It says 'Your manager will be asked to approve the cancellation.' The Note reads 'My plans have changed.' The Ask to cancel button is highlighted and numbered 3." />
+
+</Steps>
+
+The leave now shows **Cancellation requested**.
+
+<Shot src="leave/cancel-or-change-leave-3" alt="The My leave table. The Holiday, 5 Apr 2027 to 9 Apr 2027, now has the status Cancellation requested, with the note 'My plans have changed.' It is highlighted." />
+
+Your managers are emailed. Until one of them decides, the leave stands and colleagues still see it as approved. You get an email saying your time off has been cancelled or kept.
+
+## Change your dates
+
+You cannot edit leave yourself. Either:
+
+- ask to cancel it, as above, and then [request the new dates](/how-to/leave/request-leave/), or
+- ask your manager to change it. A manager can move the dates, for example to end your leave early and keep the days already taken.
+
+## Leave that is waiting or already over
+
+- **Waiting for approval:** there is no **Request cancellation** link. Ask your manager to decline it.
+- **In the past:** ask your manager. Only a manager can cancel leave that has ended.
+
+<Sources />

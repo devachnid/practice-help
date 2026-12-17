@@ -1,0 +1,44 @@
+---
+title: Check your sick pay
+description: See how many days of full and half sick pay you have left, and how a sickness was paid.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 4
+sources:
+  - shift-central/docs/admin/absence.md#sick-pay
+  - shift-central/docs/admin/leave.md#the-statement-and-how-to-read-it
+  - shift-central/templates/leave/_sick_pay.html
+  - shift-central/templates/leave/_sick_pay_split.html
+  - practice-hr/docs/admin/people.md
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+If your contract has a sick pay scheme, Shift Central shows how much full pay and half pay you have left. It counts days, not money. Your pay itself comes from payroll.
+
+If you see no **Sick pay** block, your contract in Practice HR has no scheme recorded. Ask HR if you think it should.
+
+<Steps>
+
+1. Select **Time off** › **My leave**.
+
+2. Below the summary at the top of the statement, find **Sick pay**. **Full pay left** and **Half pay left** are in working days, out of what your scheme gives, with the days you have used.
+
+   <Shot src="leave/check-your-sick-pay-1" alt="The Sick pay block. Full pay left: 128 days of 130 (6 months), 2 used. Half pay left: 130 days of 130 (6 months). Both are highlighted. Below: 'Working days, counted over the 12 months from 4 Mar 2026 to 3 Mar 2027; a day drops out a year after it was taken. When full and half pay are both used, only statutory sick pay applies.'" />
+
+3. To see how one sickness was paid, find it in the list of your leave at the bottom of the page and select **View**.
+
+   <Shot src="leave/check-your-sick-pay-2" alt="Part of the View box for a sickness on Tue 9 and Wed 10 February. The line 'Sick pay: full pay 2 days' is highlighted. Below it, each day uses 7 h 30 min, 15 h in total." />
+
+</Steps>
+
+The days are counted over the last 12 months. A day drops out of the count a year after it was taken, so your sick pay comes back gradually. When full pay and half pay are both used up, only statutory sick pay applies.
+
+Nobody is emailed when your full or half pay runs out.
+
+<Sources />

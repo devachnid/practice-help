@@ -1,0 +1,52 @@
+---
+title: Read messages and notices
+description: Read the messages managers send you in Shift Central, and the practice notice board.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Shifts and messages
+sidebar:
+  order: 3
+sources:
+  - shift-central/docs/admin/engagement.md#messages
+  - shift-central/docs/admin/engagement.md#the-notice-board
+  - shift-central/templates/messaging/inbox.html
+  - shift-central/templates/messaging/message.html
+  - shift-central/templates/messaging/notices.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Managers send messages to people or teams, and post notices for everyone to read.
+
+## Read a message
+
+Each message is also emailed to you in full. If you have [notifications on your phone](/getting-started/put-shift-central-on-your-phone/), you get the subject there too.
+
+<Steps>
+
+1. Select **Messages**. The number beside it is how many you have not opened. Unopened messages are in bold.
+
+2. Select a message's subject to open it.
+
+   <Shot src="shifts/read-messages-and-notices-1" alt="The Messages inbox, with From, Subject and Sent columns. The message from Rosa Delgado, 'Easter rota is out', sent 3 Mar 2027 10:00, is highlighted and numbered 2. Messages in the sidebar shows 2." />
+
+</Steps>
+
+Opening a message marks it read. **Back to messages** returns to the list.
+
+<Shot src="shifts/read-messages-and-notices-2" alt="The message 'Easter rota is out', from Rosa Delgado, Wednesday 3 March 2027 10:00. It says the Easter rota is on Shift Central and to see Rosa by Friday to swap a shift. Messages in the sidebar now shows 1." />
+
+You cannot reply in Shift Central. To answer, follow what the message says or speak to the sender.
+
+## Read the notice board
+
+Select **Notice board**. You see notices for everyone and for your team. Pinned notices, marked 📌, stay at the top. The rest are newest first.
+
+<Shot src="shifts/read-messages-and-notices-3" alt="The Notice board with two notices dated 3 Mar 2027: the pinned 'Fire drill on Thursday' at the top, then 'Car park resurfacing'." />
+
+A notice can have a last day, after which it comes down. You are emailed or notified about a new notice only if the manager who posted it chose to tell staff.
+
+<Sources />

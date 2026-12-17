@@ -1,0 +1,52 @@
+---
+title: Read your leave statement
+description: Find your leave balance in Shift Central and see which days and requests make it up.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 3
+sources:
+  - shift-central/docs/admin/leave.md#the-statement-and-how-to-read-it
+  - shift-central/templates/leave/_statement.html
+  - shift-central/templates/leave/mine.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Your leave statement shows your allowance, what you have taken and what is left. Shift Central counts leave in hours.
+
+<Steps>
+
+1. Select **Time off** › **My leave**. The statement is at the top.
+
+2. To see another year, change the **Leave year** box. It offers last year, this year and next year.
+
+</Steps>
+
+## The summary
+
+**Annual leave remaining**, in bold, is what you have left this leave year, bank holidays included. **Available to request** shows only while you have requests waiting: it is what is left once they are counted.
+
+<Shot src="leave/read-your-leave-statement-1" alt="The top of the statement for leave year 2027: annual leave allowance 187 h 30 min, bank holiday allowance 60 h, adjustments 0 min, taken 37 h 30 min, bank holiday balance 60 h. Annual leave remaining, 210 h, is highlighted. Available to request is 202 h 30 min, '210 h less requests waiting for approval'. TOIL lines are all 0 min." />
+
+## How it is worked out
+
+This table lists every line behind the summary: your allowances, any adjustments, and each day of leave with its cost. A request still waiting is shown as **Requested** and comes off what is available, not off what remains.
+
+<Shot src="leave/read-your-leave-statement-2" alt="The How it is worked out table. Allowance lines, then five Holiday days from Mon 5 Apr to Fri 9 Apr, each '(annual, rota)' at −7 h 30 min. The line 'Requested: Holiday 18 Mar −7 h 30 min' is highlighted. Below are annual leave remaining 210 h, available to request 202 h 30 min, the TOIL lines, and a second table, Leave that draws on no allowance, listing Sick leave on Tue 9 Feb and Wed 10 Feb." />
+
+The words in brackets say which allowance a day came from (annual or bank holiday) and where its hours came from, usually your shift on the **rota**. A day you have no shift costs nothing and says **no shift**, as on this Monday-to-Thursday worker's Friday.
+
+<Shot src="leave/read-your-leave-statement-3" alt="Liam Doyle's How it is worked out table. Holiday from Mon 12 Apr to Thu 15 Apr costs 7 h 30 min a day. The line 'Fri 16 Apr: Holiday (annual, no shift) 0 min' is highlighted. Annual leave remaining is 168 h." />
+
+Sickness, training and other leave that uses no allowance are listed in their own table, **Leave that draws on no allowance**. They do not change your balance.
+
+If your contract has a sick pay scheme, a **Sick pay** block shows too. See [Check your sick pay](/how-to/leave/check-your-sick-pay/).
+
+If a figure looks wrong, ask your manager. Only a manager can correct it.
+
+<Sources />

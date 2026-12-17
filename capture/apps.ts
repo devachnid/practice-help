@@ -230,3 +230,18 @@ export function sessionKey(app: string, email: string, allTeams = false, unlinke
   if (r.status !== 0) throw new Error(`login failed for ${email} on ${app}: ${r.stderr}`);
   return r.stdout.trim().split('\n').pop()!.trim();
 }
+
+/** Runs Python in an app's shell (capture env, same clock) and returns its last
+ *  line of output. For capture-only set-up that no screen offers. */
+export function appShell(app: AppName, code: string, env: Record<string, string> = {}): string {
+  const r = manage(app, ['shell', '-c', code], env);
+  if (r.status !== 0) throw new Error(`${app} shell failed: ${r.stderr}`);
+  return r.stdout.trim().split('\n').pop()!.trim();
+}
+
+/** One read of Practice HR by Shift Central (`manage.py hr_sync`), as the
+ *  15-minute timer does it. Both apps must be running. */
+export async function runSync(): Promise<void> {
+  const r = manage('shift-central', ['hr_sync']);
+  if (r.status !== 0) throw new Error(`hr_sync failed: ${r.stderr || r.stdout}`);
+}
