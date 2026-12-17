@@ -1,0 +1,63 @@
+---
+title: Mark overtime
+description: Mark a shift on the rota as paid overtime or TOIL, and what the mark changes.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 4
+sources:
+  - shift-central/docs/admin/rota.md#overtime
+  - shift-central/docs/admin/rota.md#the-hours-report
+  - shift-central/frontend/src/rota-grid/menu-items.ts
+  - shift-central/frontend/src/rota-grid/hours.ts
+  - shift-central/templates/shifts/shift_dialog.html
+  - shift-central/templates/shifts/hours.html
+  - shift-central/leave/services/balances.py
+  - shift-central/payroll/services/report.py
+  - shift-central/templates/payroll/report.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Mark a shift as overtime when it is on top of someone's contracted hours.
+
+- **Paid**: overtime the practice pays for.
+- **TOIL**: overtime the person takes back later as time off in lieu.
+
+<Steps>
+
+1. On the rota, right-click the shift.
+
+2. Choose **Add** › **Overtime**, then **Paid** or **TOIL**.
+
+   <Shot src="rota/mark-overtime-1" alt="The Reception rota for the week of 1 March 2027. Tomasz Kowal's hours read '20h / 15h' with a warning sign. His Wednesday shift, 08:00–13:00 Reception PMC, is selected and the right-click menu is open at Add, Overtime. Paid is highlighted and numbered 2, between None and TOIL." />
+
+</Steps>
+
+You can also type `OT` or `TOIL` after the times, or choose under **Overtime** in the shift form (**Add** › **Shift…**).
+
+<Shot src="rota/mark-overtime-2" alt="Tomasz Kowal's Wednesday shift now has a third line, 'OT paid', and is highlighted. His hours, also highlighted, now read '15h / 15h +5h OT'." />
+
+## What the mark changes
+
+- The shift gets an amber edge and a line saying **OT paid** or **TOIL**.
+- Its hours no longer count towards the person's contracted hours. The hours under their name show them apart, for example "15h / 15h +5h OT".
+- The hours report (**Reports** › **Hours**) shows them in the **Overtime** column.
+- The payroll report counts paid overtime in its own **Paid overtime** column, not in hours worked.
+- TOIL shifts, once the day has come, add to the TOIL the person has earned on their [leave statement](/how-to/leave/read-your-leave-statement/).
+
+<Shot src="rota/mark-overtime-3" alt="The hours report for Tomasz Kowal, headed '3 shifts / 15 h + 5 h overtime'. Tuesday and Thursday show 7 h 30 min under Hours. Wednesday 3 March, 08:00 to 13:00, shows 5 h under Overtime, whose column heading is highlighted. The totals are 15 h and 5 h." />
+
+Mark overtime as you go, so the reports are right.
+
+## Remove the mark
+
+Right-click the shift and choose **Add** › **Overtime** › **None**.
+
+The person is told about the change the next time you [notify staff](/how-to/rota/notify-staff-of-changes/).
+
+<Sources />

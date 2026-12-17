@@ -30,6 +30,14 @@ const DRAFT_PAGES = [
   '/how-to/managing-leave/check-someones-balance/',
   '/how-to/managing-leave/act-on-a-sickness-trigger/',
   '/how-to/managing-leave/see-whos-off/',
+  '/how-to/rota/enter-shifts-on-the-grid/',
+  '/how-to/rota/move-and-copy-shifts/',
+  '/how-to/rota/use-a-rota-template/',
+  '/how-to/rota/mark-overtime/',
+  '/how-to/rota/notify-staff-of-changes/',
+  '/how-to/rota/post-an-open-shift-and-decide-claims/',
+  '/how-to/rota/message-your-team/',
+  '/how-to/rota/print-the-rota/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

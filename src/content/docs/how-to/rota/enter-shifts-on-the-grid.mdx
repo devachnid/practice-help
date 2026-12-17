@@ -1,0 +1,79 @@
+---
+title: Enter shifts on the grid
+description: Type shifts straight into the rota grid in Shift Central, and what each way of writing a shift gives you.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 1
+sources:
+  - shift-central/docs/admin/rota.md#the-grid
+  - shift-central/docs/admin/rota.md#typing-a-shift
+  - shift-central/shifts/services/parse.py
+  - shift-central/frontend/src/rota-grid/parser.ts
+  - shift-central/frontend/src/rota-grid/parser.cases.json
+  - shift-central/frontend/src/rota-grid/editor.tsx
+  - shift-central/frontend/src/rota-grid/keys.ts
+  - shift-central/templates/shifts/filters_dialog.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Clip from '../../../../components/Clip.astro';
+import Sources from '../../../../components/Sources.astro';
+
+You type shifts into the grid as you would in a spreadsheet. You can edit the rows of the people you manage.
+
+<Steps>
+
+1. Select **Rota**. To see one team, select **Filters**, tick it under **Teams**, then **Apply filters**.
+
+2. Select an empty cell and start typing. To change what is already there, double-click the cell or press Enter.
+
+   <Shot src="rota/enter-shifts-on-the-grid-1" alt="The Reception rota for the week of 1 March 2027. Tomasz Kowal's Wednesday 3 March cell is open for typing and holds '8-1 Reception PMC'. It is highlighted and numbered 3." />
+
+3. Type the times, then anything else, such as `8-1 Reception PMC`. For a second line, press Shift+Enter.
+
+4. Press Enter. There is no **Save** button.
+
+   <Clip src="rota/enter-shifts-on-the-grid-2" caption="Typing '8-1 Reception PMC' into Tomasz Kowal's Wednesday gives a shift from 08:00 to 13:00. Typing '9:00-17:30 30m Reception PMC' into Aisha Rahman's Tuesday gives 09:00 to 17:30 with a 30-minute break." />
+
+</Steps>
+
+## What you can type
+
+Put the times first. A shift with no am or pm that ends before it starts is read as ending in the afternoon.
+
+| You type | You get |
+|---|---|
+| `8-4` or `8am to 4pm` | 08:00–16:00 |
+| `0830-1700` or `8.30am - 5pm` | 08:30–17:00 |
+| `12:30-1` | 12:30–13:00 |
+| `1-5pm` | 13:00–17:00 |
+| `8-4 30 min break` or `8-4 30m` | A 30-minute unpaid break |
+| `8-4 Reception PMC` | The department |
+| `9-5 wfh` | Working from home |
+| `9-1 OT` or `9-1 TOIL` | [Overtime](/how-to/rota/mark-overtime/) |
+| `8-4 phones only` | A shift with a comment |
+| `---` | A separator line |
+
+Breaks need the word "break", or `30m`. Only 15, 30, 45 and 60 minutes count.
+
+Anything else is kept as a comment, in italics, and does not count in anyone's hours. For example: `Training day`; `13:00-2` (from 13:00, use 24-hour times); `16:00-08:00`; `25:00-26:00`.
+
+## Change or clear a cell
+
+- Typing into a selected cell replaces what is there.
+- Delete or Backspace clears the selected cells.
+- Ctrl+Z undoes your last changes, until you reload the page.
+- Escape abandons what you are typing.
+
+## If something goes wrong
+
+- **Your shift shows in italics:** it was read as a comment. Retype it, or right-click and choose **Add** › **Shift…** to use a form.
+- **A cell does not respond:** you do not manage that person, or it is a day of approved leave.
+- **"That change wasn't saved"**: what you typed comes back. Try again.
+- **"Your session ended."**: select **Sign in**, then retype.
+
+<Sources />

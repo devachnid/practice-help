@@ -1,0 +1,77 @@
+---
+title: Message your team
+description: Send a message to people or teams in Shift Central, see who has read it, and post a notice on the notice board.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 7
+sources:
+  - shift-central/docs/admin/engagement.md#messages
+  - shift-central/docs/admin/engagement.md#the-notice-board
+  - shift-central/templates/messaging/send_dialog.html
+  - shift-central/templates/messaging/sent.html
+  - shift-central/templates/messaging/notice_dialog.html
+  - shift-central/templates/messaging/notices.html
+  - shift-central/frontend/src/rota-grid/menu-items.ts
+  - shift-central/ui/context_processors.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Only managers send messages and post notices. Staff cannot reply, so say in the message how to answer you.
+
+## Send a message
+
+<Steps>
+
+1. Select **Messages** › **Send a message…**. To message one person from the rota, right-click their row and choose **Message** and their name.
+
+2. Enter a **Subject** and the **Message**.
+
+3. Choose any of **People**, **Teams** or **Everyone**. Someone chosen twice gets it once.
+
+4. Select **Send**.
+
+   <Shot src="rota/message-your-team-1" alt="The Send a message box. Subject 'Easter rota is out'. The message reads 'The rota for Easter week is on Shift Central now. If you need to swap a shift, come and see me by Friday. Rosa'. Under Teams, Reception is ticked. Everyone is not ticked. The Send button is highlighted." />
+
+</Steps>
+
+The box says how many people it went to. Each person is emailed the full text, and sees it in their inbox.
+
+## See who has read it
+
+Select **Messages** › **Sent messages**. The **Read** column lists the first names of those who have opened it. Opening it is enough: staff do not confirm anything. If you manage all teams, you see every manager's messages here.
+
+<Shot src="rota/message-your-team-2" alt="The Sent messages list. 'Easter rota is out', from Rosa Delgado, sent 3 Mar 2027 10:00, to Sophie Brennan, Liam Doyle, Tomasz Kowal and Aisha Rahman. The Read column, highlighted, says 'Sophie, Liam, Aisha'." />
+
+## Post a notice
+
+<Steps>
+
+1. Select **Notice board**, then **Post a notice +**.
+
+2. Enter a **Title** and the **Text**. Notices are plain text, with no formatting or pictures.
+
+3. Tick **Everyone**, or the teams under **Or these teams**.
+
+4. If you want, tick **Pin to the top**, and choose the last day under **Show until**.
+
+5. To tell people, tick **Also tell staff by email and notification**. Otherwise nobody is told.
+
+6. Select **Post**.
+
+   <Shot src="rota/message-your-team-3" alt="The Post a notice box. Title 'New phone system on Monday'. Text 'The new phones go live on Monday 8 March. Training is at 8:00 in the meeting room.' Under Or these teams, Reception is ticked. Pin to the top is not ticked. Show until is 12/03/2027. Also tell staff by email and notification is ticked, highlighted and numbered 4." />
+
+</Steps>
+
+The email has the title and a link to the board.
+
+To change a notice, find it under **Notices you can edit** and select **Edit** or **Remove**. Editing tells nobody.
+
+See what staff see in [Read messages and notices](/how-to/shifts/read-messages-and-notices/).
+
+<Sources />

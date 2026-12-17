@@ -1,0 +1,68 @@
+---
+title: Notify staff of changes
+description: Email people the rota changes you have made, all at once, when you are ready.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 5
+sources:
+  - shift-central/docs/admin/rota.md#notify-staff
+  - shift-central/shifts/services/notify.py
+  - shift-central/shifts/services/render.py
+  - shift-central/shifts/views/dialogs.py
+  - shift-central/templates/shifts/notify_dialog.html
+  - shift-central/leave/services/bookings.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Shift Central does not email people as you change the rota. It keeps a list, and nothing is sent until you select **Send**. You can finish the week's changes first and send one email each.
+
+## What goes on the list
+
+Any change to what a person's day says:
+
+- shifts you type, move, paste, delete or mark as overtime
+- leave approved or cancelled, and sickness recorded, on their days.
+
+Colours and other appearance changes are not listed. A day changed and then changed back sends nothing.
+
+## Send the emails
+
+<Steps>
+
+1. On the rota, select **Notify staff** at the top. The number is how many people have changes waiting. The button only shows when there are some.
+
+   <Shot src="rota/notify-staff-of-changes-1" alt="The Reception rota for the week of 1 March 2027. Tomasz Kowal now has a Wednesday shift, 08:00–13:00, and Aisha Rahman has a Thursday shift and no Friday shift. The amber Notify staff (2) button at the top is highlighted." />
+
+2. Check the list: each person, ticked, with the days that changed. Untick anyone you are not ready to tell.
+
+3. Select **Send**.
+
+   <Shot src="rota/notify-staff-of-changes-2" alt="The Notify staff box: 'Each person gets one email listing the days that changed since they were last told.' Aisha Rahman, ticked, Thu 4 Mar, Fri 5 Mar. Tomasz Kowal, ticked, Wed 3 Mar. The Send button is highlighted and numbered 3." />
+
+</Steps>
+
+The box then says "Sent to" each person.
+
+## What the email says
+
+The subject is "Your rota has changed". Each changed day shows what it is now and what it was:
+
+```text
+Wed 3 Mar 2027: 08:00-13:00 Reception PMC (was no shift)
+```
+
+A link opens their rota at the first changed week.
+
+## If something goes wrong
+
+- **"no email"** beside a name: the person has no email address on record, so they cannot be ticked. Tell them yourself.
+- **"Couldn't send to …; their changes are kept for next time."**: try again later. If it keeps happening, tell whoever looks after Shift Central.
+- **"Nothing ticked."**: tick at least one person.
+
+<Sources />

@@ -1,0 +1,47 @@
+---
+title: Print the rota
+description: Print a week or more of the rota from Shift Central, for one team or the whole practice.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 8
+sources:
+  - shift-central/docs/admin/rota.md#download-and-print
+  - shift-central/docs/admin/rota.md#options-and-filters
+  - shift-central/frontend/src/rota-grid/menu-items.ts
+  - shift-central/frontend/src/rota-grid.css
+  - shift-central/templates/shifts/grid.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+The rota prints as it is on screen, without the menus.
+
+<Steps>
+
+1. On the rota, choose what to print:
+   - the first week, in the date box beside **from**
+   - how many weeks, under **Show**
+   - one team, with **Filters**.
+
+2. Right-click any cell and choose **Print**.
+
+   <Shot src="rota/print-the-rota-1" alt="The Reception rota for the week of 1 March 2027, with the right-click menu open below the grid. Print is highlighted and numbered 2, between Save selection as template… and Message Liam." />
+
+3. In your browser's print box, choose the printer and select **Print**.
+
+</Steps>
+
+Shift Central prints in landscape, with the colours, and repeats the dates at the top of each page. The sidebar, the top bar and any open menu are left out.
+
+<Shot src="rota/print-the-rota-2" alt="The Reception rota for the week of 1 March 2027 as it prints: the grid alone across the full width, with no sidebar or top bar. Each person's shifts keep their blue tiles." />
+
+To print without right-clicking, press Ctrl+P on the rota page. It prints the same way.
+
+To work on the rota in a spreadsheet instead, select **Download**.
+
+<Sources />

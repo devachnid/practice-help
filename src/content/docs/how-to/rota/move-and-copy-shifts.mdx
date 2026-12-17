@@ -1,0 +1,84 @@
+---
+title: Move and copy shifts
+description: Drag shifts to another day or person, and copy a whole week of the rota onto the next.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 2
+sources:
+  - shift-central/docs/admin/rota.md#selecting
+  - shift-central/docs/admin/rota.md#copying-weeks
+  - shift-central/docs/admin/rota.md#options-and-filters
+  - shift-central/frontend/src/rota-grid/mouse.ts
+  - shift-central/frontend/src/rota-grid/clipboard.ts
+  - shift-central/frontend/src/rota-grid/actions.ts
+  - shift-central/templates/shifts/grid.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Clip from '../../../../components/Clip.astro';
+import Sources from '../../../../components/Sources.astro';
+
+You can move or copy shifts within the rows of the people you manage.
+
+## Move a shift
+
+<Steps>
+
+1. Select the cell. To take several, drag across them.
+
+2. Drag the selection to where it should go. A dashed outline shows where it will land.
+
+   <Shot src="rota/move-and-copy-shifts-1" alt="The Reception rota for the week of 1 March 2027. Aisha Rahman's Friday shift, 10:15 to 18:30, is being dragged. A dashed amber outline marks her empty Thursday cell." />
+
+3. Let go. To copy instead of moving, hold Ctrl while you drag.
+
+   <Clip src="rota/move-and-copy-shifts-2" caption="Aisha Rahman's Friday late shift is dragged onto her Thursday, and lands there." />
+
+</Steps>
+
+## Copy a week
+
+<Steps>
+
+1. Select the week: drag from the first person's Monday to the last person's Sunday.
+
+2. Press Ctrl+C.
+
+3. Select **›** at the top to go to the next week.
+
+4. Select the first person's Monday, then press Ctrl+V.
+
+   <Clip src="rota/move-and-copy-shifts-3" caption="The Reception week of 1 March is selected and copied with Ctrl+C. On the week of 8 March, Sophie Brennan's Monday is selected and Ctrl+V fills the week. One leave day is skipped." />
+
+</Steps>
+
+The copy lands with its top-left corner on the cell you selected. It goes by row position, not by name, so keep the rows in the same order.
+
+## What is skipped
+
+- Days of approved leave, both where you copy from and where you paste. Shifts under the leave are never moved or deleted.
+- Rows of people you do not manage.
+
+The grid says how many, for example "1 leave day couldn't be pasted onto."
+
+## Replace or add
+
+A paste replaces what is in the cells. To add to it instead, select **Options**, then under **Paste behaviour** choose **Add to what is there**.
+
+## Undo a mistake
+
+Press Ctrl+Z, before you reload the page.
+
+## Spreadsheets
+
+Ctrl+C also copies the shifts as text for Excel. Text pasted in from elsewhere is read as if you had typed it.
+
+## If something goes wrong
+
+**"That can't be moved there."**: you dropped onto a row you cannot edit.
+
+<Sources />

@@ -1,0 +1,74 @@
+---
+title: Use a rota template
+description: Save a week of the rota as a template, and lay it down again on another week.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 3
+sources:
+  - shift-central/docs/admin/rota.md#templates
+  - shift-central/docs/admin/rota.md#copying-weeks
+  - shift-central/shifts/services/templates.py
+  - shift-central/templates/shifts/template_save_dialog.html
+  - shift-central/templates/shifts/templates_dialog.html
+  - shift-central/frontend/src/rota-grid/menu-items.ts
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+A template is a saved block of the rota, usually a week, that you can lay down again. All managers share the same templates.
+
+## Save a template
+
+<Steps>
+
+1. On the rota, drag from the first person's Monday to the last person's Sunday.
+
+2. Right-click the selection and choose **Save selection as template…**.
+
+   <Shot src="rota/use-a-rota-template-1" alt="The Reception rota for the week of 1 March 2027, with the whole week selected. The right-click menu is open below the grid, and Save selection as template… is highlighted and numbered 2." />
+
+3. Enter a **Name** that says what the week is, then select **Save template**.
+
+   <Shot src="rota/use-a-rota-template-2" alt="The Save as template box. The Name is 'Reception week, Sophie early'. The Save template button is highlighted and numbered 3." />
+
+</Steps>
+
+## Apply a template
+
+<Steps>
+
+1. Go to the week you want to fill.
+
+2. Select the cell where the template's top-left corner should go, usually the first person's Monday.
+
+3. Select **Templates** at the top.
+
+4. Select **Apply** beside the template.
+
+   <Shot src="rota/use-a-rota-template-3" alt="The Templates box. One template, 'Reception week, Sophie early', saved by staff+rosa.delgado@example.org. Its Apply link is highlighted and numbered 5. Rename and Delete are below it." />
+
+5. Close the box and check the week.
+
+</Steps>
+
+A template fills the cells as a paste does. It goes by row position, not by name, so it only fits a team listed in the same order. It replaces what is there, unless your **Paste behaviour** in **Options** is **Add to what is there**.
+
+Days of approved leave and rows of people you do not manage are skipped. The box says how many.
+
+<Shot src="rota/use-a-rota-template-4" alt="The Templates box after applying. A highlighted warning at the top reads '1 leave day couldn't be pasted onto.'" />
+
+## Rename or delete a template
+
+In **Templates**, select **Rename** or **Delete**. Other managers use the same list, so check with them first.
+
+## If something goes wrong
+
+- **There is no Apply link, and the box says "Select a cell on the grid first to apply a template there."**: close the box, select a cell, and open **Templates** again.
+- **"A template with this name already exists."**: choose another name.
+
+<Sources />

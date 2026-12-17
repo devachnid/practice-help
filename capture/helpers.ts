@@ -257,3 +257,57 @@ export async function spanRect(page: Page, top: Locator, bottom: Locator, pad = 
   const right = Math.min(vp.width, Math.max(a.x + a.width, b.x + b.width) + pad);
   return { x, y, width: right - x, height: b.y + b.height + pad - y };
 }
+
+/** Clips only: Playwright's video draws no mouse pointer, so a drag or a
+ *  right-click would look like magic. This draws one (an arrow that follows
+ *  the mouse and darkens while a button is down) on every page the context
+ *  opens from now on. Call it before the first goto. Capture-side only. */
+export async function showPointer(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const draw = () => {
+      const d = document.createElement('div');
+      d.setAttribute('data-capture-pointer', '');
+      d.setAttribute('aria-hidden', 'true');
+      d.style.cssText = 'position:fixed;left:-40px;top:-40px;width:22px;height:30px;z-index:2147483647;pointer-events:none;';
+      d.innerHTML =
+        '<svg width="22" height="30" viewBox="0 0 22 30"><path d="M1 1 L1 23 L7 17.5 L11 27 L15 25.5 L11 16 L19 16 Z" ' +
+        'fill="#06283D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      document.body.appendChild(d);
+      const path = d.querySelector('path')!;
+      document.addEventListener('mousemove', (e) => { d.style.left = `${e.clientX - 1}px`; d.style.top = `${e.clientY - 1}px`; }, true);
+      document.addEventListener('mousedown', () => path.setAttribute('fill', '#E8A33D'), true);
+      document.addEventListener('mouseup', () => path.setAttribute('fill', '#06283D'), true);
+    };
+    if (document.body) draw();
+    else document.addEventListener('DOMContentLoaded', draw);
+  });
+}
+
+/** Clips only: a key the clip is about to press ("Ctrl + C"), shown for a
+ *  moment as a dark label at the foot of the window, since a video shows no
+ *  keyboard. Capture-side only. */
+export async function keyHint(page: Page, text: string, ms = 1200): Promise<void> {
+  await page.evaluate(
+    ({ text, ms }) => {
+      const d = document.createElement('div');
+      d.setAttribute('aria-hidden', 'true');
+      d.textContent = text;
+      d.style.cssText =
+        'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;' +
+        'background:#06283D;color:#fff;font:700 22px/1 system-ui,sans-serif;padding:12px 20px;border-radius:8px;' +
+        'box-shadow:0 4px 18px rgba(0,0,0,.3);';
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), ms);
+    },
+    { text, ms },
+  );
+  await page.waitForTimeout(500);
+}
+
+/** Moves the mouse to the middle of an element in small steps, so a clip
+ *  shows the pointer travel. */
+export async function moveTo(page: Page, target: Locator, steps = 15): Promise<void> {
+  const box = await target.boundingBox();
+  if (!box) throw new Error('moveTo: the element has no box (is it visible?)');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps });
+}

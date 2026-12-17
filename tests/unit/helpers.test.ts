@@ -14,6 +14,9 @@ describe('personaEmail', () => {
   it('has Grace Tanaka, a Nursing staff member Fiona manages, as nurse', () => {
     expect(PERSONAS.nurse).toEqual({ name: 'Grace Tanaka', email: 'staff+grace.tanaka@example.org', allTeams: false });
   });
+  it('has Aisha Rahman, a Reception staff member Rosa manages, as latedesk', () => {
+    expect(PERSONAS.latedesk).toEqual({ name: 'Aisha Rahman', email: 'staff+aisha.rahman@example.org', allTeams: false });
+  });
 });
 
 describe('ffmpegArgs', () => {

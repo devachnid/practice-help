@@ -1,0 +1,84 @@
+---
+title: Post an open shift and decide claims
+description: Offer a gap on the rota to staff, then approve or decline the people who claim it.
+kind: task
+roles: [line-manager, practice-manager]
+area: The rota
+sidebar:
+  order: 6
+sources:
+  - shift-central/docs/admin/engagement.md#posting
+  - shift-central/docs/admin/engagement.md#deciding
+  - shift-central/docs/admin/engagement.md#what-staff-see-who-is-told-and-when
+  - shift-central/shifts/services/open_shifts.py
+  - shift-central/shifts/services/open_shift_mail.py
+  - shift-central/templates/shifts/open_shifts.html
+  - shift-central/templates/shifts/open_post_dialog.html
+  - shift-central/templates/shifts/open_decide_dialog.html
+  - shift-central/templates/shifts/open_detail.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+An open shift is a gap you want filled. Staff claim it, and a manager of the owning team chooses one.
+
+## Post an open shift
+
+<Steps>
+
+1. Select **Rota** › **Open shifts**, then **Post an open shift +**.
+
+2. Choose the **Owning team**. Its managers decide the claims.
+
+3. Choose the **Day**, **Start**, **Finish** and **Break**. Add a **Department** and **Comment** if you want.
+
+4. Tick **Offer it to everyone**, or the teams under **Or to these teams**.
+
+5. Select **Post it**.
+
+   <Shot src="rota/post-an-open-shift-and-decide-claims-1" alt="The Post an open shift box. Owning team Reception. Day 13/03/2027, Start 09:00, Finish 12:00, Break None, Department Reception AG, Comment 'Saturday flu clinic'. Offer it to everyone is not ticked; under Or to these teams, Reception is ticked. The Post it button is highlighted and numbered 5." />
+
+</Steps>
+
+Everyone it is offered to is emailed. Emails never include the comment.
+
+## Decide a claim
+
+When someone claims, you are emailed. Each person chooses how they will work it: **Normal hours**, **Overtime – paid** or **Overtime – TOIL**.
+
+<Steps>
+
+1. On **Open shifts**, find the claim on the card and select **Decide**.
+
+   <Shot src="rota/post-an-open-shift-and-decide-claims-2" alt="The card for Sat 13 Mar 09:00–12:00, Reception AG, Saturday flu clinic, for Reception. Below it: 'Sophie Brennan — Overtime – paid: Happy to do this one.' The Decide link is highlighted." />
+
+2. Check any warnings, for example that they already work that day.
+
+3. Under **Hours worked as**, keep their choice or change it.
+
+4. Select **Approve** or **Decline**.
+
+   <Shot src="rota/post-an-open-shift-and-decide-claims-3" alt="The box titled Sophie Brennan · Sat 13 Mar. 09:00–12:00 · Reception AG, and her note 'Happy to do this one.' Under Hours worked as, Overtime – paid is chosen. The Approve button is highlighted and numbered 4, with Decline below it." />
+
+</Steps>
+
+## What happens next
+
+- **Approve:** the shift goes on their rota, with the overtime you chose. They are emailed, and anyone else waiting is told it is filled. The card moves under **Filled and past**.
+- **Decline:** they are emailed, and the shift stays open.
+
+To take a shift back, select **Details**, then **Withdraw this open shift**. Anyone waiting is told.
+
+## If something goes wrong
+
+- **"… is on leave that day."**: they have approved leave at that time. Decline, or sort out the leave first.
+- **You cannot decide your own claim.** Another manager of the team does.
+- **"That day has passed."**: choose a later day.
+- **"Choose who is offered this shift."**: tick everyone or a team.
+
+See what staff see in [Claim an open shift](/how-to/shifts/claim-an-open-shift/).
+
+<Sources />
