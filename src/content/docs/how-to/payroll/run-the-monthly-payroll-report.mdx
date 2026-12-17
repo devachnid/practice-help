@@ -1,0 +1,72 @@
+---
+title: Run the monthly payroll report
+description: Check a month's hours, download the Excel for the payroll bureau, and mark the month as sent.
+kind: task
+roles: [practice-manager]
+area: Payroll and reports
+sidebar:
+  order: 1
+sources:
+  - shift-central/docs/admin/absence.md#the-payroll-report
+  - shift-central/docs/admin/absence.md#sick-pay
+  - shift-central/templates/payroll/report.html
+  - shift-central/templates/payroll/sent_dialog.html
+  - shift-central/templates/people/_health.html
+  - shift-central/payroll/views.py
+  - shift-central/payroll/services/runs.py
+  - shift-central/payroll/services/report.py
+  - shift-central/payroll/services/xlsx.py
+  - shift-central/payroll/admin.py
+  - practice-hr/docs/guides/hr-administrator.md#the-payroll-report
+  - practice-hr/templates/absence/payroll.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Do this at the end of each month, so the payroll bureau gets everyone's hours. Shift Central reports hours, never pay.
+
+<Steps>
+
+1. Select **Reports** › **Payroll**. It opens on this month.
+
+2. To see another month, use **‹** and **›**, or choose it in **Month** and select **Show**.
+
+   <Shot src="payroll/run-the-monthly-payroll-report-1" alt="The top of the Payroll report for March 2027. The Month box is highlighted and numbered 2. Download Excel and Mark as sent to the bureau are highlighted in the top bar. Beside Show: 'Not yet sent — a draft until it is marked sent'." />
+
+3. Check each team's rows. **Total to pay** is **Worked** plus **Paid leave**. Sickness, unpaid leave and [paid overtime](/how-to/rota/mark-overtime/) have their own columns.
+
+   <Shot src="payroll/run-the-monthly-payroll-report-2" alt="The Nursing table. Grace Tanaka's Sickness cell is highlighted: '15 h' with 'full pay 15 h' under it. Owen Pryce's Started / leaves cell is highlighted: 'Leaves 31 Mar · 37 h remaining'." />
+
+4. Select **Download Excel** and send the file to the bureau yourself.
+
+5. Straight away, select **Mark as sent to the bureau**, then **Mark March 2027 as sent** (the month you chose).
+
+   <Shot src="payroll/run-the-monthly-payroll-report-3" alt="The Mark as sent to the bureau box: 'Record that the payroll report for March 2027 (19 people) has been sent.' The button Mark March 2027 as sent is highlighted." />
+
+</Steps>
+
+A month in progress is a draft: days to come are taken from the rota.
+
+Under **Sickness**, someone with a sick pay scheme has a line splitting the hours into full pay, half pay and SSP only. The bureau works out the pay.
+
+## What Mark as sent changes
+
+- The figures as they stand are kept. A later change to that month shows on the next months' reports: see [Correct a month already sent](/how-to/payroll/correct-a-month-already-sent/).
+- Every manager who opens the month sees "Sent to the bureau on 3 Mar 2027 by Morgan Ellis". The Excel heading says "Sent" instead of "Draft".
+- A line goes in the **Activity log**. The **Health** card's "Payroll for March 2027 not yet sent", shown from 10 days before the month ends, goes.
+- Nobody is emailed, and nothing goes to the bureau.
+
+<Shot src="payroll/run-the-monthly-payroll-report-4" alt="The Payroll report after marking. Beside Show, highlighted: 'Sent to the bureau on 3 Mar 2027 by Morgan Ellis'." />
+
+It cannot be undone. Marking the month again makes that day's figures the ones later changes are compared with.
+
+Only all-teams managers see the button. It always covers everyone, even when **Person** shows one person.
+
+## Good to know
+
+Practice HR's **Payroll changes** file holds starters, leavers, and contract and pay changes. An HR admin makes it under **Payroll and retention** › **Payroll**. The bureau needs both.
+
+<Sources />

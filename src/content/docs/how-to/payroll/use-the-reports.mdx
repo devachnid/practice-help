@@ -1,0 +1,60 @@
+---
+title: Use the reports
+description: The Dashboard, Hours, Shifts and Staff by hour reports, and what a partner can open.
+kind: task
+roles: [practice-manager, partner]
+area: Payroll and reports
+sidebar:
+  order: 5
+sources:
+  - shift-central/docs/admin/engagement.md#dashboard-shifts-and-staff-by-hour
+  - shift-central/docs/admin/rota.md#the-hours-report
+  - shift-central/ui/context_processors.py
+  - shift-central/people/views/dashboard.py
+  - shift-central/people/services/dashboard.py
+  - shift-central/templates/people/dashboard.html
+  - shift-central/shifts/views/reports.py
+  - shift-central/shifts/services/shift_report.py
+  - shift-central/shifts/services/staff_by_hour.py
+  - shift-central/templates/shifts/shifts_report.html
+  - shift-central/templates/shifts/staff_by_hour.html
+  - shift-central/templates/403.html
+  - shift-central/people/services/access.py
+draft: true
+---
+
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Everything is under **Reports**. The reports change nothing. A manager sees the people they manage; an all-teams manager sees everyone.
+
+## The Dashboard
+
+**Reports** › **Dashboard** is one page of cards: who is in **Today**, what is **Waiting for you**, the **Next 14 days**, and **Flags** for sickness triggers, leavers and returns. All-teams managers also see **System**: when Practice HR was last read, and failed messages.
+
+<Shot src="payroll/use-the-reports-1" alt="The Dashboard. Today, Wednesday 3 March: 2 in at AG, 4 at PMC, 5 at no site, 0 working from home, 1 off. Waiting for you: 1 leave request, 1 open shift claim. Next 14 days: leave starting and 2 open shifts. Flags: Grace Tanaka, Trigger 1; leaving in 30 days, Owen Pryce, 5 Mar; returning from absence, none. System: Practice HR 3 Mar 10:00, GP rota and phone notifications not configured, 0 failed messages." />
+
+## Hours, Shifts and Staff by hour
+
+- **Hours**: one person's shifts and hours for a week or more, [overtime](/how-to/rota/mark-overtime/) apart. Choose them in **Person**.
+- **Shifts**: every shift between **From** and **To** (at most a year), narrowed by **Team**, **Department** or **Person**. Shifts covered by leave are left out.
+
+<Shot src="payroll/use-the-reports-2" alt="The Shifts report for 1 to 7 March 2027, Team Reception, Person Tomasz Kowal; the filters are highlighted. Tomasz Kowal, 3 shifts, 20 h (5 h overtime). Wednesday 3 March, 08:00 to 13:00, 5 h, Overtime – paid, is highlighted." />
+
+- **Staff by hour**: how many people work in each hour, for planning cover. Choose up to 31 days, a **Site** and a **Team**.
+
+<Shot src="payroll/use-the-reports-3" alt="Staff by hour for 1 to 5 March 2027, both sites, all teams. Each day has a row of counts from 08:00 to 20:00 and a row 'of which WFH'. The Peak column, highlighted, reads 11, 10, 10, 11 and 6." />
+
+In Staff by hour, any part of an hour counts and breaks are not taken off. GPs are not counted. The site comes from the department's name: one without AG or PMC counts under **Both** only.
+
+Select **Refresh** after changing a box. **Download** gives the same rows as a file.
+
+## If you are a partner
+
+A GP partner is a staff member in Shift Central. **Reports** holds only your own **Hours** and **Leave**. The other reports show "You can't open that".
+
+<Shot src="payroll/use-the-reports-4" alt="Priya Nair's Shift Central, on her Hours page, which shows no shifts. The Reports menu is open; its list, highlighted, has only Hours and Leave." />
+
+To see a team's reports, ask an all-teams manager for [team manager access](/how-it-works/roles-and-permissions/).
+
+<Sources />

@@ -241,3 +241,19 @@ export async function setUpStarter(
   }
   await page.close();
 }
+
+/** Jo records someone's last day, as "Record a leaver" shows: End date and
+ *  Leaving reason on the employment, the same To date on its first position and
+ *  contract, then Save. `day` as the admin types it, 05/03/2027. */
+export async function recordLeaver(asPersona: AsPersona, name: string, day: string, reason = 'Resigned'): Promise<void> {
+  const page = await asPersona('hr', 'hr');
+  await page.setViewportSize({ width: 1600, height: 800 });
+  await openEmployment(page, name);
+  await page.locator('#id_end_date').fill(day);
+  await page.locator('#id_leaving_reason').selectOption({ label: reason });
+  await page.locator('#id_positions-0-to_date').fill(day);
+  await page.locator('#id_contracts-0-to_date').fill(day);
+  await adminSaves(page);
+  await expect(page.getByText('was changed successfully')).toBeVisible();
+  await page.close();
+}

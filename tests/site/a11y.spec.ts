@@ -62,6 +62,11 @@ const DRAFT_PAGES = [
   '/how-to/leave-admin/add-bank-holidays/',
   '/how-to/leave-admin/set-a-blackout/',
   '/how-to/leave-admin/grant-team-manager-permission/',
+  '/how-to/payroll/run-the-monthly-payroll-report/',
+  '/how-to/payroll/correct-a-month-already-sent/',
+  '/how-to/payroll/sickness-and-leave-summaries/',
+  '/how-to/payroll/act-on-leaver-return-and-year-end-flags/',
+  '/how-to/payroll/use-the-reports/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

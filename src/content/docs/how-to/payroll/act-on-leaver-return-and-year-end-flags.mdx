@@ -1,0 +1,77 @@
+---
+title: Act on leaver, return and year-end flags
+description: What to do when Shift Central tells you someone is leaving, is back from a long absence, or has leave left at the end of their leave year.
+kind: task
+roles: [practice-manager]
+area: Payroll and reports
+sidebar:
+  order: 4
+sources:
+  - shift-central/docs/admin/absence.md#leavers
+  - shift-central/docs/admin/absence.md#returning-from-a-long-absence
+  - shift-central/docs/admin/absence.md#year-end
+  - shift-central/docs/admin/absence.md#emails
+  - shift-central/docs/admin/absence.md#the-daily-command
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/templates/people/_health.html
+  - shift-central/templates/leave/list.html
+  - shift-central/templates/leave/year_end.html
+  - shift-central/templates/leave/year_end_dialog.html
+  - shift-central/leave/forms.py
+  - shift-central/leave/services/yearend.py
+  - shift-central/leave/services/returns.py
+  - shift-central/leave/services/notify.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+import UnderReview from '../../../../components/UnderReview.astro';
+
+Shift Central emails the person's managers each time. You act in Shift Central.
+
+## Someone is leaving
+
+Within 15 minutes of [their last day going into Practice HR](/how-to/people/record-a-leaver-and-work-the-checklist/), you get "Owen Pryce is leaving on 5 Mar 2027". A reminder follows a week before. The **Health** card lists them too.
+
+<Shot src="payroll/act-on-leaver-return-and-year-end-flags-1" alt="The Health card's box Leaving in the next 30 days, highlighted: 1, 'Owen Pryce (5 Mar, 13 h 30 min of annual leave remaining, 1 booking after)'." />
+
+1. On the **Time off** list, find bookings marked **after leaving date**. They still count in the balance.
+2. Select **Edit** to shorten each one, or **Cancel**.
+
+<Shot src="payroll/act-on-leaver-return-and-year-end-flags-2" alt="The Time off list for Nursing. Owen Pryce's Holiday, 15 to 16 March 2027, 15 h, is highlighted, its status 'Approved · after leaving date', with View, Edit and Cancel." />
+
+Their leave remaining, or over, shows on the [payroll report](/how-to/payroll/run-the-monthly-payroll-report/) for the month they leave.
+
+## Someone is back from a long absence
+
+<UnderReview topic="Q-03">The practice's HR adviser is checking that the rules for leave during a long absence meet the law.</UnderReview>
+
+The day after a sickness of 29 days or more, or maternity or adoption leave, ends, you get "Grace Tanaka is back after 6 weeks of Sick leave". It gives their annual leave and TOIL left. Their allowance was not cut for the absence. Plan the leave with them.
+
+## Leave left at year end
+
+<UnderReview topic="Q-02">The practice's HR adviser is checking that carry-over after sickness or family leave meets the law.</UnderReview>
+
+When someone's leave year ends with leave or TOIL left, or leave over, you get "Year end: 7 people have leave or TOIL left". For most people the first is on 1 January 2028.
+
+<Steps>
+
+1. Select **Time off** › **Year end**.
+
+2. Select **Decide…** beside the person.
+
+   <Shot src="payroll/act-on-leaver-return-and-year-end-flags-3" alt="Year end, Waiting for a decision: Hamid Qureshi, Pharmacy, year ended 2026/27, 22 h 30 min of annual leave left. Decide… is highlighted and numbered 2." />
+
+3. Choose **Carry it all**, **Lose it all** or **Carry part** with the hours. Leave over and TOIL have their own, similar choices.
+
+4. Add a note if you like, then select **Save decision**.
+
+   <Shot src="payroll/act-on-leaver-return-and-year-end-flags-4" alt="The Year end box for Hamid Qureshi: 'At the end of 2026/27: 22 h 30 min of annual leave left.' Under Annual leave into 2027/28, Carry part is chosen with 15:00 to carry; numbered 3. Note: 'Agreed with Hamid: 2 days carried.' Save decision is numbered 4." />
+
+</Steps>
+
+What is carried shows on their statement as an adjustment in the new year, "carried over from 2026/27". Nobody is emailed. A decision cannot be reopened; to change it, [make an adjustment](/how-to/leave-admin/make-a-leave-adjustment/).
+
+<Sources />

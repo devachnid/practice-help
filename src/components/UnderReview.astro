@@ -5,11 +5,13 @@ interface Props {
   topic: string;
 }
 const { topic } = Astro.props;
+// "Q-01 and Q-13": more than one question.
+const label = topic.includes(' and ') ? 'Open questions' : 'Open question';
 ---
 
 <Aside type="caution" title="This rule is under review">
   <slot />
-  <p class="topic">Open question {topic}.</p>
+  <p class="topic">{label} {topic}.</p>
 </Aside>
 
 <style>

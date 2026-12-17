@@ -1,0 +1,54 @@
+---
+title: Use the sickness and leave summaries
+description: See sickness and leave for the practice, a team or one person, and download them as PDF or Excel.
+kind: task
+roles: [practice-manager]
+area: Payroll and reports
+sidebar:
+  order: 3
+sources:
+  - shift-central/docs/admin/absence.md#triggers-and-the-sickness-summary
+  - shift-central/docs/admin/absence.md#sick-pay
+  - shift-central/docs/admin/absence.md#the-leave-summary
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/templates/absence/sickness_summary.html
+  - shift-central/absence/views/onepager.py
+  - shift-central/templates/leave/summary.html
+  - shift-central/leave/views/summary.py
+  - shift-central/leave/views/report.py
+draft: true
+---
+
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+import UnderReview from '../../../../components/UnderReview.astro';
+
+Use these for a practice meeting, or to see who is off sick most or has leave left. Each shows only the people you manage.
+
+## The sickness summary
+
+1. Select **Reports** › **Sickness summary**. It opens on the last six months.
+2. To narrow it, change **From** and **To**, choose a **Team** or a **Person**, then select **Refresh**.
+3. To keep a copy, select **Download PDF** (one A4 page) or **Download Excel**.
+
+<Shot src="payroll/sickness-and-leave-summaries-1" alt="The Sickness summary from 4 September 2026 to 3 March 2027, with Team Nursing chosen and highlighted. Nursing: 3 people, 3 instances, 4 days and 30 h off sick, 1 at Trigger 1. In People, Grace Tanaka's row is highlighted: 3 instances, 4 days, 30 h, longest instance 2 days, Trigger 1, full pay left 100 of 104 days, half pay left 104 of 104." />
+
+It shows instances, days and hours off sick, and who is at a trigger. Under **People**, each person's instances and trigger are for the six months up to **To**. **Full pay left** and **Half pay left** show only for someone with a sick pay scheme.
+
+**Entries** lists the sickness entries of everyone at a trigger. Choose a **Person** to see all of theirs. To act on a trigger, see [Act on a sickness trigger](/how-to/managing-leave/act-on-a-sickness-trigger/).
+
+## The leave summary
+
+1. Select **Reports** › **Leave summary**. It opens on the current leave year.
+2. Use **‹** and **›** for another year, or choose a **Team** and select **Show**.
+3. Select **Download PDF** or **Download Excel** to keep a copy.
+
+<Shot src="payroll/sickness-and-leave-summaries-2" alt="The Leave summary for leave year 2027, its filters highlighted. Practice total: 19 people, allowance 3217 h 30 min, taken 86 h 15 min, remaining 3131 h 15 min, 7 h 30 min waiting for approval. Below, the same for each team." />
+
+For the practice, each team and each person, it shows **Allowance**, **Adjustments**, **Taken**, **Remaining**, **TOIL remaining** and **Waiting for approval**. "not set" means the person has no allowance for that year.
+
+<UnderReview topic="Q-01 and Q-13">The practice and its HR adviser are checking how allowances are rounded: to the nearest half hour, which can round down, and a GP's bank holiday figure to whole sessions.</UnderReview>
+
+For leave between two dates, use **Reports** › **Leave**. It downloads as a CSV file.
+
+<Sources />

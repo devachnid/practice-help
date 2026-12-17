@@ -1,0 +1,61 @@
+---
+title: Correct a month already sent
+description: Put right a month the bureau already has, and send the difference with the next month's report.
+kind: task
+roles: [practice-manager]
+area: Payroll and reports
+sidebar:
+  order: 2
+sources:
+  - shift-central/docs/admin/absence.md#the-payroll-report
+  - shift-central/docs/admin/absence.md#the-mental-model
+  - shift-central/templates/payroll/report.html
+  - shift-central/templates/payroll/sent_dialog.html
+  - shift-central/payroll/services/report.py
+  - shift-central/payroll/services/runs.py
+  - shift-central/payroll/admin.py
+  - shift-central/people/views/activity.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Use this when something changes in a month already marked sent, such as sickness recorded late or a shift corrected. The bureau gets the difference with the next month.
+
+<Steps>
+
+1. Put the mistake right where it happened: the booking on the **Time off** list, or the shift on the rota.
+
+2. Open **Reports** › **Payroll** for the month you are about to send.
+
+3. Check **Corrections to months already sent**. Each line gives the month, the person, the figure, what was sent, what it is now, and the difference.
+
+   <Shot src="payroll/correct-a-month-already-sent-1" alt="Corrections to months already sent, highlighted. February 2027, Grace Tanaka: Sickness, sent 0 min, now 7 h 30 min, difference 7 h 30 min. February 2027, Grace Tanaka: Sickness instances, sent 0, now 1, difference 1." />
+
+4. Select **Download Excel**. Its **Corrections** sheet goes to the bureau with the month.
+
+5. Straight away, [mark the month as sent](/how-to/payroll/run-the-monthly-payroll-report/). The corrections it lists count as sent too, and leave the report.
+
+</Steps>
+
+Each correction is sent once. Next month's report lists only what has changed since.
+
+The **Activity log** shows the mark, naming the months corrected. Every manager can see it. Search for it by typing `sent` in **Field**.
+
+<Shot src="payroll/correct-a-month-already-sent-2" alt="The Activity log, with sent typed in Field. Two Payroll lines by staff+morgan.ellis@example.org: 'March 2027, 19 people', highlighted, with the reason 'marked sent to the bureau, with corrections to February 2027'; and 'February 2027, 19 people', 'marked sent to the bureau'." />
+
+## Do not mark the earlier month again
+
+Marking February again makes today's figures the ones compared with. Its corrections then disappear from later reports, and the bureau never hears of them. Do it only if you have sent the bureau the whole month again.
+
+A mark cannot be removed.
+
+## Good to know
+
+- The report looks back over the last 12 months.
+- Download, then mark at once. Anything changed in between counts as sent without being in the file.
+- A team manager sees corrections for their own people, but cannot mark a month sent.
+
+<Sources />

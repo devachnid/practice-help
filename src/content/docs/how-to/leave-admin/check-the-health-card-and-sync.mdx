@@ -10,6 +10,7 @@ sources:
   - shift-central/docs/admin/sync.md#the-health-card
   - shift-central/docs/admin/sync.md#sync-now
   - shift-central/docs/admin/sync.md#when-the-sync-fails
+  - shift-central/docs/admin/sync.md#the-health-lines
   - shift-central/docs/admin/leave.md#bank-holidays
   - shift-central/templates/people/_health.html
   - shift-central/people/views/staff.py
@@ -41,7 +42,7 @@ The **Health** card shows whether Shift Central is reading Practice HR, and what
 
 ## If the read fails
 
-The box shows "failed" and the time in red, with the reason. "never read" in red means no read has worked yet.
+The box shows "failed" and the time in red, with the reason. "never read" means no read has been tried yet.
 
 <Shot src="leave-admin/check-the-health-card-and-sync-3" alt="The message 'Practice HR could not be read: Practice HR unreachable'. The Practice HR box is highlighted: 'failed 3 Mar 10:00' in red, 'Practice HR unreachable' and Sync now." />
 
@@ -49,28 +50,27 @@ Shift Central keeps its last data and retries every 15 minutes. If it stays red,
 
 ## The other boxes
 
-Each box counts what needs a manager, and most link to where you act.
+Most boxes link to where you act.
 
 | Box | What to do |
 |---|---|
-| **GP rota** | If red, as above |
-| **Phone notifications** | Nothing |
+| **GP rota** | If red, tell whoever looks after Shift Central |
+| **Phone notifications** | If amber (over 5 waiting), the same |
 | **Needs hours and allowances** | Fill in their **Pay & time off** |
 | **Allowances to check** | [Confirm them](/how-to/leave-admin/check-and-confirm-allowances/) |
-| **Allowances that differ from the contract** | The same page |
-| **Bank holidays not entered** | [Add them](/how-to/leave-admin/add-bank-holidays/) |
+| **Allowances that differ from the contract** | The same |
+| **Bank holidays not entered** | Leave years with none listed: [add them](/how-to/leave-admin/add-bank-holidays/) |
 | **Contracts to look at in Practice HR** | Fix them in Practice HR |
 | **Requests waiting** | [Decide them](/how-to/managing-leave/approve-or-decline-leave/) |
 | **Leave costs to check** | Set the shift behind it, or type the cost |
 | **Negative leave balances** | [Adjust](/how-to/leave-admin/make-a-leave-adjustment/), or leave it |
 | **Not in Practice HR's feed for a day** | Check them in Practice HR |
-| **Leaving in the next 30 days** | Cut bookings after their last day |
-| **Year-end decisions waiting** | **Decide** |
+| **Leaving in the next 30 days** | [Cut bookings after their last day](/how-to/payroll/act-on-leaver-return-and-year-end-flags/) |
+| **Year-end decisions waiting** | [**Decide**](/how-to/payroll/act-on-leaver-return-and-year-end-flags/) |
 | **Unnotified rota changes over a week old** | [Notify staff](/how-to/rota/notify-staff-of-changes/) |
-| **Payroll for** a month **not yet sent** (all-teams managers) | Send it, then mark it sent |
+| **Payroll for** a month **not yet sent** (all-teams managers) | [Send it, then mark it sent](/how-to/payroll/run-the-monthly-payroll-report/) |
 
 ## Related tasks
-
 
 - [Two apps, one system](/how-it-works/two-apps-one-system/)
 - [Check and confirm allowances](/how-to/leave-admin/check-and-confirm-allowances/)

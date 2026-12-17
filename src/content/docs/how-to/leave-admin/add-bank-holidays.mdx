@@ -22,19 +22,17 @@ import { Steps } from '@astrojs/starlight/components';
 import Shot from '../../../../components/Shot.astro';
 import Sources from '../../../../components/Sources.astro';
 
-Shift Central adds no bank holidays itself. Add next year's before 1 January, taking the dates for England and Wales from [GOV.UK](https://www.gov.uk/bank-holidays).
+Shift Central adds no bank holidays itself. Add next year's before 1 January, from [GOV.UK](https://www.gov.uk/bank-holidays) for England and Wales.
 
 <Steps>
 
 1. Select **Time off** › **Bank holidays**.
 
-2. Select the **›** arrow beside the year until it shows the year you want.
+2. Select **›** beside the year until it shows the one you want.
 
-3. Enter the **Day** and its **Name**, then select **Add bank holiday**.
+3. Enter the **Day** and its **Name**, then select **Add bank holiday**. Repeat for each day.
 
    <Shot src="leave-admin/add-bank-holidays-1" alt="Bank holidays for 2028, with 'No bank holidays are listed for 2028.' The › arrow beside 2028 is highlighted and numbered 2. Under Add a bank holiday, Day 03/01/2028 and Name 'New Year's Day (substitute day)' are highlighted and numbered 3." />
-
-4. Repeat step 3 for each day.
 
 </Steps>
 
@@ -44,25 +42,26 @@ Shift Central adds no bank holidays itself. Add next year's before 1 January, ta
 
 The list is the whole practice's. Any manager can change it. Nobody is emailed.
 
-- Holiday booked on a listed day draws on the bank holiday allowance. It costs what they would have worked: their rota shift, or their working pattern before the rota is written. A day they do not work costs nothing.
+- Holiday booked on a listed day draws on the bank holiday allowance. It costs their rota shift, or working pattern if there is no rota yet. A day they do not work costs nothing.
 - Leave already booked keeps the allowance it drew on.
-- Worked-out bank holiday allowances change at the next read of Practice HR. [Check and confirm them](/how-to/leave-admin/check-and-confirm-allowances/) again.
+- Worked-out bank holiday allowances change at the next Practice HR read: [check and confirm them](/how-to/leave-admin/check-and-confirm-allowances/) again.
 
-**Delete** takes a day off the list at once, with no question first. Leave booked on it stays. Both are in the Activity log.
+**Delete** removes a day at once, without asking. Leave booked on it stays. Both are in the Activity log.
 
 ## Book it for everyone
 
-1. Select **Add for everyone** on the day's row. Everyone you manage is listed, but not you.
-2. Check each person's hours: the day they most often worked on that weekday in the four weeks before. GPs show 0 and are unticked.
-3. Untick anyone it does not apply to, then select **Add bank holiday for everyone ticked**.
+1. Select **Add for everyone** on the day's row. It lists everyone you manage except you.
+2. Check each person's hours: their usual hours on that weekday over the last four weeks. 0:00 means they did not work it: no cost. GPs are unticked.
+3. Correct any hours, untick anyone it does not apply to, then select **Add bank holiday for everyone ticked**.
 
 <Shot src="leave-admin/add-bank-holidays-3" alt="Good Friday, 26 Mar 2027: the Add for everyone list. Each person has a tick and their hours, such as Sophie Brennan 7:30 and Doreen Hughes 3:00. Priya Nair, Helen Okafor and Callum Ross are unticked at 0:00, each marked 'GP: sessions come from the rota app'. At the foot, Add bank holiday for everyone ticked." />
 
-This books approved Bank holiday leave at those hours. Anyone already booked that day is skipped. Nobody is emailed. To undo it, cancel each booking on the [Time off list](/how-to/managing-leave/see-whos-off/): each person is then emailed.
+This books approved Bank holiday leave at those hours, skipping anyone booked that day. Nobody is emailed. To undo it, cancel each booking on the [Time off list](/how-to/managing-leave/see-whos-off/), which emails each person.
 
 ## If something goes wrong
 
-- "[Name] is already on the list for that day": that day is listed already.
+- "[Name] is already on the list for that day": it is already listed.
+- "[N] people not added: leave can only be booked in a person's current leave year and the next.": the day is outside those years for them.
 
 ## Related tasks
 
