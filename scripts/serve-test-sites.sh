@@ -2,7 +2,8 @@
 # Builds the site twice (with the _fixtures test pages) and serves both:
 #   dist/        on :4321  default build
 #   dist-drafts/ on :4322  SHOW_DRAFTS=1 OUT_DIR=dist-drafts build (OUT_DIR is only set here)
-# The builds run one after the other because they share Astro's cache.
+# Each build gets its own Astro cache (see chooseCacheDir in integrations/out-dir.mjs);
+# they run one after the other only to keep CPU and disk load down.
 set -euo pipefail
 export FIXTURES=1
 npm run build
