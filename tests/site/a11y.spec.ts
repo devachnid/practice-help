@@ -38,6 +38,11 @@ const DRAFT_PAGES = [
   '/how-to/rota/post-an-open-shift-and-decide-claims/',
   '/how-to/rota/message-your-team/',
   '/how-to/rota/print-the-rota/',
+  '/how-to/team/see-your-teams-checks/',
+  '/how-to/team/record-training-for-someone/',
+  '/how-to/team/verify-an-upload/',
+  '/how-to/team/record-a-training-session/',
+  '/how-to/team/work-your-to-do-list/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

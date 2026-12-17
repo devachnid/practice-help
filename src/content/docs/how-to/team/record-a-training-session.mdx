@@ -1,0 +1,73 @@
+---
+title: Record a training session
+description: Record a face-to-face course once for everyone on your team who attended, such as a basic life support session.
+kind: task
+roles: [line-manager, practice-manager]
+area: Your team
+sidebar:
+  order: 4
+sources:
+  - practice-hr/docs/guides/manager.md#how-to-record-a-session
+  - practice-hr/docs/admin/compliance.md#sessions
+  - practice-hr/templates/people/team.html
+  - practice-hr/templates/training/session.html
+  - practice-hr/training/forms.py
+  - practice-hr/training/views.py
+  - practice-hr/training/services/sessions.py
+  - practice-hr/people/services/access.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When several of your team attend the same course, such as a basic life support session, record it once for all of them.
+
+## Before you start
+
+You can tick only people who report to you, and only those who reported to you on the date held. To add someone else, ask HR: HR admins can record a session for anyone.
+
+<Steps>
+
+1. In Practice HR, select **My team**, then **Record a training session**.
+
+   <Shot src="team/record-a-training-session-1" alt="My team for Fiona Marsh, listing Grace Tanaka and Owen Pryce. The Record a training session link at the top right is highlighted." />
+
+2. Choose the **Course**.
+
+3. Enter the **Date held**. It cannot be after today.
+
+4. Under **Trainer**, type who ran it: an outside provider or a colleague's name.
+
+5. If there is an attendance sheet, select **Choose file** under **Attendance sheet** and pick it.
+
+6. Under **Who attended**, tick each person. Then select **Record the session**.
+
+   <Shot src="team/record-a-training-session-2" alt="The Record a training session form. Course Basic life support, Date held 02/03/2027, Trainer Fiona Marsh, an empty Note, Attendance sheet example-attendance-sheet.pdf. Under Who attended, Owen Pryce and Grace Tanaka are ticked. The Record the session button is highlighted and numbered 6." />
+
+</Steps>
+
+You see a message such as "Basic life support on 2 Mar 2027 recorded for 2 people." You are back on **My team**.
+
+<Shot src="team/record-a-training-session-3" alt="The highlighted message 'Basic life support on 2 Mar 2027 recorded for 2 people.' above My team. Grace Tanaka's training now reads '3 current, 0 due soon, 0 lapsed, 1 missing' and Owen Pryce's '3 current, 0 due soon, 0 lapsed, 1 missing'." />
+
+## What happens next
+
+Each person gets their own record, dated the day held. It counts straight away. Nobody is emailed.
+
+The attendance sheet is one file, shared by everyone's record. HR, and any manager with someone at the session, can open it.
+
+A session cannot be changed once recorded. If you left someone off, record the session again with just them.
+
+## If something goes wrong
+
+- "Only people who report to you on that date." Someone ticked did not report to you on the date held. Untick them, and ask HR to add them.
+- "The date held cannot be after today." Check the date.
+
+## Related tasks
+
+- [Record training for someone](/how-to/team/record-training-for-someone/)
+- [See your team's checks](/how-to/team/see-your-teams-checks/)
+
+<Sources />

@@ -1,0 +1,70 @@
+---
+title: Record training for someone
+description: Record a course one of your team has done, from their training page on My team. It counts straight away.
+kind: task
+roles: [line-manager, practice-manager]
+area: Your team
+sidebar:
+  order: 2
+sources:
+  - practice-hr/docs/guides/manager.md#your-teams-training
+  - practice-hr/docs/admin/compliance.md#recording-training
+  - practice-hr/docs/admin/compliance.md#who-sees-what-of-training
+  - practice-hr/templates/people/_team_training.html
+  - practice-hr/templates/training/person.html
+  - practice-hr/training/forms.py
+  - practice-hr/training/views.py
+  - practice-hr/training/services/training.py
+  - practice-hr/people/services/access.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When someone who reports to you has done a course, record it for them. Unlike checks, you see your team's training in full: each course, its status, the dates and the certificates.
+
+## Before you start
+
+You can record only for people who report to you today. Your own training you record on **My record**, for your own manager or HR to verify: see [Record your own training](/how-to/my-record/record-your-own-training/).
+
+<Steps>
+
+1. In Practice HR, select **My team**.
+
+2. In the **Training** column, select the counts beside the person. Their training page opens.
+
+   <Shot src="team/record-training-for-someone-1" alt="My team for Fiona Marsh. Owen Pryce's Training cell is highlighted: '2 current, 0 due soon, 1 lapsed, 1 missing; next expiry 11 May 2027', the counts underlined as a link." />
+
+3. Under **Record training for** and their name, choose the **Course**.
+
+4. Enter the **Date done**. It cannot be after today.
+
+5. If there is a certificate, select **Choose file** under **Certificate** and pick it. Add a **Note** if you want to: HR and managers see it, never the person. Then select **Record**.
+
+   <Shot src="team/record-training-for-someone-2" alt="Owen Pryce: training. The table shows Basic life support Lapsed, Fire safety Current, Infection prevention and control Missing, Safeguarding adults Current. Below, Record training for Owen Pryce: Course Infection prevention and control, Date done 26/02/2027, Certificate example-certificate.pdf, an empty Note. The Record button is highlighted and numbered 5." />
+
+</Steps>
+
+You see a message such as "Infection prevention and control recorded for Owen Pryce." The record counts straight away, from the date done.
+
+<Shot src="team/record-training-for-someone-3" alt="The message 'Infection prevention and control recorded for Owen Pryce.' Below, the highlighted row: Infection prevention and control, Current, done 26 Feb 2027, expires 26 Feb 2028, with a Download link for the certificate." />
+
+## What happens next
+
+Nobody is emailed. The person sees the course on their **My record**, with its certificate under **Documents**.
+
+A record cannot be changed or deleted once saved: HR can change only its expiry date. If you got it wrong, tell HR.
+
+## If something goes wrong
+
+- "The date done cannot be after today." Check the date.
+- "This file is not a PDF." The file's contents do not match its name. Save it again and retry.
+
+## Related tasks
+
+- [Verify an upload](/how-to/team/verify-an-upload/)
+- [Record a training session](/how-to/team/record-a-training-session/)
+
+<Sources />

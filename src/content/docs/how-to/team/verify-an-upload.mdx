@@ -1,0 +1,70 @@
+---
+title: Verify an upload
+description: Check a course someone on your team recorded on My record, then verify it or turn it down with a note.
+kind: task
+roles: [line-manager, practice-manager]
+area: Your team
+sidebar:
+  order: 3
+sources:
+  - practice-hr/docs/guides/manager.md#how-to-verify-or-turn-down-an-upload
+  - practice-hr/docs/admin/compliance.md#verifying-what-someone-recorded
+  - practice-hr/templates/people/_team_training.html
+  - practice-hr/templates/training/person.html
+  - practice-hr/templates/training/reject.html
+  - practice-hr/templates/email/training_rejected.txt
+  - practice-hr/training/forms.py
+  - practice-hr/training/views.py
+  - practice-hr/training/services/training.py
+  - practice-hr/people/services/access.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When someone on your team records a course on **My record**, it waits for you or an HR admin to check it. It counts for nothing until one of you verifies it.
+
+## Before you start
+
+On **My team**, the **Training** column says "to verify", such as "1 to verify". You get no email about it.
+
+<Steps>
+
+1. On **My team**, select the person's counts in the **Training** column. Their training page opens.
+
+2. Find the course marked **Awaiting verification**. The line below gives the date uploaded and the date done. Select **certificate** to open it, and check it is the right course, person and date.
+
+3. If it is right, select **Verify**.
+
+   <Shot src="team/verify-an-upload-1" alt="Grace Tanaka: training. Safeguarding adults is Awaiting verification. The line below, 'Uploaded 3 Mar 2027 (done 1 Mar 2027): certificate', is highlighted and numbered 2. The Verify button is highlighted and numbered 3, with Reject beside it." />
+
+</Steps>
+
+You see a message such as "Safeguarding adults verified for Grace Tanaka." It counts from the date done. Nobody is emailed.
+
+<Shot src="team/verify-an-upload-3" alt="The message 'Safeguarding adults verified for Grace Tanaka.' Below, the highlighted row: Safeguarding adults, Current, done 1 Mar 2027, expires 1 Mar 2030, with a Download link." />
+
+## Turn it down
+
+If it is wrong, select **Reject** instead. Under **Why it is turned down**, say what to put right, in up to 200 characters. Then select **Turn it down**.
+
+<Shot src="team/verify-an-upload-2" alt="The page 'Turn down Grace Tanaka's Safeguarding adults record?'. It reads 'Recorded as done on 1 Mar 2027, uploaded 3 Mar 2027. Open the certificate.' Why it is turned down: 'This is the children course certificate. Please upload the one for adults.' The Turn it down button is highlighted, with Back beside it." />
+
+You see a message such as "Safeguarding adults turned down for Grace Tanaka; they have been told why."
+
+## What happens next
+
+When you turn it down, the person is emailed your note, with a link to **My record**. They see the note against the course until they record it again. The turned-down record stays in their history and counts for nothing.
+
+## If something goes wrong
+
+"This record is not waiting to be verified." An HR admin has already verified it or turned it down. Nothing more is needed.
+
+## Related tasks
+
+- [Record your own training](/how-to/my-record/record-your-own-training/) (what your team sees)
+- [Record training for someone](/how-to/team/record-training-for-someone/)
+
+<Sources />

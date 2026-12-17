@@ -1,0 +1,74 @@
+---
+title: Work your To do list
+description: Tick off the jobs HR's starter and leaver checklists give you, under To do on My team.
+kind: task
+roles: [line-manager, practice-manager]
+area: Your team
+sidebar:
+  order: 5
+sources:
+  - practice-hr/docs/guides/manager.md#your-to-do-list
+  - practice-hr/docs/admin/compliance.md#checklists
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/onboarding/migrations/0002_seed_templates.py
+  - practice-hr/templates/onboarding/_todo_card.html
+  - practice-hr/onboarding/views.py
+  - practice-hr/onboarding/services/checklists.py
+  - practice-hr/people/views.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When someone joins or leaves your team, HR's checklist gives you jobs to do, such as naming a buddy or collecting their smartcard. They are on **My team**, under **To do**.
+
+## What appears, and why
+
+A job appears when HR sets up a starter, or sets a leaving date for one of your team. It is yours if you are the line manager on their main position at that time. A starter's jobs appear before their first day, before they are on your team.
+
+HR's usual jobs for a line manager are:
+
+- **Starter:** systems access set up, buddy named, induction completed.
+- **Leaver:** handover completed, equipment returned, systems access removed, smartcard returned.
+
+HR can change these.
+
+<Steps>
+
+1. In Practice HR, select **My team** and go down to **To do**.
+
+2. Find the job. **For** says who it is for, and whether they are a starter or leaver. **By** says when it is due. **Overdue** means the date has passed.
+
+3. When it is done, select **Done**.
+
+   <Shot src="team/work-your-to-do-list-1" alt="The To do card. Four jobs for Owen Pryce (leaver): Handover completed, Overdue, 28 Feb 2027; Equipment returned, Systems access removed and Smartcard returned, each 5 Mar 2027. Each has a Done button. The first Done is highlighted and numbered 3." />
+
+</Steps>
+
+You see a message such as "Handover completed: done.", and the job leaves the list.
+
+<Shot src="team/work-your-to-do-list-2" alt="The highlighted message 'Handover completed: done.' above My team. To do now lists three jobs for Owen Pryce: Equipment returned, Systems access removed and Smartcard returned." />
+
+## What else clears a job
+
+- A job that says "Ticks itself off" has no **Done**. It closes by itself when the thing happens, such as HR recording a check.
+- HR can mark any job done, or not needed.
+- If HR clears a leaving date, that leaver's open jobs close as not needed.
+
+## What happens next
+
+You are emailed "Practice HR: things due" before a job is due, and again while it is overdue.
+
+## If something goes wrong
+
+- "Already closed." HR ticked it off first. Nothing more is needed.
+- A job does not apply: ask HR. Only HR can mark it not needed.
+
+## Related tasks
+
+- [See your team's checks](/how-to/team/see-your-teams-checks/)
+- [Emails and notifications](/how-it-works/emails-and-notifications/)
+
+<Sources />

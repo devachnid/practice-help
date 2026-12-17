@@ -1,0 +1,67 @@
+---
+title: See your team's checks
+description: See how the checks of the people you line manage stand, as counts on My team in Practice HR.
+kind: task
+roles: [line-manager, practice-manager]
+area: Your team
+sidebar:
+  order: 1
+sources:
+  - practice-hr/docs/guides/manager.md#what-you-can-see-of-a-reports-checks
+  - practice-hr/docs/guides/manager.md#your-teams-training
+  - practice-hr/docs/admin/compliance.md#who-sees-what
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/templates/people/team.html
+  - practice-hr/templates/people/_team_checks.html
+  - practice-hr/people/views.py
+  - practice-hr/people/services/access.py
+  - practice-hr/checks/services/checks.py
+  - practice-hr/checks/services/due.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Checks are what someone must have for their job, such as right to work or a DBS check. As a line manager you see how each person's checks stand, as counts. You do not see which checks they are, or any details.
+
+<Steps>
+
+1. In Practice HR, select **My team**. It lists the people who report to you.
+
+2. Look in the **Checks** column beside each person.
+
+   <Shot src="team/see-your-teams-checks-1" alt="My team for Fiona Marsh. The Checks column is highlighted and numbered 2. Grace Tanaka: '3 current, 1 due soon, 0 lapsed, 0 missing; next expiry 21 Apr 2027'. Owen Pryce: '2 current, 0 due soon, 0 lapsed, 0 missing, 1 awaiting'. The Training column shows counts as links." />
+
+</Steps>
+
+## What the words mean
+
+- **current**: in date.
+- **due soon**: runs out within the next 60 days.
+- **lapsed**: has run out.
+- **missing**: needed for their job, and not done yet.
+- **awaiting**: HR has asked them for evidence and is waiting for it. It shows only when there is one.
+- **next expiry**: the soonest date one of their checks runs out.
+
+The **Training** column is different: select it to see each course in full. See [Record training for someone](/how-to/team/record-training-for-someone/).
+
+## What happens next
+
+If one of your team's checks lapses, you are emailed once, in "Practice HR: things due". The line reads "A check has lapsed (HR has the details)".
+
+A professional registration problem, such as a suspended registration, is emailed to you the morning it is found. That email names the register and what it says. Talk to the person and to HR that day.
+
+## What you cannot do
+
+Only HR records checks and asks people for evidence. If you need to know which check is due or lapsed, for example to plan someone's work, ask HR.
+
+Your team upload evidence themselves when HR asks: see [Upload evidence HR asked for](/how-to/my-record/upload-evidence-hr-asked-for/).
+
+## Related tasks
+
+- [Roles and permissions](/how-it-works/roles-and-permissions/)
+- [Work your To do list](/how-to/team/work-your-to-do-list/)
+
+<Sources />

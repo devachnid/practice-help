@@ -4,6 +4,14 @@ import { highlight, highlightBoth, shot, spanRect } from '../helpers';
 import { appShell, resetApps, stopApps } from '../apps';
 import { pdfUpload } from '../example-file';
 import { PERSONAS } from '../personas';
+import {
+  askForEvidence as askFor,
+  needFor,
+  recordCheck as recordCheckFor,
+  recordTraining as recordTrainingFor,
+  reloads,
+  type AsPersona,
+} from '../hr-admin';
 
 // Practice HR, as Sophie Brennan (Receptionist). The demo seed records no checks,
 // training, policies or documents, and needs none for any title. So each test first
@@ -17,38 +25,13 @@ test.afterAll(async () => {
   await stopApps();
 });
 
-type AsPersona = (persona: 'hr' | 'employee' | 'allteams', app: 'hr') => Promise<Page>;
-
 const SOPHIE = 'Sophie Brennan';
 
-/** Runs an action that makes the page submit itself, and waits for the new page. */
-async function reloads(page: Page, action: () => Promise<unknown>): Promise<void> {
-  await Promise.all([page.waitForEvent('load'), action()]);
-}
-
-/** Jo opens a check type or course in the admin and adds Receptionist to its Positions. */
-async function needForReceptionists(asPersona: AsPersona, list: 'checks/checktype' | 'training/course', name: string) {
-  const page = await asPersona('hr', 'hr');
-  await page.goto(`/admin/${list}/`);
-  await page.getByRole('link', { name, exact: true }).click();
-  await page.locator('#id_positions_from').selectOption({ label: 'Receptionist' });
-  await page.locator('#id_positions_add').click();
-  await reloads(page, () => page.getByRole('button', { name: 'Save', exact: true }).click());
-  await expect(page.getByText('was changed successfully')).toBeVisible();
-  await page.close();
-}
-
-/** Jo asks Sophie for evidence of a check (Checks > Ask for evidence). */
-async function askForEvidence(asPersona: AsPersona, check: string) {
-  const page = await asPersona('hr', 'hr');
-  await page.goto('/admin/checks/check/');
-  await page.getByRole('link', { name: 'Ask for evidence' }).click();
-  await page.getByLabel('Person').selectOption({ label: SOPHIE });
-  await page.getByLabel('Check').selectOption({ label: check });
-  await reloads(page, () => page.getByRole('button', { name: 'Ask for evidence' }).click());
-  await expect(page.getByText(`${SOPHIE} has been asked for their ${check} evidence.`)).toBeVisible();
-  await page.close();
-}
+const needForReceptionists = (asPersona: AsPersona, list: 'checks/checktype' | 'training/course', name: string) =>
+  needFor(asPersona, list, name, ['Receptionist']);
+const askForEvidence = (asPersona: AsPersona, check: string) => askFor(asPersona, SOPHIE, check);
+const recordCheck = (asPersona: AsPersona, check: string, doneOn: string) => recordCheckFor(asPersona, SOPHIE, check, doneOn);
+const recordTraining = (asPersona: AsPersona, course: string, doneOn: string) => recordTrainingFor(asPersona, SOPHIE, course, doneOn);
 
 /** Jo adds a policy for everyone and issues its first version (today, 14 days to sign). */
 async function issuePolicy(asPersona: AsPersona, title: string, label: string) {
@@ -66,30 +49,7 @@ async function issuePolicy(asPersona: AsPersona, title: string, label: string) {
   await page.close();
 }
 
-/** Jo records a check for Sophie in the admin (Checks > Add). */
-async function recordCheck(asPersona: AsPersona, check: string, doneOn: string) {
-  const page = await asPersona('hr', 'hr');
-  await page.goto('/admin/checks/check/add/');
-  await page.getByLabel('Employee').selectOption({ label: SOPHIE });
-  await page.getByLabel('Check type').selectOption({ label: check });
-  await page.getByLabel('Done on').fill(doneOn);
-  await page.getByLabel('Outcome').selectOption({ label: 'Clear' });
-  await reloads(page, () => page.getByRole('button', { name: 'Save', exact: true }).click());
-  await expect(page.getByText('was added successfully')).toBeVisible();
-  await page.close();
-}
 
-/** Jo records a course Sophie has done, on her training page (Training matrix > her name). */
-async function recordTraining(asPersona: AsPersona, course: string, doneOn: string) {
-  const page = await asPersona('hr', 'hr');
-  await page.goto('/training/matrix/');
-  await page.getByRole('link', { name: SOPHIE }).click();
-  await page.getByLabel('Course').selectOption({ label: course });
-  await page.getByLabel('Date done').fill(doneOn);
-  await reloads(page, () => page.getByRole('button', { name: 'Record' }).click());
-  await expect(page.getByText(`${course} recorded for ${SOPHIE}.`)).toBeVisible();
-  await page.close();
-}
 
 /** Jo adds a file to Sophie's record that she may see (Files > Add). */
 async function addDocument(asPersona: AsPersona, category: string, title: string) {

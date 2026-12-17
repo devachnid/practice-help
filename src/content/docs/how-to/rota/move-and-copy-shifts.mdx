@@ -11,6 +11,7 @@ sources:
   - shift-central/docs/admin/rota.md#copying-weeks
   - shift-central/docs/admin/rota.md#options-and-filters
   - shift-central/frontend/src/rota-grid/mouse.ts
+  - shift-central/frontend/src/rota-grid/leave.ts
   - shift-central/frontend/src/rota-grid/clipboard.ts
   - shift-central/frontend/src/rota-grid/actions.ts
   - shift-central/templates/shifts/grid.html
@@ -79,6 +80,6 @@ Ctrl+C also copies the shifts as text for Excel. Text pasted in from elsewhere i
 
 ## If something goes wrong
 
-**"That can't be moved there."**: you dropped onto a row you cannot edit.
+**"That can't be moved there."**: part of what you dragged would land on a row you cannot edit, on approved leave, or off the edge of the grid. Drop it somewhere else.
 
 <Sources />
