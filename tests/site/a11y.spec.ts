@@ -13,11 +13,13 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        // Starlight's own search button: its name is "Search" but the visible text also shows the Ctrl K hint.
-        // Upstream markup we do not own; every other rule still applies to it.
-        .disableRules(['label-content-name-mismatch'])
         .analyze();
-      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
+      // Starlight's own search button is named "Search" but shows the Ctrl K hint too. That is upstream
+      // markup we do not own, so this one rule is allowed on that one node; anything else fails.
+      const violations = results.violations
+        .map((v) => ({ ...v, nodes: v.nodes.filter((n) => !(v.id === 'label-content-name-mismatch' && n.target.join(' ') === 'button[data-open-modal=""]')) }))
+        .filter((v) => v.nodes.length > 0);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
     });
   }
 }
