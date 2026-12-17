@@ -3,7 +3,7 @@ import { test, expect } from '../fixtures';
 import { highlight, highlightBoth, shot, spanRect } from '../helpers';
 import { resetApps, runSync, stopApps } from '../apps';
 import {
-  STARTER, adminSaves, fillEmployee, fillEmployment, fillOwnTerms, fillPattern, openEmployment, reloads, setUpStarter,
+  STARTER, adminSaves, fillEmployee, fillEmployment, fillPattern, fillUsualTerms, openEmployment, reloads, setUpStarter,
   type AsPersona,
 } from '../hr-admin';
 
@@ -49,12 +49,23 @@ const contractRow = (page: Page, n = 0) => rowOf(page, `id_contracts-${n}-contra
 test('add-a-new-employee: Bethan Lloyd, then Shift Central', async ({ asPersona }) => {
   const page = await jo(asPersona);
 
+  // Before you start: the contract type's usual leave terms (Going live step 1).
+  // With them set, a new contract needs nothing entered for its leave.
+  await fillUsualTerms(page);
+  await blur(page);
+  const r1 = await spanRect(page, page.locator('#id_name'), page.getByRole('link', { name: 'Add another Step' }).first(), 16);
+  await highlight(page, page.locator('#id_leave_base'), undefined, { offset: 2 });
+  await shot(page, 'people/add-a-new-employee-1', { rect: { ...r1, x: 0, width: WIDTH } });
+  await page.setViewportSize({ width: WIDTH, height: 800 });
+  await adminSaves(page);
+  await expect(page.getByText('was changed successfully')).toBeVisible();
+
   // The record.
   await fillEmployee(page);
   await blur(page);
-  const r1 = await spanRect(page, page.locator('#id_first_name'), page.locator('#id_invite_to'), 24);
+  const r2 = await spanRect(page, page.locator('#id_first_name'), page.locator('#id_invite_to'), 24);
   await highlightBoth(page, page.getByText('Create a login account', { exact: true }), page.locator('#id_create_login'), '3', { offset: 2 });
-  await shot(page, 'people/add-a-new-employee-1', { rect: { ...r1, x: 0, width: WIDTH } });
+  await shot(page, 'people/add-a-new-employee-2', { rect: { ...r2, x: 0, width: WIDTH } });
   await page.setViewportSize({ width: WIDTH, height: 800 });
   await adminSaves(page);
   await expect(page.getByText('was added successfully')).toBeVisible();
@@ -64,37 +75,29 @@ test('add-a-new-employee: Bethan Lloyd, then Shift Central', async ({ asPersona 
   await fillEmployment(page);
   await hideMenu(page);
   await blur(page);
-  const r2 = await spanRect(page, page.locator('#id_employee'), page.getByRole('link', { name: 'Add another Contract' }), 24);
+  const r3 = await spanRect(page, page.locator('#id_employee'), page.getByRole('link', { name: 'Add another Contract' }), 24);
   await highlight(page, positionRow(page), '5', { offset: 2 });
   await highlight(page, contractRow(page), '6', { offset: 2 });
-  await shot(page, 'people/add-a-new-employee-2', { rect: { ...r2, x: 0, width: WIDE } });
+  await shot(page, 'people/add-a-new-employee-3', { rect: { ...r3, x: 0, width: WIDE } });
   await page.setViewportSize({ width: WIDE, height: 800 });
   await adminSaves(page);
   await expect(page.getByText('was added successfully')).toBeVisible();
 
-  // Leave terms.
+  // The contract took the type's usual terms: nothing to change.
   await openEmployment(page, STARTER.name);
   await hideMenu(page);
   const terms = page.getByRole('link', { name: 'Change leave terms' });
-  const r3 = await spanRect(page, page.locator('th', { hasText: 'Contract type' }).first(), contractRow(page), 16);
+  await expect(terms.locator('xpath=ancestor::td[1]')).toContainText('Usual for Reception: 22 days');
+  const r4 = await spanRect(page, page.locator('th', { hasText: 'Contract type' }).first(), contractRow(page), 16);
   await highlight(page, terms.locator('xpath=ancestor::td[1]'), '8', { offset: 0 });
-  await shot(page, 'people/add-a-new-employee-3', { rect: { ...r3, x: 0, width: WIDE } });
+  await shot(page, 'people/add-a-new-employee-4', { rect: { ...r4, x: 0, width: WIDE } });
   await page.setViewportSize({ width: WIDTH, height: 800 });
-  await terms.click();
-  await fillOwnTerms(page);
-  await blur(page);
-  const r4 = await spanRect(page, page.getByText('Leave terms in force'), page.getByRole('link', { name: 'Add another Step' }).first(), 16);
-  await highlight(page, page.locator('#id_leave_terms'), '9', { offset: 2 });
-  await shot(page, 'people/add-a-new-employee-4', { rect: { ...r4, x: 0, width: WIDTH } });
-  await page.setViewportSize({ width: WIDTH, height: 800 });
-  await adminSaves(page);
-  await expect(page.getByText('was changed successfully')).toBeVisible();
 
   // Working pattern.
   await fillPattern(page);
   await blur(page);
   const r5 = await spanRect(page, page.locator('#id_employment'), page.locator('#id_days-6-am_units'), 16);
-  await highlightBoth(page, page.locator('#id_days-1-weekday'), page.locator('#id_days-3-pm_units'), '11', { offset: 2 });
+  await highlightBoth(page, page.locator('#id_days-1-weekday'), page.locator('#id_days-3-pm_units'), '10', { offset: 2 });
   await shot(page, 'people/add-a-new-employee-5', { rect: { ...r5, x: 0, width: WIDTH } });
   await page.setViewportSize({ width: WIDTH, height: 800 });
   await adminSaves(page);
@@ -107,6 +110,7 @@ test('add-a-new-employee: Bethan Lloyd, then Shift Central', async ({ asPersona 
   const toCheck = sc.locator('main table').first();
   const row2027 = toCheck.getByRole('row', { name: /Bethan Lloyd 2027/ });
   await expect(row2027).toContainText('worked out, not yet checked');
+  await expect(row2027).toContainText('22 days (no complete years on 1 Jan 2027) × 22.5 h ÷ 5 = 99 h');
   const r6 = await spanRect(sc, sc.getByRole('heading', { name: 'Allowances to check' }), sc.getByRole('button', { name: /Confirm all shown/ }), 12);
   await highlight(sc, row2027.getByText('worked out, not yet checked'), undefined, { offset: 2 });
   await shot(sc, 'people/add-a-new-employee-6', { rect: r6 });

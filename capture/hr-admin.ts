@@ -149,12 +149,22 @@ export async function openEmployment(page: Page, name: string): Promise<void> {
 }
 
 /** On a contract's own page (Change leave terms): Own terms, 27 days rising to 29 after 5 years. */
-export async function fillOwnTerms(page: Page): Promise<void> {
-  await page.locator('#id_leave_terms').selectOption({ label: 'Own terms' });
-  await page.locator('#id_leave_base').fill('27');
-  await page.getByRole('link', { name: 'Add another Step' }).first().click();
-  await page.locator('#id_leave_steps-0-after_years').fill('5');
-  await page.locator('#id_leave_steps-0-total').fill('29');
+/** The usual leave terms on a contract type, as Going live step 1 sets them
+ *  where leave is held in Shift Central: the standard contract's 22 days,
+ *  rising to 23 after 1 year, 25 after 3 and 27 after 5. The demo types come
+ *  with none ("none set, so not worked out"). Leaves the filled form unsaved. */
+export const USUAL_TERMS = { base: '22', steps: [['1', '23'], ['3', '25'], ['5', '27']] as const };
+export async function fillUsualTerms(page: Page, type = STARTER.contractType): Promise<void> {
+  await page.goto('/admin/people/contracttype/');
+  await page.getByRole('link', { name: type, exact: true }).click();
+  await expect(page.locator('#id_leave_base')).toBeVisible();
+  await page.locator('#id_leave_base').fill(USUAL_TERMS.base);
+  const add = page.getByRole('link', { name: 'Add another Step' }).first();
+  for (const [n, [after, total]] of USUAL_TERMS.steps.entries()) {
+    await add.click();
+    await page.locator(`#id_leave_steps-${n}-after_years`).fill(after);
+    await page.locator(`#id_leave_steps-${n}-total`).fill(total);
+  }
 }
 
 /** From the employment page, Add a working pattern: 7.5 hours a day on the starter's days. */
@@ -169,12 +179,18 @@ export async function fillPattern(page: Page, from = STARTER.start, days = START
 }
 
 /** Jo sets the starter up: her record and employment, then (unless `recordOnly`)
- *  her own leave terms and working pattern. `team`: a team chosen by mistake. */
+ *  the usual leave terms on her contract type and her working pattern. `team`:
+ *  a team chosen by mistake. */
 export async function setUpStarter(
   asPersona: AsPersona,
   opts: { personal?: boolean; team?: string; recordOnly?: boolean } = {},
 ): Promise<void> {
   const page = await asPersona('hr', 'hr');
+  if (!opts.recordOnly) {
+    await fillUsualTerms(page);
+    await adminSaves(page);
+    await expect(page.getByText('was changed successfully')).toBeVisible();
+  }
   await fillEmployee(page, opts);
   await adminSaves(page);
   await expect(page.getByText('was added successfully')).toBeVisible();
@@ -183,10 +199,6 @@ export async function setUpStarter(
   await expect(page.getByText('was added successfully')).toBeVisible();
   if (!opts.recordOnly) {
     await openEmployment(page, STARTER.name);
-    await page.getByRole('link', { name: 'Change leave terms' }).click();
-    await fillOwnTerms(page);
-    await adminSaves(page);
-    await expect(page.getByText('was changed successfully')).toBeVisible();
     await fillPattern(page);
     await adminSaves(page);
     await expect(page.getByText('was added successfully')).toBeVisible();
