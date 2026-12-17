@@ -1,0 +1,75 @@
+---
+title: Record sickness
+description: Add a sickness entry for someone you manage, and answer the join-on warning.
+kind: task
+roles: [line-manager, practice-manager]
+area: Leave and sickness
+sidebar:
+  order: 3
+sources:
+  - shift-central/docs/admin/absence.md#the-mental-model
+  - shift-central/docs/admin/absence.md#recording-sickness
+  - shift-central/docs/admin/absence.md#sick-pay
+  - shift-central/docs/admin/absence.md#emails
+  - shift-central/docs/admin/leave.md#booking-leave-managers
+  - shift-central/templates/leave/add_dialog.html
+  - shift-central/templates/absence/_sickness_preview.html
+  - shift-central/leave/views/add.py
+  - shift-central/leave/services/sickness.py
+  - shift-central/leave/services/bookings.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Staff cannot record their own sickness. Each entry you add, however long, is one instance of sickness.
+
+<Steps>
+
+1. Select **Time off** › **Requests**, then **Add time off +**.
+
+2. Choose the **Staff member**, and **Sick leave** as the **Type of time off**.
+
+3. Choose the **First day off** and **Last day off**.
+
+4. Under the days, check the instances in the last six months, and the sick pay if the person has a scheme.
+
+   <Shot src="managing-leave/record-sickness-1" alt="The Time off box for Grace Tanaka, Sick leave, Thursday 25 February 2027, 7 h 30 min. Below the days, highlighted: 'Instances in the last six months after this entry: 1' and 'Sick pay: full pay 1 day'." />
+
+5. Select **Add time off**.
+
+</Steps>
+
+## The join-on warning
+
+If the box says **This joins on to Sick leave**, the person had an earlier sickness entry close by. Between the two are at most 7 days, none of them on their rota, such as a weekend.
+
+<Shot src="managing-leave/record-sickness-2" alt="The Time off box for Grace Tanaka, Sick leave, 1 to 3 March 2027. Highlighted: 'This joins on to Sick leave 25 Feb–25 Feb 2027', with two choices: 'Extend that entry to 25 Feb–3 Mar 2027 (one instance)', chosen, and 'Record as a separate instance'. Below: 'Instances in the last six months after this entry: 1' and 'Sick pay: full pay 3 days'. The button reads Extend the existing entry." />
+
+Decide whether it is the same absence:
+
+- **Yes**: keep **Extend that entry to …** and select **Extend the existing entry**. The earlier entry grows to cover both: one instance. Notes typed for the new days are not kept.
+- **No, it is a new one**: choose **Record as a separate instance**, then **Add time off**. It is another instance.
+
+If unsure, follow the practice's sickness policy.
+
+<Shot src="managing-leave/record-sickness-3" alt="The Time off list for Nursing after Extend. Grace Tanaka, Sick leave, 25 Feb 2027 to 3 Mar 2027, 7 days, 30 h, Approved, is highlighted as one row." />
+
+## What happens next
+
+- Their shifts on those days leave the rota. Colleagues see only "Sick leave".
+- Annual leave does not change.
+- With a sick pay scheme, the days use full pay, then half pay.
+- The person is not emailed. It shows in their **My leave**.
+- If they reach a higher [trigger level](/how-to/managing-leave/act-on-a-sickness-trigger/), their managers are emailed.
+- After long sickness (29 days or more), managers are emailed the day after it ends.
+
+To correct the dates, use **Edit** on the Time off list. **Cancel** removes an entry: it stops counting, and the person is emailed.
+
+## If something goes wrong
+
+"Holiday is already booked for 2 Mar": the person is on holiday that day. [Convert the holiday to sickness](/how-to/managing-leave/convert-holiday-to-sickness/) instead.
+
+<Sources />

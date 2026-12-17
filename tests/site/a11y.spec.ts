@@ -23,6 +23,13 @@ const DRAFT_PAGES = [
   '/how-to/my-record/read-and-sign-a-policy/',
   '/how-to/my-record/upload-evidence-hr-asked-for/',
   '/how-to/my-record/record-your-own-training/',
+  '/how-to/managing-leave/approve-or-decline-leave/',
+  '/how-to/managing-leave/book-leave-for-someone/',
+  '/how-to/managing-leave/record-sickness/',
+  '/how-to/managing-leave/convert-holiday-to-sickness/',
+  '/how-to/managing-leave/check-someones-balance/',
+  '/how-to/managing-leave/act-on-a-sickness-trigger/',
+  '/how-to/managing-leave/see-whos-off/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

@@ -1,0 +1,59 @@
+---
+title: Check someone's balance
+description: See the annual leave, TOIL, sickness and sick pay of someone you manage.
+kind: task
+roles: [line-manager, practice-manager]
+area: Leave and sickness
+sidebar:
+  order: 5
+sources:
+  - shift-central/docs/admin/leave.md#the-statement-and-how-to-read-it
+  - shift-central/docs/admin/leave.md#the-year-planner-and-the-leave-report
+  - shift-central/docs/admin/absence.md#sick-pay
+  - shift-central/templates/people/staff.html
+  - shift-central/templates/people/profile_dialog.html
+  - shift-central/templates/leave/_statement.html
+  - shift-central/templates/leave/_sick_pay.html
+  - shift-central/templates/leave/report.html
+  - shift-central/docs/admin/leave.md#allowances-and-hours-changes
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Check a balance before you approve leave, or when someone asks what they have left. You see the same figures they see in **My leave**.
+
+<Steps>
+
+1. Select **Staff**, then the person's name. Only the people you manage have their name as a link.
+
+2. Select the **Pay & time off** tab, and scroll down to the statement. The **Leave year** box changes the year.
+
+3. Read the summary. **Annual leave remaining** includes bank holidays. **Available to request** is what is left once requests still waiting are counted.
+
+   <Shot src="managing-leave/check-someones-balance-1" alt="Grace Tanaka's statement for 2027. Annual leave allowance 150 h, bank holiday allowance 48 h, adjustments 0 min, taken 7 h 30 min, bank holiday balance 48 h. Highlighted: Annual leave remaining 190 h 30 min, and Available to request 160 h 30 min, '190 h 30 min less requests waiting for approval'. Below: TOIL 0 min, 'Sickness: none in the last six months', and Sick pay: full pay left 104 days of 104 (6 months), half pay left 104 days of 104." />
+
+4. Under the summary, check the sickness line and, if they have a scheme, **Full pay left** and **Half pay left**.
+
+5. **How it is worked out** lists every line of the sum: allowances, adjustments, each day taken and each request waiting.
+
+   <Shot src="managing-leave/check-someones-balance-2" alt="The How it is worked out table: annual leave allowance 150 h, bank holiday allowance 48 h, Tue 16 Mar: Holiday (annual, rota) minus 7 h 30 min. The highlighted line reads 'Requested: Holiday 22 Mar–25 Mar', minus 30 h. Then the bank holiday allowance moving into annual leave, 48 h; Annual leave remaining 190 h 30 min; available to request 160 h 30 min; and TOIL lines at 0 min." />
+
+</Steps>
+
+[Read your leave statement](/how-to/leave/read-your-leave-statement/) explains each line, as the person sees it.
+
+Looking changes nothing. **Adjust…** under the statement does change the balance. The person reads the reason you give.
+
+## Everyone at once
+
+**Reports** › **Leave** shows the people you manage in one table, by team. The columns include **Remaining**, **TOIL**, **Instances** and **Trigger**. **Download** gives the same as a CSV file.
+
+## If something goes wrong
+
+- The name is not a link: you do not manage that person in Shift Central. See [Roles and permissions](/how-it-works/roles-and-permissions/).
+- "No allowance is set for this leave year yet": nobody has entered an allowance for that year. It is set on the same **Pay & time off** tab, or worked out from the contract in Practice HR.
+
+<Sources />

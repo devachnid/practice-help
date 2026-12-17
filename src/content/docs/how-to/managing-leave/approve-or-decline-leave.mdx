@@ -1,0 +1,74 @@
+---
+title: Approve or decline leave
+description: Decide a leave request or a request to cancel leave, for the people you manage in Shift Central.
+kind: task
+roles: [line-manager, practice-manager]
+area: Leave and sickness
+sidebar:
+  order: 1
+sources:
+  - shift-central/docs/admin/leave.md#approving
+  - shift-central/docs/admin/leave.md#emails-and-the-reminder
+  - shift-central/docs/admin/leave.md#cancelling-editing
+  - shift-central/templates/leave/approve.html
+  - shift-central/templates/leave/decide_dialog.html
+  - shift-central/leave/views/approve.py
+  - shift-central/leave/services/bookings.py
+  - shift-central/leave/services/notify.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When someone asks for leave, you are emailed "[Name] has requested time off".
+
+## Before you start
+
+You decide leave for the teams you manage in Shift Central. Being a line manager in Practice HR is not enough. Nobody decides their own leave. See [Roles and permissions](/how-it-works/roles-and-permissions/).
+
+<Steps>
+
+1. Select **Time off** › **Waiting for approval**. The oldest request is first.
+
+2. Select **Decide**.
+
+   <Shot src="managing-leave/approve-or-decline-leave-1" alt="The Waiting for approval list. One row: Grace Tanaka, Nursing, Holiday 22 Mar 2027 to 25 Mar 2027, whole day, waiting 0 days, cost 30 h, note 'My sister's wedding.' The Decide link is highlighted and numbered 2." />
+
+3. Check each day's cost, the balance before and after, and who else in the team is off.
+
+4. Write a **Note** for the person, then select **Approve** or **Decline**.
+
+   <Shot src="managing-leave/approve-or-decline-leave-2" alt="The Time off request box for Grace Tanaka's Holiday, Mon 22 to Thu 25 Mar 2027. Each day costs 7 h 30 min, 30 h in total. Balance before 190 h 30 min, after 160 h 30 min. 'Also off in Nursing on those days: Owen Pryce, Holiday, 25 Mar.' The Note reads 'Enjoy the wedding.' The Approve button is highlighted and numbered 4. Decline is below it." />
+
+</Steps>
+
+## What happens next
+
+- **Approve**: the hours come off their balance, even below zero. Their shifts on those days leave the rota.
+- **Decline**: nothing comes off.
+
+The person is emailed "Your time off has been approved" or "declined", with your note.
+
+A declined request cannot be reopened: the person asks again. To undo an approval, cancel the leave on the [Time off list](/how-to/managing-leave/see-whos-off/). The person is emailed.
+
+## Requests to cancel leave
+
+These show as **asked to cancel**. Select **Decide**, then:
+
+- **Approve cancellation** cancels the whole booking, days already taken included.
+- **Refuse cancellation** keeps it.
+
+The person is emailed "cancelled" or "kept", without your note. They see the note in **My leave**.
+
+If some days have been taken, refuse. Then **Edit** the booking on the Time off list to end on the last day taken.
+
+A request still waiting after 3 working days sends its managers one reminder.
+
+## If something goes wrong
+
+- "This request has already been decided": another manager decided it first.
+- "Holiday is already booked for 25 Mar": other leave now covers that day. Decline, or change the other booking first.
+
+<Sources />

@@ -1,0 +1,55 @@
+---
+title: See who's off
+description: Who is off today, the list of everyone's time off, and the year planner.
+kind: task
+roles: [line-manager, practice-manager]
+area: Leave and sickness
+sidebar:
+  order: 7
+sources:
+  - shift-central/docs/admin/leave.md#the-time-off-list
+  - shift-central/docs/admin/leave.md#the-year-planner-and-the-leave-report
+  - shift-central/docs/admin/absence.md#recording-sickness
+  - shift-central/templates/shifts/today.html
+  - shift-central/shifts/services/today.py
+  - shift-central/templates/leave/list.html
+  - shift-central/templates/leave/planner.html
+  - shift-central/ui/context_processors.py
+draft: true
+---
+
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Three screens show who is off. Colleagues' leave shows by type only, such as "Sick leave", never the reason.
+
+## Today: Who's in today
+
+Select **Rota** › **Who's in today**. It lists everyone working today, by site and team, and who is working from home. **Off** lists everyone on approved leave today, with the type.
+
+The arrows at the top move a day at a time. **Today** comes back.
+
+<Shot src="managing-leave/see-whos-off-1" alt="Who's in today for Wednesday 3 March 2027. Three sites, AG, PMC and Either, list each person with their shift times by team. Working from home: Nobody. The Off box is highlighted: Grace Tanaka, Sick leave." />
+
+## A list: the Time off list
+
+Select **Time off** › **Requests**. It lists approved and waiting leave for this leave year and the next, newest first.
+
+- For the people you manage, you see the hours used, and **Edit** and **Cancel**.
+- For others, you see the type only.
+
+To narrow it, use **From**, **To**, **Type**, **Team** and **Status**, then select **Filter**. Declined and cancelled leave shows only if you choose it under **Status**. **Download** gives the rows as a CSV file.
+
+<Shot src="managing-leave/see-whos-off-2" alt="The Time off list with Team set to Nursing, highlighted. Grace Tanaka: Holiday 22 to 25 Mar 2027, waiting for approval; Holiday 16 Mar 2027, 7 h 30 min, approved; Sick leave 3 Mar 2027, 7 h 30 min, approved. Each row has View, Edit and Cancel." />
+
+## The year: the year planner
+
+Select **Time off** › **Year planner**. Each month is a row, with weekends shaded and bank holidays tinted. Each person's leave shows as a coloured chip with their initials. Hover over a chip to see the name and the type.
+
+Choose the **Year**, a **Type** or a **Team**. To check whether leave is approved or still waiting, use the Time off list.
+
+<Shot src="managing-leave/see-whos-off-3" alt="The year planner for 2027, team Nursing, January to April. Chips marked GT for Grace Tanaka on 3 March (red, Sick leave), 16 March, and 22 to 25 March (blue, Holiday). 26 and 29 March are tinted as bank holidays." />
+
+Everyone in the practice can open the year planner and the Time off list. Who's in today is for managers.
+
+<Sources />

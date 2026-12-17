@@ -1,0 +1,63 @@
+---
+title: Book leave for someone
+description: Add approved leave for someone you manage, without a request.
+kind: task
+roles: [line-manager, practice-manager]
+area: Leave and sickness
+sidebar:
+  order: 2
+sources:
+  - shift-central/docs/admin/leave.md#booking-leave-managers
+  - shift-central/docs/admin/leave.md#cancelling-editing
+  - shift-central/docs/admin/leave.md#the-time-off-list
+  - shift-central/templates/leave/add_dialog.html
+  - shift-central/templates/leave/_preview.html
+  - shift-central/leave/views/add.py
+  - shift-central/leave/services/bookings.py
+  - shift-central/ui/context_processors.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Book leave yourself when someone asks you in person, or for types staff cannot request, such as maternity leave. For sickness, see [Record sickness](/how-to/managing-leave/record-sickness/).
+
+<Steps>
+
+1. Select **Time off** › **Requests**, then **Add time off +**. You can also use **Rota** › **Time off…**, or right-click a day on the rota.
+
+2. Choose the **Staff member** and the **Type of time off**. The list holds the people you manage, and you.
+
+3. Choose the **First day off**, **Last day off** and **Days to include**.
+
+4. Check the cost of each day and the balance after. A day with no shift costs nothing. You can type a different figure for a day.
+
+5. Under **Advanced**, you can add **Manager notes**. The person can read them. **Paid or unpaid** counts only for types that let you choose.
+
+6. Select **Add time off**.
+
+   <Shot src="managing-leave/book-leave-for-someone-1" alt="The Time off box for Owen Pryce, Holiday, 15 to 18 March 2027, whole days. Monday, Tuesday and Thursday cost 7 h 30 min each; Wednesday costs 0 min, marked 'no shift'. Total 22 h 30 min. Balance before 148 h 30 min, after 126 h. Advanced is open, with the manager note 'Asked for at his review.' The Add time off button is highlighted and numbered 6." />
+
+</Steps>
+
+The leave is approved straight away and shows on the Time off list.
+
+<Shot src="managing-leave/book-leave-for-someone-2" alt="The Time off list for Nursing. Owen Pryce, 15 Mar 2027 to 18 Mar 2027, 4 days, Holiday, allowance used 22 h 30 min, Approved, with View, Edit and Cancel links. The row is highlighted. Above it is Grace Tanaka's Holiday on 16 Mar 2027." />
+
+## What happens next
+
+- For holiday and other types that use an allowance, the hours come off the person's balance. There is no balance check, so this can take them below zero.
+- Their shifts on those days leave the rota.
+- They get no email about the booking. They hear about it when a manager selects **Send** under **Notify staff**, with their other rota changes.
+
+To change the dates, select **Edit** on the Time off list. To remove it, select **Cancel**: the person is emailed that it is cancelled.
+
+## If something goes wrong
+
+- "Holiday is already booked for 16 Mar" (with the type and date): the person already has leave, or a request, that day.
+- "Leave can be booked in this leave year and the next": a date is outside those two years.
+- "Your own leave will wait for another manager to approve it": you chose yourself. It is sent as a request.
+
+<Sources />

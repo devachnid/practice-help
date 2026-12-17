@@ -17,6 +17,7 @@ sources:
   - practice-hr/templates/people/_documents.html
   - practice-hr/templates/people/_registrations.html
   - practice-hr/people/views.py
+  - practice-hr/compliance/validity.py
   - shift-central/people/services/hr_sync.py
 draft: true
 ---
@@ -36,7 +37,7 @@ import Sources from '../../../../components/Sources.astro';
 2. Look at **Checks** and **Training**. Each row has a status:
 
    - **Current**: done and in date.
-   - **Due soon**: it expires soon, usually within 60 days.
+   - **Due soon**: it expires soon, within 60 days.
    - **Lapsed**: it has expired. **Missing**: it has not been done.
    - **Awaiting**: HR has asked you for evidence. See [Upload evidence HR asked for](/how-to/my-record/upload-evidence-hr-asked-for/).
 

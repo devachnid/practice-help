@@ -1,4 +1,4 @@
-export type PersonaKey = 'employee' | 'parttime' | 'linemanager' | 'allteams' | 'hr' | 'pm' | 'partner';
+export type PersonaKey = 'employee' | 'parttime' | 'linemanager' | 'allteams' | 'hr' | 'pm' | 'partner' | 'nurse';
 export type Persona = { name: string; email: string; allTeams: boolean };
 
 /** Demo address: staff+<first>.<last>@example.org, lower case. */
@@ -14,4 +14,6 @@ export const PERSONAS: Record<PersonaKey, Persona> = {
   hr: { name: 'Jo Whitaker', email: email('Jo', 'Whitaker'), allTeams: true },
   pm: { name: 'Morgan Ellis', email: email('Morgan', 'Ellis'), allTeams: true },
   partner: { name: 'Priya Nair', email: email('Priya', 'Nair'), allTeams: false },
+  // Grace Tanaka, Practice Nurse (30 h, Monday to Thursday): Fiona Marsh's team member, who asks her for leave.
+  nurse: { name: 'Grace Tanaka', email: email('Grace', 'Tanaka'), allTeams: false },
 };

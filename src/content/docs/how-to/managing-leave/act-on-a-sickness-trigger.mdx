@@ -1,0 +1,61 @@
+---
+title: Act on a sickness trigger
+description: What to check when Shift Central tells you someone has reached a sickness trigger.
+kind: task
+roles: [line-manager, practice-manager]
+area: Leave and sickness
+sidebar:
+  order: 6
+sources:
+  - shift-central/docs/admin/absence.md#the-mental-model
+  - shift-central/docs/admin/absence.md#recording-sickness
+  - shift-central/docs/admin/absence.md#triggers-and-the-sickness-summary
+  - shift-central/docs/admin/absence.md#emails
+  - shift-central/templates/absence/_sickness_preview.html
+  - shift-central/templates/absence/sickness_summary.html
+  - shift-central/leave/services/sickness.py
+  - shift-central/leave/services/notify.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Shift Central counts each person's separate sicknesses, called instances, over the last six months. At 3 instances they reach **Trigger 1**, at 4 **Trigger 2**, and at 5 or more **Trigger 3+**.
+
+Shift Central only tells you. What happens next is up to the practice's sickness policy.
+
+## How you find out
+
+You see it first when you record the sickness. The box shows the level the entry will bring.
+
+<Shot src="managing-leave/act-on-a-sickness-trigger-1" alt="Part of the Time off box for Grace Tanaka, Sick leave on Wed 3 Mar, 7 h 30 min. The line 'Instances in the last six months after this entry: 3 (Trigger 1)' is highlighted, above the Add time off button." />
+
+Once it is saved, every manager of the person is emailed "Grace Tanaka has reached Trigger 1". The email lists the instances with their dates, and links to the person's profile.
+
+## What to do
+
+<Steps>
+
+1. Select **Reports** › **Sickness summary**.
+
+2. Choose the person in the **Person** box, then select **Refresh**.
+
+3. Check each entry under **Entries**. **In the rolling six months** says whether it counts.
+
+   <Shot src="managing-leave/act-on-a-sickness-trigger-2" alt="The Sickness summary for Grace Tanaka. People: Nursing, 3 instances, 4 days and 30 h off sick, longest instance 2 days, Trigger 1. The Entries table is highlighted: Tue 12 Jan 2027, 1 day, 7 h 30 min; Tue 9 to Wed 10 Feb 2027, 2 days, 15 h; Wed 3 Mar 2027, 1 day, 7 h 30 min. All Sick leave, all Yes in the rolling six months and in the range." />
+
+4. If two entries are really one absence, put them right on the Time off list. **Cancel** the later one, then **Edit** the earlier one to cover both. The count drops by one. The person is emailed about the cancelled entry.
+
+5. Follow the practice's sickness policy. Shift Central does not record a meeting or its outcome.
+
+</Steps>
+
+## Good to know
+
+- You are emailed only when the level goes up. Cancelling an entry, or one leaving the six months, lowers it with no email.
+- If the level falls and later rises again, you are emailed again.
+- The person sees their own count in **My leave**, for example "Sickness: 3 instances in the last six months (Trigger 1)".
+
+<Sources />
