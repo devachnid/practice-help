@@ -53,8 +53,8 @@
   --sl-color-gray-1: #1D3D50;
   --sl-color-gray-2: #2B4B5D;
   --sl-color-gray-3: #3D5566;
-  --sl-color-gray-4: #5B7080;
-  --sl-color-gray-5: #8097A5;
+  --sl-color-gray-4: #4F6575; /* 5.2:1 on gray-7 */
+  --sl-color-gray-5: #7790A0; /* 3.3:1 on white, for borders */
   --sl-color-gray-6: #C9D6DC;
   --sl-color-gray-7: #E8EFF2;
   --sl-color-black: #FFFFFF;

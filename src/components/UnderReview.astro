@@ -1,0 +1,19 @@
+---
+import { Aside } from '@astrojs/starlight/components';
+
+interface Props {
+  topic: string;
+}
+const { topic } = Astro.props;
+---
+
+<Aside type="caution" title="This rule is under review">
+  <slot />
+  <p class="topic">Open question {topic}.</p>
+</Aside>
+
+<style>
+  .topic {
+    font-size: var(--sl-text-sm);
+  }
+</style>

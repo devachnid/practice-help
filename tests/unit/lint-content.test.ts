@@ -138,3 +138,21 @@ describe('captureNames', () => {
     expect([...names].sort()).toEqual(['leave/clip', 'leave/request']);
   });
 });
+
+describe('tags containing ">" in attribute values', () => {
+  const body = (s: string) => `${fm({ title: 'T' })}\n${s}\n`;
+  it('does not report a false shot-alt for alt="a > b"', () => {
+    expect(lintPage('concepts/a.mdx', body('<Shot src="leave/request" alt="a > b" />'), caps)).toEqual([]);
+  });
+  it('does not report a false clip-caption for a caption containing ">"', () => {
+    expect(lintPage('concepts/a.mdx', body('<Clip src="leave/request" caption="Click Next > Save" />'), caps)).toEqual([]);
+  });
+  it('copes with => inside a {} attribute', () => {
+    const f = lintPage('concepts/a.mdx', body('<Shot src="leave/request" alt="ok" data={items.map((i) => i)} />'), caps);
+    expect(f).toEqual([]);
+  });
+  it('still reports a missing alt on such a tag', () => {
+    const f = lintPage('concepts/a.mdx', body('<Shot src="leave/request" title="a > b" />'), caps);
+    expect(rules(f)).toContain('error:shot-alt');
+  });
+});

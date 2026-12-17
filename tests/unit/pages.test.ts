@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterPublished, groupTasks, type PageLike } from '../../src/lib/pages';
+import { filterPublished, groupTasks, pageHref, type PageLike } from '../../src/lib/pages';
 
 const page = (id: string, data: Partial<PageLike['data']> = {}): PageLike => ({ id, data: { title: id, ...data } });
 
@@ -33,5 +33,15 @@ describe('groupTasks', () => {
   });
   it('returns an empty map when nothing matches', () => {
     expect(groupTasks([page('T', { kind: 'task', roles: ['partner'] })], 'employee').size).toBe(0);
+  });
+});
+
+describe('pageHref', () => {
+  it('links index entries to their folder', () => {
+    expect(pageHref('leave/index')).toBe('/leave/');
+    expect(pageHref('index')).toBe('/');
+  });
+  it('links ordinary entries', () => {
+    expect(pageHref('how-to/leave/request-leave')).toBe('/how-to/leave/request-leave/');
   });
 });

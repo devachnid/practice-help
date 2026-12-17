@@ -1,0 +1,38 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+const sources: string[] = Astro.locals.starlightRoute.entry.data.sources ?? [];
+
+interface Pin { commit?: string }
+let pins: Record<string, Pin> | undefined;
+try {
+  pins = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'capture/apps.json'), 'utf8'));
+} catch {
+  pins = undefined;
+}
+const short = (p?: Pin) => (p?.commit ? p.commit.slice(0, 7) : undefined);
+const shift = short(pins?.['shift-central']);
+const hr = short(pins?.['practice-hr']);
+---
+
+<p class="sources">
+  {sources.length > 0 && <>Based on: {sources.join(', ')}. </>}
+  {
+    shift && hr ? (
+      <>Checked against Shift Central {shift} and Practice HR {hr}.</>
+    ) : (
+      <>Not yet captured against the apps.</>
+    )
+  }
+</p>
+
+<style>
+  .sources {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

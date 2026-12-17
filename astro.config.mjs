@@ -6,6 +6,8 @@ export default defineConfig({
   // SHOW_DRAFTS=1 builds into its own folder so both builds can exist side by side.
   outDir: process.env.SHOW_DRAFTS === '1' ? './dist-drafts' : './dist',
   site: 'https://help.ashgrovemedicalgroup.app',
+  // Keep bundled scripts as files (no inline script) so a strict CSP can work later.
+  vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     starlight({
       title: 'Practice Help',

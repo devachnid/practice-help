@@ -1,0 +1,53 @@
+---
+title: Components
+description: Test fixture for the media and explanation components.
+sources: [LV-08a, LV-08b]
+---
+
+import Shot from '../../../components/Shot.astro';
+import Clip from '../../../components/Clip.astro';
+import UnderReview from '../../../components/UnderReview.astro';
+import Sources from '../../../components/Sources.astro';
+import Timeline from '../../../components/Timeline.astro';
+
+## Shot
+
+<Shot src="_fixtures/sample" alt="A sample screen with a blue banner" caption="The sample screen." />
+
+<Shot src="_fixtures/sample" alt="A sample phone screen" phone={true} />
+
+## Clip
+
+<Clip src="_fixtures/sample" caption="A short sample clip." />
+
+## Under review
+
+<UnderReview topic="Q-03">Whether the entitlement changes part way through the year.</UnderReview>
+
+## Timeline
+
+<Timeline
+  from="2027-01-01"
+  to="2027-12-31"
+  caption="Leave and sick pay across 2027."
+  lanes={[
+    { label: 'Leave', segments: [{ from: '2027-03-01', to: '2027-03-12', label: 'Annual leave', tone: 'leave' }] },
+    { label: 'Sick pay', segments: [
+      { from: '2027-06-01', to: '2027-08-31', label: 'Full pay', tone: 'full' },
+      { from: '2027-09-01', to: '2027-10-31', label: 'Half pay', tone: 'half' },
+    ] },
+  ]}
+  markers={[{ date: '2027-07-01', label: 'Tier changes' }]}
+/>
+
+<Timeline
+  from="2027-01-01"
+  to="2027-06-30"
+  animate={true}
+  caption="An animated timeline."
+  lanes={[{ label: 'Sick', segments: [{ from: '2027-02-01', to: '2027-02-28', label: 'Sick', tone: 'sick' }] }]}
+/>
+
+## Sources
+
+<Sources />

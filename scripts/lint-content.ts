@@ -61,11 +61,12 @@ export function lintPage(file: string, source: string, captures: Set<string>): F
     if (!captures.has(name)) add('error', 'capture-exists', `${kind} src "${src}" has no file in src/assets/captures.`);
   };
   const code = content.replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, ' ');
-  for (const [tag] of code.matchAll(/<Shot\b[^>]*>/g)) {
+  const tagPattern = (name: string) => new RegExp(`<${name}\\b(?:"[^"]*"|'[^']*'|\\{[^}]*\\}|[^>"'{])*>`, 'g');
+  for (const [tag] of code.matchAll(tagPattern('Shot'))) {
     if (!attr(tag, 'alt')?.trim()) add('error', 'shot-alt', '<Shot> needs a non-empty alt.');
     checkSrc(tag, '<Shot>');
   }
-  for (const [tag] of code.matchAll(/<Clip\b[^>]*>/g)) {
+  for (const [tag] of code.matchAll(tagPattern('Clip'))) {
     if (!attr(tag, 'caption')?.trim()) add('error', 'clip-caption', '<Clip> needs a non-empty caption.');
     checkSrc(tag, '<Clip>');
   }

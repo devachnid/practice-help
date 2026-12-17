@@ -12,6 +12,13 @@ export interface PageLike {
   };
 }
 
+/** Site path for a docs entry id: 'leave/index' -> '/leave/', 'index' -> '/', honouring the base path. */
+export function pageHref(id: string): string {
+  const path = id.replace(/(^|\/)index$/, '$1');
+  const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/+$/, '');
+  return `${base}/${path}${path && !path.endsWith('/') ? '/' : ''}`;
+}
+
 export const OTHER_AREA = 'Other';
 
 export function showDrafts(): boolean {

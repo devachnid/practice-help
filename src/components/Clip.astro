@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import { loadClip } from '../lib/captures';
+
+interface Props {
+  src: string;
+  caption: string;
+}
+const { src, caption } = Astro.props;
+const { video, poster } = await loadClip(src);
+const posterImage = await getImage({ src: poster });
+---
+
+<figure class="clip">
+  <video muted loop playsinline controls preload="metadata" poster={posterImage.src} aria-label={caption} data-clip>
+    <source src={video} type="video/mp4" />
+  </video>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .clip {
+    margin: 1.5rem 0;
+  }
+  video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+</style>
+
+<script>
+  // Play clips while they are on screen, unless the reader prefers reduced motion.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clips = document.querySelectorAll<HTMLVideoElement>('video[data-clip]');
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    clips.forEach((c) => observer.observe(c));
+  }
+</script>
