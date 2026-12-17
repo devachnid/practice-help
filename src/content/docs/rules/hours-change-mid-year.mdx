@@ -1,0 +1,87 @@
+---
+title: Hours change mid-year
+description: How the allowance is shared out when someone's hours change part-way through the leave year.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 3
+sources:
+  - LV-08a
+  - LV-08b
+  - D-42
+  - shift-central/docs/requirements/06-leave-worked-examples.md
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/docs/admin/leave.md#allowances-and-hours-changes
+  - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
+  - shift-central/leave/services/prorata.py
+  - shift-central/tests/test_leave_examples.py
+  - shift-central/tests/test_leave_prorata.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import Timeline from '../../../components/Timeline.astro';
+
+## In short
+
+When someone's hours change part-way through the leave year, the year is split on the day of the change. Each part gets its share of the full-year allowance for those hours, by weeks, and the total is rounded once. The week the change falls in counts once, at the old figure, so the two parts add up to 52 weeks.
+
+## A worked example
+
+Liam Doyle works 30 h a week, with a full-year allowance of 138 h. From Thu 1 Jul 2027 he works 37.5 h, worth 172 h 30 min a year.
+
+<Timeline
+  from="2027-01-01"
+  to="2027-12-31"
+  animate
+  caption="Liam Doyle's 2027 leave year, split on 1 July. More hours: 26 weeks at 138 h, 69 h, then 26 weeks at 172.5 h, 86 h 15 min. Fewer hours, the other way round: the same 155 h 15 min. Each total is rounded once, to 155 h 30 min."
+  lanes={[
+    { label: 'More hours', segments: [
+      { from: '2027-01-01', to: '2027-06-30', label: '26 weeks at 138 h: 69 h', tone: 'neutral' },
+      { from: '2027-07-01', to: '2027-12-31', label: '26 weeks at 172.5 h: 86 h 15 min', tone: 'leave' },
+    ] },
+    { label: 'Fewer hours', segments: [
+      { from: '2027-01-01', to: '2027-06-30', label: '26 weeks at 172.5 h: 86 h 15 min', tone: 'leave' },
+      { from: '2027-07-01', to: '2027-12-31', label: '26 weeks at 138 h: 69 h', tone: 'neutral' },
+    ] },
+  ]}
+  markers={[{ date: '2027-07-01', label: 'Hours change, 1 Jul' }]}
+/>
+
+| Part of the year | Weeks | Full-year allowance | Share |
+| --- | --- | --- | --- |
+| 1 Jan–30 Jun: 181 days, 25 weeks and 6 days | 26 | 138 h | 69 h |
+| 1 Jul–31 Dec: the weeks left | 26 | 172 h 30 min | 86 h 15 min |
+| The year, rounded once to the half hour | 52 | | **155 h 30 min** |
+
+If his hours went down instead, from 37.5 h to 30 h, the shares swap and the total is the same: 155 h 30 min. A week of leave in August, rota'd at 6 h a day on his new hours, costs 30 h.
+
+## Variations
+
+**Why not 27 weeks after the change?**
+The week of the change counts once, on the side of the old figure. Until December 2026 it counted on both sides, which made 53 weeks and gave 158 h 30 min.
+
+**Who adds the change?**
+If the allowances are worked out from the contract, Shift Central adds a new allowance from the new contract's start date. It waits for a manager to check the days per week and select **Confirm**. If they are typed, a manager uses **Add hours change…** and enters the new full-year figures. See [Add an hours change by hand](/how-to/leave-admin/add-an-hours-change-by-hand/).
+
+**And the bank holiday allowance?**
+It is split on the same day, in the same way, from its own full-year figures.
+
+**Does leave already booked change?**
+No. It keeps the cost it had when it was booked. Edit a booking, or type the figure, if a day should cost something else.
+
+**What if the change leaves their balance below zero?**
+Nothing is blocked, and the person is listed under **Negative leave balances** on the Health card. For a change added by hand, their managers are also emailed.
+
+**Does the same apply to a step up for length of service?**
+Yes. See [Service step mid-year](/rules/service-step-mid-year/).
+
+## Where you'll see this
+
+One line for each part of the year under **How it is worked out** on the [statement](/rules/the-leave-statement/), then one for the rounding.
+
+<Shot src="rules/hours-change-mid-year-1" alt="Liam Doyle's statement, all three lines highlighted: 'Annual leave allowance 1 Jan–30 Jun: 26 weeks of 52 at 138.00 h', 69 h; 'Annual leave allowance 1 Jul–31 Dec: 26 weeks of 52 at 172.50 h', 86 h 15 min; 'Annual leave allowance rounded to the half hour', 155 h 30 min." caption="Liam Doyle's 2027 statement after the hours change." />
+
+<Sources />

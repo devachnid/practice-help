@@ -49,8 +49,14 @@ test.describe('components fixture', () => {
 
   test('UnderReview has its heading', async ({ page }) => {
     await page.goto(PAGE);
-    await expect(page.getByText('This rule is under review')).toBeVisible();
+    await expect(page.getByText('This rule is under review').first()).toBeVisible();
     await expect(page.getByText('Whether the entitlement changes part way through the year.')).toBeVisible();
+  });
+
+  test('UnderReview names one open question, or several', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.getByText('Open question Q-03.', { exact: true })).toBeVisible();
+    await expect(page.getByText('Open questions Q-01 and Q-13.', { exact: true })).toBeVisible();
   });
 
   test('Sources lists the page sources', async ({ page }) => {

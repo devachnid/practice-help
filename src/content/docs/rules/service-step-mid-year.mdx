@@ -1,0 +1,77 @@
+---
+title: Service step mid-year
+description: How more leave for length of service starts on the anniversary, part-way through the leave year.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 4
+sources:
+  - D-41
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
+  - shift-central/docs/admin/leave.md#allowances-and-hours-changes
+  - shift-central/tests/test_entitlement.py
+  - shift-central/tests/test_entitlement_refresh.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import Timeline from '../../../components/Timeline.astro';
+
+## In short
+
+Some contracts give more leave for length of service, such as "22 days, 23 after 1 year". The extra leave starts on the anniversary that reaches the step, not at the next leave year. Shift Central adds a new allowance from that day, and shares the year between the two figures by weeks, as for a [change of hours](/rules/hours-change-mid-year/).
+
+## A worked example
+
+Ines Costa, Pharmacy Technician, works 30 h a week over 4 days. She started on Mon 2 Mar 2026, on "22 days, 23 after 1 year". She completes a year on 2 Mar 2027.
+
+<Timeline
+  from="2027-01-01"
+  to="2027-12-31"
+  caption="Ines Costa's 2027 leave year: 9 weeks at 22 days, 132 h a year, then from her anniversary on 2 March, 43 weeks at 23 days, 138 h a year."
+  lanes={[
+    { label: 'Ines Costa', segments: [
+      { from: '2027-01-01', to: '2027-03-01', label: '22 days', tone: 'neutral' },
+      { from: '2027-03-02', to: '2027-12-31', label: '23 days: 43 weeks at 138 h', tone: 'leave' },
+    ] },
+  ]}
+  markers={[{ date: '2027-03-02', label: '1 year, 2 Mar' }]}
+/>
+
+| From | Full-year allowance | Weeks in 2027 | Share |
+| --- | --- | --- | --- |
+| 1 Jan 2027 | 22 days × 30 h ÷ 5 = 132 h | 9 | 22 h 51 min |
+| 2 Mar 2027 | 23 days × 30 h ÷ 5 = 138 h | 43 | 114 h 7 min |
+| The year, rounded once to the half hour | | 52 | **137 h** |
+
+From 2028 she has the full 138 h. Her bank holiday allowance is 8 bank holidays × 30 h ÷ 5 = 48 h on both rows, so it does not change.
+
+## Variations
+
+**What does it come to for someone full-time?**
+Say someone who works 37.5 h started on 1 June 2026, on the same terms. In 2027 they get 22 weeks at 165 h and 30 weeks at 172 h 30 min: 169 h 30 min. From 2028 they get the full 172 h 30 min.
+
+**Does a manager have to check it?**
+Only if allowances wait for checking at your practice. The contract and the days per week are the same as before, so there is nothing new to look at. If **Count as checked straight away** is on, the new figure counts as checked.
+
+**Why is it days × hours ÷ 5 when she works 4 days?**
+Days of leave are turned into hours on a 5-day week, whatever days the person works. 23 days at 30 h a week is 138 h.
+
+**Does this happen if the allowances are typed?**
+No. Steps come from the contract's leave terms in Practice HR, so only allowances worked out from the contract step up by themselves.
+
+**Has it always worked like this?**
+No. Until December 2026 a step waited for the next leave year.
+
+## Where you'll see this
+
+The new row under **Where the allowances come from**, on the person's **Pay & time off** tab, with the working beside it. The [statement](/rules/the-leave-statement/) then has a line for each part of the year.
+
+<Shot src="rules/service-step-mid-year-1" alt="Where the allowances come from, on Ines Costa's profile. 2027 from 1 Jan 2027: 132 h and 48 h, 'worked out, checked by Morgan Ellis on 3 Mar 2027', '22 days (no complete years on 1 Jan 2027) × 30 h ÷ 5 = 132 h', '8 bank holidays × 30 h ÷ 5 = 48 h'. Highlighted, 2027 from 2 Mar 2027: 138 h and 48 h, 'worked out, not yet checked', '23 days (1 complete year on 2 Mar 2027) × 30 h ÷ 5 = 138 h', with Days per week 4 and Confirm." caption="The step from Ines Costa's anniversary, waiting for a manager." />
+
+<Shot src="rules/service-step-mid-year-2" alt="Ines Costa's statement, all three lines highlighted: 'Annual leave allowance 1 Jan–1 Mar: 9 weeks of 52 at 132.00 h', 22 h 51 min; 'Annual leave allowance 2 Mar–31 Dec: 43 weeks of 52 at 138.00 h', 114 h 7 min; 'Annual leave allowance rounded to the half hour', 137 h." caption="Her 2027 year, shared between the two figures." />
+
+<Sources />

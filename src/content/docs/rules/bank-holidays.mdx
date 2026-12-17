@@ -1,0 +1,78 @@
+---
+title: Bank holidays
+description: How the bank holiday allowance works, and why what is left of it moves into annual leave.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 5
+sources:
+  - LV-02
+  - LV-12
+  - LV-13
+  - LV-14
+  - LV-21
+  - Q-05
+  - Q-13
+  - D-36
+  - shift-central/docs/requirements/06-leave-worked-examples.md
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/docs/admin/leave.md#bank-holidays
+  - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
+  - shift-central/leave/views/bank_holidays.py
+  - shift-central/templates/leave/bank_holiday_everyone.html
+  - shift-central/tests/test_leave_examples.py
+  - shift-central/tests/test_leave_costing.py
+  - shift-central/tests/test_entitlement.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import UnderReview from '../../../components/UnderReview.astro';
+
+## In short
+
+Everyone has a bank holiday allowance in hours, as well as annual leave. Each bank holiday is booked at the hours the person would have worked that day, and comes off that allowance. Whatever is left, more or less, moves into annual leave. So someone who does not work on bank holidays keeps the time as leave, and someone whose bank holidays cost more pays the difference from annual leave.
+
+## A worked example
+
+Say four people work as below in the 2026 leave year. It has 8 bank holidays, 5 of them on a Monday.
+
+| Who | Works | Bank holiday allowance | Bank holidays on their days | Moves into annual leave | Annual leave, bank holidays included |
+| --- | --- | --- | --- | --- | --- |
+| Sophie Brennan | Mon–Fri, 7.5 h | 60 h | 8 × 7.5 h = 60 h | 0 | 172 h 30 min |
+| Aisha Rahman | Mon, Tue, Wed, 7.5 h | 36 h | 5 Mondays × 7.5 h = 37 h 30 min | −1 h 30 min | 103 h 30 min − 1 h 30 min = 102 h |
+| Owen Pryce | Tue, Wed, Thu, 7.5 h | 36 h | Thu 1 Jan, 7 h 30 min | 28 h 30 min | 103 h 30 min + 28 h 30 min = 132 h |
+| Grace Tanaka | 30 h over 5 days | 48 h | 65 h at her rota's hours | −17 h | 138 h − 17 h = 121 h |
+
+Grace Tanaka's 65 h is an example from the practice still to be checked against her rota.
+
+## Variations
+
+**How are a bank holiday's hours set?**
+A manager books the day for everyone at once, with **Add for everyone**. Each person's suggested hours are the shift they most often worked on that weekday in the four weeks before. On a tie it takes the larger; with no shift, 0. The manager can change any figure, or untick anyone.
+
+**What if someone books a week's holiday over a bank holiday?**
+The bank holiday comes off the bank holiday allowance; the other days come off annual leave. Sophie Brennan books Mon 6 to Fri 10 Apr 2026, with Easter Monday on the 6th. Monday takes 7 h 30 min of bank holiday allowance, Tuesday to Friday 30 h of annual leave.
+
+**What about an extra, one-off bank holiday?**
+A manager adds it on the **Bank holidays** page, say Fri 7 May 2027. Where allowances are worked out from the contract, the bank holiday allowance counts it at the next read, so a full-timer's goes from 60 h to 67 h 30 min by itself. Where they are typed, a manager raises the allowance by hand, with a reason. Booked at 7 h 30 min, the extra day leaves annual leave unchanged at 172 h 30 min.
+
+**What about a GP?**
+A GP's bank holiday allowance is 2 sessions for each bank holiday, scaled to their sessions a week out of a full-time 8. It is rounded to a whole session of 4 h 10 min. **Add for everyone** lists GPs at 0 and unticked: their sessions come from the GP rota app.
+
+<UnderReview topic="Q-13">The practice is deciding whether a GP's bank holiday figure that is not a whole number of sessions goes to the nearest session, as now, or always rounds up.</UnderReview>
+
+**What if next year's bank holidays are not entered?**
+A worked-out bank holiday allowance comes from the list. Until next year's bank holidays are on it, that year's allowance is 0 and the Health card says **Bank holidays not entered**.
+
+## Where you'll see this
+
+<Shot src="rules/bank-holidays-1" alt="Add for everyone for Good Friday, 26 Mar 2027. Each person has a tick box and hours. Sophie Brennan, 7:30, and Liam Doyle, 0:00, are highlighted. Others include Rosa Delgado 7:30, Doreen Hughes 3:00 and Tomasz Kowal 0:00. Priya Nair, Helen Okafor and Callum Ross are unticked at 0:00, 'GP: sessions come from the rota app'. Button: Add bank holiday for everyone ticked." caption="Liam Doyle does not work Fridays, so his suggestion is 0." />
+
+<Shot src="rules/bank-holidays-2" alt="Liam Doyle's statement. Highlighted: 'Fri 26 Mar: Bank holiday (bank holiday, set by a manager)', 0 min, and 'Mon 29 Mar: Bank holiday (bank holiday, set by a manager)', −7 h 30 min. Also highlighted: 'Bank holiday allowance less bank holidays taken (moves into annual leave)', 40 h 30 min. Annual leave remaining, bank holidays included: 160 h 30 min." caption="His 48 h less Easter Monday's 7 h 30 min leaves 40 h 30 min, which moves into annual leave." />
+
+<Shot src="rules/bank-holidays-3" alt="Where the allowances come from, on Helen Okafor's profile. Highlighted, 2027 from 1 Jan 2027: annual leave 125 h, bank holidays 45 h 50 min, 'worked out, not yet checked'. The working: '6 weeks × 5 sessions = 30 sessions = 125 h' and '9 bank holidays × 2 sessions × 5 ÷ 8 = 11.25 sessions, rounded to 11 sessions = 45 h 50 min'." caption="Helen Okafor works 5 sessions. With an extra bank holiday on 7 May, 2027 has 9." />
+
+<Sources />

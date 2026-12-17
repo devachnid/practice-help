@@ -26,7 +26,7 @@ import { Steps } from '@astrojs/starlight/components';
 import Shot from '../../../../components/Shot.astro';
 import Sources from '../../../../components/Sources.astro';
 
-Do this at the end of each month, so the payroll bureau gets everyone's hours. Shift Central reports hours, never pay.
+Do this at the end of each month, so the bureau gets everyone's hours. Shift Central reports hours, never pay.
 
 <Steps>
 
@@ -36,7 +36,7 @@ Do this at the end of each month, so the payroll bureau gets everyone's hours. S
 
    <Shot src="payroll/run-the-monthly-payroll-report-1" alt="The top of the Payroll report for March 2027. The Month box is highlighted and numbered 2. Download Excel and Mark as sent to the bureau are highlighted in the top bar. Beside Show: 'Not yet sent — a draft until it is marked sent'." />
 
-3. Check each team's rows. **Total to pay** is **Worked** plus **Paid leave**. Sickness, unpaid leave and [paid overtime](/how-to/rota/mark-overtime/) have their own columns.
+3. Check each team's rows. **Total to pay** is **Worked** plus [**Paid leave**](/rules/leave-in-hours/). Sickness, unpaid leave, [paid overtime](/how-to/rota/mark-overtime/) and **TOIL taken** have their own columns. A leaver's [leave left](/rules/starters-and-leavers/) is under **Started / leaves**.
 
    <Shot src="payroll/run-the-monthly-payroll-report-2" alt="The Nursing table. Grace Tanaka's Sickness cell is highlighted: '15 h' with 'full pay 15 h' under it. Owen Pryce's Started / leaves cell is highlighted: 'Leaves 31 Mar · 37 h remaining'." />
 
@@ -50,23 +50,23 @@ Do this at the end of each month, so the payroll bureau gets everyone's hours. S
 
 A month in progress is a draft: days to come are taken from the rota.
 
-Under **Sickness**, someone with a sick pay scheme has a line splitting the hours into full pay, half pay and SSP only. The bureau works out the pay.
+Under **Sickness**, someone with a sick pay scheme has a line splitting the hours into full pay, half pay and SSP only.
 
 ## What Mark as sent changes
 
-- The figures as they stand are kept. A later change to that month shows on the next months' reports: see [Correct a month already sent](/how-to/payroll/correct-a-month-already-sent/).
+- The figures as they stand are kept. A later change shows on the next months' reports: see [Correct a month already sent](/how-to/payroll/correct-a-month-already-sent/).
 - Every manager who opens the month sees "Sent to the bureau on 3 Mar 2027 by Morgan Ellis". The Excel heading says "Sent" instead of "Draft".
 - A line goes in the **Activity log**. The **Health** card's "Payroll for March 2027 not yet sent", shown from 10 days before the month ends, goes.
 - Nobody is emailed, and nothing goes to the bureau.
 
 <Shot src="payroll/run-the-monthly-payroll-report-4" alt="The Payroll report after marking. Beside Show, highlighted: 'Sent to the bureau on 3 Mar 2027 by Morgan Ellis'." />
 
-It cannot be undone. Marking the month again makes that day's figures the ones later changes are compared with.
+It cannot be undone. Marking it again makes that day's figures the ones later changes are compared with.
 
 Only all-teams managers see the button. It always covers everyone, even when **Person** shows one person.
 
 ## Good to know
 
-Practice HR's **Payroll changes** file holds starters, leavers, and contract and pay changes. An HR admin makes it under **Payroll and retention** › **Payroll**. The bureau needs both.
+Practice HR's **Payroll changes** file, for the same bureau, holds starters, leavers, and contract and pay changes. An HR admin makes it under **Payroll and retention** › **Payroll**.
 
 <Sources />

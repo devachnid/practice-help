@@ -1,0 +1,79 @@
+---
+title: Leave in hours
+description: Why allowances are in hours, and what one day of leave costs.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 1
+sources:
+  - LV-01
+  - LV-02
+  - LV-03
+  - LV-04a
+  - LV-04b
+  - LV-05
+  - LV-19
+  - LV-22
+  - LV-23
+  - Q-01
+  - shift-central/docs/requirements/06-leave-worked-examples.md
+  - shift-central/docs/admin/leave.md#what-a-day-costs
+  - shift-central/docs/admin/leave.md#allowances-and-hours-changes
+  - shift-central/docs/admin/leave.md#gps
+  - shift-central/leave/services/costing.py
+  - shift-central/tests/test_leave_examples.py
+  - shift-central/tests/test_leave_costing.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import UnderReview from '../../../components/UnderReview.astro';
+
+## In short
+
+Allowances and leave are counted in hours, not days. A day off costs the hours you would have worked that day: your shifts on the rota after breaks, or for a GP their sessions at 4 h 10 min each. A day you would not have worked costs nothing. So part-timers and people with uneven days use their allowance fairly.
+
+## A worked example
+
+Say these people book leave:
+
+| Who | Their day | They book | It costs |
+| --- | --- | --- | --- |
+| Sophie Brennan, 37.5 h, Mon–Fri | 7.5 h on the rota | Tue 3 Nov 2026 | 7 h 30 min. Her 172 h 30 min becomes 165 h. |
+| Sophie | 7.5 h on the rota | A half day | 3 h 45 min |
+| Sophie | 08:00–14:15, 1 h break: 5 h 15 min | A half day | 2 h 37½ min. A day's cost is never rounded. |
+| Sophie | 08:00–16:15, 1 h break | 14:00–15:30, for an appointment | 1 h 30 min. Her shift is cut to end at 14:00. |
+| Sophie | 08:00–16:00 with a 1 h break, then 16:00–18:00 paid overtime | The whole day | 7 h. Overtime never counts. |
+| Doreen Hughes, 19 h | Mon 7.5 h, Tue 7.5 h, Thu 4 h | One day | Mon or Tue 7 h 30 min, Thu 4 h, Wed 0 |
+| Callum Ross, GP, 6 sessions | Mon, Tue and Thu, 2 sessions each | Mon to Fri of one week | 25 h: 3 days at 8 h 20 min. His 150 h becomes 125 h. |
+
+## Variations
+
+**What if the rota for that week is not written yet?**
+A week with nothing on the rota is costed from the person's working pattern in Practice HR, marked "working pattern — no rota yet". Managers get "Leave cost to check". With no working pattern, the day is the average day: weekly hours ÷ days per week. Say Marcus Bell worked 30 h over 5 days, with no pattern, and booked Wed 11 Aug 2027: 6 h.
+
+**And when the rota is written?**
+A manager sets the shift behind the leave, say 08:00–16:15 with a 1 h break. The day becomes 7 h 15 min and managers are emailed again. A half day keeps its placeholder until a manager types the figure.
+
+**What about a GP?**
+Their working pattern's sessions for that weekday, at 4 h 10 min each, whatever the GP rota holds. A GP with no working pattern is costed from the sessions published on the GP rota that day.
+
+**And part-timers' bank holidays?**
+Each bank holiday costs the hours of that day too. See [Bank holidays](/rules/bank-holidays/).
+
+**Is the year's allowance rounded?**
+Once, to the nearest half hour, a quarter of an hour rounding up. For a GP it is rounded to a whole session. It is never more than the full-year figure. A part-year allowance is explained in [Starters and leavers](/rules/starters-and-leavers/).
+
+<UnderReview topic="Q-01">The practice's HR adviser is checking that rounding the year's total to the nearest half hour meets the law. It can round down.</UnderReview>
+
+## Where you'll see this
+
+The table of days in the **Add time off** and **Request time off** dialogs, before you save. Each day also shows on the [statement](/rules/the-leave-statement/).
+
+<Shot src="rules/leave-in-hours-1" alt="Add time off for Callum Ross: Holiday, 15 to 19 March 2027, whole days. Mon 15, Tue 16 and Thu 18 Mar cost 8 h 20 m each, 'working pattern'. Wed 17 and Fri 19 Mar cost 0 min, 'not worked on the working pattern'. Highlighted: Total 25 h, and 'Balance before 150 h, after 125 h'." caption="Callum Ross's week in sessions." />
+
+<Shot src="rules/leave-in-hours-2" alt="Liam Doyle asks for 16 to 20 August 2027, before that rota is written. Mon 16 Aug, highlighted, costs 7 h 30 min, 'working pattern — no rota yet'; so do Tue to Thu. Fri 20 Aug costs 0 min, 'not worked on the working pattern'. Total 30 h. Balance before 168 h, after 138 h." caption="Leave beyond the rota, costed on Liam Doyle's working pattern." />
+
+<Sources />

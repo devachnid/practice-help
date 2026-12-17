@@ -67,6 +67,13 @@ const DRAFT_PAGES = [
   '/how-to/payroll/sickness-and-leave-summaries/',
   '/how-to/payroll/act-on-leaver-return-and-year-end-flags/',
   '/how-to/payroll/use-the-reports/',
+  '/rules/leave-in-hours/',
+  '/rules/starters-and-leavers/',
+  '/rules/hours-change-mid-year/',
+  '/rules/service-step-mid-year/',
+  '/rules/bank-holidays/',
+  '/rules/carry-over-and-toil/',
+  '/rules/the-leave-statement/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

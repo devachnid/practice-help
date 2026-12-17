@@ -1,0 +1,83 @@
+---
+title: Starters and leavers
+description: How the allowance is shared out when someone starts or leaves part-way through the leave year.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 2
+sources:
+  - LV-06a
+  - LV-06b
+  - LV-07a
+  - LV-07b
+  - LV-11a
+  - Q-01
+  - shift-central/docs/requirements/06-leave-worked-examples.md
+  - shift-central/docs/admin/leave.md#allowances-and-hours-changes
+  - shift-central/docs/admin/absence.md#leavers
+  - shift-central/leave/services/prorata.py
+  - shift-central/tests/test_leave_examples.py
+  - shift-central/tests/test_leave_prorata.py
+  - shift-central/tests/test_leave_flags.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import UnderReview from '../../../components/UnderReview.astro';
+
+## In short
+
+Someone who starts or leaves part-way through the leave year gets a share of the full-year allowance, by the weeks they are here. A part week counts as a whole week, and a year is 52 weeks, never 53. The total is rounded once, to the nearest half hour. The bank holiday allowance is shared out the same way.
+
+## A worked example
+
+Three people on a full-year allowance of 210 h, in the 2026 leave year:
+
+| Starts or leaves | Days in the year | Weeks | 210 h ÷ 52 × weeks | Allowance |
+| --- | --- | --- | --- | --- |
+| Starts Mon 6 Jul | 179: 25 weeks and 4 days | 26 | 105.00 h | 105 h |
+| Starts Fri 31 Jul | 154 | 22 | 88.85 h | 89 h |
+| Leaves Wed 14 Oct | 287 | 41 | 165.58 h | 165 h 30 min |
+
+Say Hamid Qureshi works 37.5 h, Monday to Friday. His full-year allowances are 172 h 30 min of annual leave and 60 h of bank holidays. He leaves on Wed 14 Oct 2026, so he has 41 weeks:
+
+| Line | Hours |
+| --- | --- |
+| Annual leave: 172.5 ÷ 52 × 41 = 136.01, rounded | 136 h |
+| Bank holiday allowance: 60 ÷ 52 × 41 = 47.31, rounded | 47 h 30 min |
+| The 6 bank holidays to 14 Oct, at 7.5 h | 45 h |
+| Bank holiday allowance left, which moves into annual leave | 2 h 30 min |
+| **Annual leave, bank holidays included** | **138 h 30 min** |
+
+If he has taken 150 h, he is 11 h 30 min over. If he has taken 120 h, he has 18 h 30 min left.
+
+## Variations
+
+**Why weeks, not days?**
+The practice chose weeks. FindMyShift shared the year out by days, which gave the July starter 102.99 h instead of 105 h.
+
+**Does a starter get bank holidays?**
+Yes, the same share. Say Marcus Bell started on Mon 6 Jul 2026 on 30 h, with 138 h and 48 h a year. In 26 weeks he gets 69 h and 24 h. He works 6 h on each of the 3 bank holidays left, 18 h, so 6 h moves into annual leave: 75 h in all.
+
+**What happens to a leaver's leave?**
+What they have left, or have taken over, shows on their statement, on the Health card and on the payroll report. Their managers are emailed when the leaving date arrives from Practice HR, and again a week before. See [Act on leaver, return and year-end flags](/how-to/payroll/act-on-leaver-return-and-year-end-flags/).
+
+**What about a GP?**
+The one rounding is to a whole session of 4 h 10 min, not the half hour. A salaried GP on 200 h a year who starts on 1 July gets 27/52 of it, 103 h 51 min, which is 25 sessions: 104 h 10 min.
+
+**Can the rounding go down?**
+Yes: 165.58 h becomes 165 h 30 min.
+
+<UnderReview topic="Q-01">The practice's HR adviser is checking that rounding the year's total to the nearest half hour meets the law. It can round down.</UnderReview>
+
+## Where you'll see this
+
+Each period has its own line under **How it is worked out** on the [statement](/rules/the-leave-statement/), with its weeks, then a line for the rounding.
+
+<Shot src="rules/starters-and-leavers-1" alt="Bethan Lloyd's statement. Highlighted: 'Annual leave allowance 15 Mar–31 Dec: 42 weeks of 52 at 99.00 h', 79 h 57½ min. Then: 'Annual leave allowance rounded to the half hour', 80 h; 'Bank holiday allowance 15 Mar–31 Dec: 42 weeks of 52 at 36.00 h', 29 h 4½ min; rounded to the half hour, 29 h; 'Bank holiday allowance less bank holidays taken (moves into annual leave)', 29 h." caption="Bethan Lloyd starts on Mon 15 Mar 2027." />
+
+<Shot src="rules/starters-and-leavers-2" alt="Owen Pryce's statement. Highlighted: 'Annual leave allowance 1 Jan–31 Mar: 13 weeks of 52 at 112.50 h', 28 h 7 min. Then: 'Annual leave allowance rounded to the half hour', 28 h; 'Bank holiday allowance 1 Jan–31 Mar: 13 weeks of 52 at 36.00 h', 9 h; 'Bank holiday allowance less bank holidays taken (moves into annual leave)', 9 h; 'Annual leave remaining, bank holidays included', 37 h." caption="Owen Pryce leaves on 31 Mar 2027. His share rounds down to 28 h. His profile and statement say 'Leaves on 31 Mar 2027: 37 h of annual leave remaining'. The email to his managers gives the same figure." />
+
+<Sources />

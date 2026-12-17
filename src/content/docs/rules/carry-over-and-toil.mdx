@@ -1,0 +1,84 @@
+---
+title: Carry-over and TOIL
+description: What happens to leave left at the end of the year, how TOIL is earned and spent, and asking for more than you have.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 6
+sources:
+  - LV-15a
+  - LV-15b
+  - LV-16
+  - LV-24
+  - LV-25
+  - Q-02
+  - shift-central/docs/requirements/06-leave-worked-examples.md
+  - shift-central/docs/admin/absence.md#year-end
+  - shift-central/docs/admin/absence.md#the-payroll-report
+  - shift-central/docs/admin/leave.md#adjustments
+  - shift-central/docs/admin/leave.md#the-statement-and-how-to-read-it
+  - shift-central/tests/test_leave_examples.py
+  - shift-central/tests/test_leave_yearend.py
+  - shift-central/tests/test_leave_bookings.py
+  - shift-central/tests/test_payroll_report.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import UnderReview from '../../../components/UnderReview.astro';
+
+## In short
+
+At the end of a leave year, a manager decides what happens to leave that is left: carry it all, lose it all, or carry part. TOIL, time off in lieu, is earned by overtime marked TOIL and is a balance of its own that never resets. Staff cannot ask for more leave than they have available; a manager can book it.
+
+## A worked example
+
+Say Elena Fischer works full time, with 172 h 30 min of annual leave a year.
+
+| Year end | Left | Her manager decides | The next year starts at |
+| --- | --- | --- | --- |
+| End of 2026 | 15 h | Carry it all | 172 h 30 min + 15 h = 187 h 30 min |
+| End of 2027 | 20 h | Carry part: 10 h | 172 h 30 min + 10 h = 182 h 30 min. The other 10 h is lost. |
+
+What is carried goes into the new year as an adjustment, "carried over from 2027". The decision and what was lost are in the Activity log.
+
+Tomasz Kowal's TOIL, in March 2027:
+
+| Day | What happens | TOIL left |
+| --- | --- | --- |
+| Mon 1 Mar | Works 17:00–20:00, marked TOIL | 3 h |
+| Thu 18 Mar | Takes TOIL, 09:00–11:00 | 1 h |
+| Year end | His manager is offered the 1 h to keep it all, lose it all or keep part | |
+
+His annual leave stays at 99 h throughout.
+
+## Variations
+
+**What happened to 2026's leave?**
+Shift Central was not in use for 2026. Managers typed each person's carry-over from FindMyShift as an adjustment in January 2027, "carried over from FindMyShift 2026". The first year end Shift Central handles is the one at the end of 2027, flagged from 1 January 2028.
+
+**What if someone has taken more than their allowance?**
+Their manager chooses **Carry the deficit into the new year** or **Write it off**.
+
+**Can staff ask for more than they have?**
+No. Say Elena has 7 h 30 min left and asks for two days, 15 h. The request cannot be sent. Her manager can book the two days, and her balance shows −7 h 30 min.
+
+**When does TOIL count?**
+From the day of the shift, not before. TOIL taken comes off TOIL, never annual leave. A manager can adjust TOIL like any other balance.
+
+**What about unpaid leave?**
+Leave such as compassionate leave can be marked unpaid. Say Sophie Brennan takes 1 day of unpaid compassionate leave on a 7 h 30 min day. Her annual leave does not change, and the payroll report shows 7 h 30 min under **Unpaid leave**.
+
+<UnderReview topic="Q-02">The practice's HR adviser is checking that carry-over after sickness or family leave meets the law.</UnderReview>
+
+## Where you'll see this
+
+TOIL has its own lines at the foot of the [statement](/rules/the-leave-statement/). The year-end decision is made on **Time off** › **Year end**: see [Act on leaver, return and year-end flags](/how-to/payroll/act-on-leaver-return-and-year-end-flags/).
+
+<Shot src="rules/carry-over-and-toil-1" alt="The foot of Tomasz Kowal's statement. Annual leave remaining, bank holidays included, 99 h; available to request, 99 h. 'Thu 18 Mar 2027: TOIL (TOIL)', −2 h. 'TOIL earned (overtime marked TOIL, to today)', 3 h. Highlighted: TOIL remaining, 1 h. TOIL available to request, 1 h." caption="Tomasz Kowal's TOIL after he takes 2 h of his 3 h." />
+
+<Shot src="rules/carry-over-and-toil-2" alt="Liam Doyle's request for 2 August to 17 September 2027. Total 210 h. Highlighted: 'Balance before 168 h, after −42 h — more than the 168 h available'. Below the note box: 'Choose the dates to see the cost; this is more than you have available.'" caption="Liam Doyle cannot send a request for more than he has." />
+
+<Sources />

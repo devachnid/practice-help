@@ -1,0 +1,80 @@
+---
+title: The leave statement
+description: Liam Doyle's leave statement, line by line, and how its figures add up.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave
+sidebar:
+  order: 7
+sources:
+  - shift-central/docs/admin/leave.md#the-statement-and-how-to-read-it
+  - shift-central/docs/admin/leave.md#adjustments
+  - shift-central/docs/admin/leave.md#bank-holidays
+  - shift-central/templates/leave/_statement.html
+  - shift-central/leave/services/balances.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+
+## In short
+
+Each person's leave year has a statement: a summary at the top and, under **How it is worked out**, every line behind it, in order. **Annual leave remaining** is the allowance, plus adjustments, less the leave taken, plus or minus what is left of the bank holiday allowance. A request still waiting comes off what is available to request, not off what is remaining. Staff see their own on **My leave**; managers see it on the person's **Pay & time off** tab.
+
+## A worked example
+
+Liam Doyle works 30 h, Monday to Thursday. His 2027 allowances are 150 h of annual leave and 48 h of bank holidays. By March 2027:
+
+- his manager has added 7 h 30 min he carried over from FindMyShift;
+- Good Friday and Easter Monday have been booked for everyone;
+- he has taken 12 to 16 April off;
+- he has asked for Thu 20 May, which is waiting.
+
+<Shot src="rules/the-leave-statement-2" alt="How it is worked out, on Liam Doyle's My leave page, with the lines numbered in a margin. 1: 'Annual leave allowance 1 Jan–31 Dec: 52 weeks of 52 at 150.00 h', 150 h, and the bank holiday allowance, 48 h. 2: 'carried over from FindMyShift 2026 (annual)', 7 h 30 min. 3: 'Fri 26 Mar: Bank holiday (bank holiday, set by a manager)', 0 min; 'Mon 29 Mar: Bank holiday (bank holiday, set by a manager)', −7 h 30 min; Mon 12 to Thu 15 Apr, 'Holiday (annual, rota)', −7 h 30 min each; 'Fri 16 Apr: Holiday (annual, no shift)', 0 min. 4: 'Requested: Holiday 20 May', −7 h 30 min. 5: 'Bank holiday allowance less bank holidays taken (moves into annual leave)', 40 h 30 min. 6: 'Annual leave remaining, bank holidays included', 168 h. 7: 'Annual leave available to request (remaining less requests waiting)', 160 h 30 min. 8: TOIL earned, TOIL remaining and TOIL available to request, 0 min each." caption="Liam Doyle's 2027 statement, line by line." />
+
+1. **The allowances.** One line for each allowance row, with its dates and weeks. Liam is here all year, so it is 52 weeks of 52. A starter, a leaver or a change of hours has a line for each part of the year, then a line for the rounding.
+2. **An adjustment.** Its reason and the account it goes to. Liam reads the reason on his own statement.
+3. **Each day booked.** The type, then the account it comes off and where its cost came from. "Set by a manager" means a figure a manager typed, as for the bank holidays. "No shift" means a day he would not have worked: Friday costs nothing.
+4. **A request still waiting.** It is shown, but not taken off what is remaining.
+5. **The bank holiday balance.** 48 h less Easter Monday's 7 h 30 min. What is left moves into annual leave; if it went below zero, the difference would come off.
+6. **Annual leave remaining**, in bold.
+7. **Available to request**: remaining, less the requests waiting. A request for more than this cannot be sent.
+8. **TOIL.** Its own lines, from every year, since TOIL never resets.
+
+How the remaining and available figures add up:
+
+| | Hours |
+| --- | --- |
+| Annual leave allowance | 150 h |
+| Adjustments | + 7 h 30 min |
+| Annual leave taken, Mon 12 to Thu 15 Apr | − 30 h |
+| Bank holiday balance: 48 h − 7 h 30 min | + 40 h 30 min |
+| **Annual leave remaining** | **168 h** |
+| Less the request waiting | − 7 h 30 min |
+| **Available to request** | **160 h 30 min** |
+
+## Variations
+
+**What can come after the comma in a day's line?**
+Where the cost came from: rota, working pattern, average day, half day, times, set by a manager or no shift. See [Leave in hours](/rules/leave-in-hours/).
+
+**Where are sick leave and training?**
+They draw on no allowance, so they are in a second table, **Leave that draws on no allowance**, with their hours. They are in no figure.
+
+**Can remaining go below zero?**
+Yes, when a manager books more than is left, or after a change of hours. It shows in red on the Health card.
+
+**Can I see last year's?**
+Yes. The **Leave year** box switches between the previous, current and next leave years.
+
+**What else can be on it?**
+Where the person's contract has a sick pay scheme, a **Sick pay** block shows full pay and half pay left. It is no part of the leave sum.
+
+## Where you'll see this
+
+The summary at the top of the same page. Staff open it from **My leave**; managers from the person's profile.
+
+<Shot src="rules/the-leave-statement-1" alt="The summary at the top of Liam Doyle's statement, Leave year 2027. Annual leave allowance (pro-rated) 150 h; bank holiday allowance (pro-rated) 48 h; adjustments 7 h 30 min; taken: annual leave 30 h, bank holidays 7 h 30 min; bank holiday balance 40 h 30 min. Highlighted: Annual leave remaining, 168 h. Available to request: '160 h 30 min · 168 h less requests waiting for approval'. TOIL earned, taken and remaining: 0 min each." caption="The summary of the same statement." />
+
+<Sources />
