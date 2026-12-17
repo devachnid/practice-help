@@ -1,0 +1,12 @@
+{
+  "practice-hr": {
+    "repo": "https://github.com/devachnid/practice-hr",
+    "commit": "0b535a5d0703ac23f27e3e33e25887087bc189b6",
+    "port": 8322
+  },
+  "shift-central": {
+    "repo": "https://github.com/devachnid/shift-central",
+    "commit": "4b36d60bffee214310ab47b8ea38e9d572b13c19",
+    "port": 8323
+  }
+}

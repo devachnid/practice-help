@@ -12,7 +12,11 @@
     "preview": "astro preview --port 4321 --ignore-lock",
     "test:site": "playwright test",
     "test:unit": "vitest run --passWithNoTests",
-    "lint:content": "tsx scripts/lint-content.ts src/content/docs"
+    "lint:content": "tsx scripts/lint-content.ts src/content/docs",
+    "capture:setup": "tsx capture/setup.ts",
+    "apps:start": "tsx -e \"import('./capture/apps.ts').then(m=>m.startApps())\"",
+    "apps:stop": "tsx -e \"import('./capture/apps.ts').then(m=>m.stopApps())\"",
+    "login": "tsx capture/login.ts"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",

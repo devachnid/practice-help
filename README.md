@@ -15,6 +15,27 @@ npm run test:site  # Playwright against the built site (run build first)
 
 Set `PW_CHROMIUM_PATH` to use a Chromium you already have, or run `npx playwright install chromium`.
 
+## Captures
+
+The screenshots and clips come from both apps running on this machine with fictional demo data, with the clock fixed at Wednesday 3 March 2027, 10:00 (London).
+
+Needs:
+
+- Python 3.13 and `git` (the apps are cloned and run in `capture/.work/`, which is git-ignored).
+- ffmpeg, for the clips.
+- Chromium: `npx playwright install chromium`, or set `CAPTURE_CHROMIUM=<path>` to one you already have.
+
+```
+npm run capture:setup            # clone the pinned app commits, install, seed, snapshot
+npm run capture:setup -- --repin # move the pins in capture/apps.json to each app's latest main
+npm run apps:start               # Practice HR on :8322, Shift Central on :8323
+npm run apps:stop
+npm run login -- employee sc     # prints a session cookie, to walk the apps by hand
+npm run capture                  # run the capture scenarios
+```
+
+`capture:setup` is safe to run again: it rebuilds both databases from scratch. A capture run refuses to start if an app checkout is not at the commit `capture/apps.json` pins. Run `capture:setup` (or `--repin`, then commit the new pins) to fix that. Personas are `employee`, `parttime`, `linemanager`, `allteams`, `hr`, `pm` and `partner`; the second argument to `login` is `hr` or `sc`.
+
 ## Writing
 
 - [STYLE.md](STYLE.md): how pages are written.
