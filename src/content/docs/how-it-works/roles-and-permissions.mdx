@@ -1,0 +1,57 @@
+---
+title: Roles and permissions
+description: What each role can do in Practice HR and in Shift Central, and who gives it.
+kind: concept
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+sources:
+  - shift-central/docs/admin/access.md
+  - practice-hr/docs/admin/sign-in.md
+  - practice-hr/docs/guides/manager.md
+draft: true
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+
+Each app has its own roles. A role in one app gives you nothing in the other.
+
+<Aside type="caution" title="Line managers and leave">
+**A Practice HR line manager does not approve leave in Shift Central unless they are also a team manager or an all-teams manager there.**
+</Aside>
+
+## What each role can do
+
+| Role | What you can do | Who gives it |
+| --- | --- | --- |
+| Employee (Practice HR) | See your own record, sign policies, upload evidence for checks and record training. | An HR admin, when they add your record and login. |
+| Line manager (Practice HR) | On **My team**: your team's checks (counts only), training, and starter and leaver tasks. | An HR admin, by naming you as **Line manager** on someone's position. |
+| HR admin (Practice HR) | Everything in Practice HR: people, contracts, leave terms, checks, training, policies and logins. | An HR admin, by ticking **Admin status** on your login account. |
+| Staff member (Shift Central) | See the rota, your own profile and leave statement. Request leave, claim open shifts, read messages. | Nobody. Every Practice HR login linked to a record has it. |
+| Team manager (Shift Central) | For your team: write the rota, book and approve leave, record sickness, edit profiles and see reports. | An all-teams manager, with the **Permissions** link on your profile. |
+| All-teams manager (Shift Central) | The same, for everyone but yourself. Also gives out team manager access. | An HR admin, by ticking **Admin of shift-central** on your login account in Practice HR. |
+
+<Shot src="how-it-works/roles-and-permissions-1" alt="The Permissions dialog for Fiona Marsh in Shift Central, with the Nursing tick highlighted under Manager access." caption="Fiona Marsh is a team manager of Nursing, set on her Permissions link." />
+
+## Two examples
+
+**Fiona Marsh** is the line manager of Grace Tanaka and Owen Pryce in Practice HR. She is also a team manager of Nursing in Shift Central, so she approves their leave.
+
+**Priya Nair** is the line manager of Callum Ross and Helen Okafor in Practice HR. In Shift Central she is a staff member, so she does not approve their leave. An all-teams manager does.
+
+## Can a manager manage themselves?
+
+No. You open your own profile read-only. Another manager edits it and approves your leave.
+
+Two exceptions:
+
+- An all-teams manager enters their own shifts on the rota.
+- The practice manager's own leave can be set to need no approval. Only another all-teams manager can set this, on the **Permissions** link.
+
+## When does a change take effect?
+
+- **Team manager**: from the next page the person opens.
+- **All-teams manager**: at the person's next sign-in to Shift Central.
+- **A move to another team** in Practice HR: within 15 minutes. The person passes to the new team's managers.
+
+<Sources />

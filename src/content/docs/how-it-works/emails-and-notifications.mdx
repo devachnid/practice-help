@@ -1,0 +1,83 @@
+---
+title: Emails and notifications
+description: What each app emails, to whom and when.
+kind: concept
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+sources:
+  - shift-central/docs/admin/leave.md
+  - shift-central/docs/admin/absence.md
+  - shift-central/docs/admin/engagement.md
+  - shift-central/docs/admin/rota.md
+  - practice-hr/docs/admin/compliance.md
+  - practice-hr/docs/admin/sign-in.md
+draft: true
+---
+
+import Sources from '../../../components/Sources.astro';
+
+Most emails come from Shift Central, as things happen. Practice HR sends a reminder email early each morning, only when something is due.
+
+If you have turned on notifications on your phone, Shift Central sends a copy of each email there too. The notification shows only the subject.
+
+## Shift Central: leave
+
+In these tables, "their managers" means the person's team managers and the all-teams managers in Shift Central. Shift Central does not email a Practice HR line manager unless they are one of these.
+
+| When | Who is emailed |
+| --- | --- |
+| Someone asks for leave, or asks to cancel it | Their managers |
+| A manager approves or declines it | The person. The email carries the manager's note. |
+| A request is still waiting after a set number of working days (3 to start) | Their managers, once, at about 8:20 on a weekday |
+| A day of leave is costed before the rota for that week is written | Their managers: "Leave cost to check" |
+| A manager adds an hours change that leaves annual leave below zero | Their managers |
+
+## Shift Central: sickness and daily flags
+
+| When | Who is emailed |
+| --- | --- |
+| Sickness takes someone to a new trigger level | Their managers |
+| Practice HR sends or changes a finish date | Their managers |
+| A week before someone leaves | Their managers, at about 8:25 |
+| Someone is back after a long sickness | Their managers, at about 8:25 |
+| A leave year ends with leave or TOIL left | Each manager, one email for all their people, at about 8:25 |
+| A manager changes your annual leave to sickness | You |
+
+## Shift Central: rota, open shifts and messages
+
+| When | Who is emailed |
+| --- | --- |
+| A manager selects **Send** under **Notify staff** | Each person whose rota changed: "Your rota has changed" |
+| A manager posts an open shift | Everyone it is offered to |
+| Someone claims an open shift | The managers who decide it |
+| A claim is approved or declined | The person who claimed |
+| A shift is filled or withdrawn | Everyone else whose claim was waiting |
+| A manager sends a message | Each person it is sent to |
+| A manager posts a notice and ticks **Also tell staff by email and notification** | Everyone the notice is for |
+
+Rota changes are not emailed as they are made. You hear about them only when a manager selects **Send**.
+
+## Practice HR: the morning reminder
+
+Practice HR sends "Practice HR: things due" at about 1:30 each morning. It lists what is due soon or overdue, with a link for each.
+
+| What is due | Who is reminded |
+| --- | --- |
+| A policy to sign | You. HR admins too, once it is overdue. |
+| A check due soon, lapsed or missing | HR admins, and you for some checks. Your line manager hears once when a check lapses, but not which one. |
+| Training due soon, lapsed or missing | You and HR admins. Your line manager hears once when it lapses. |
+| A problem with a professional registration | HR admins and your line manager |
+| A starter or leaver task | Whoever the task is for |
+
+Asking you for evidence, or issuing a new policy, sends no email at that moment. You see it in Practice HR on **My record** or **Policies**, and it can appear in a later morning reminder.
+
+## Practice HR: other emails
+
+Practice HR also emails you:
+
+- to set up your login, or to reset your password;
+- when a passkey is added to your login;
+- when an HR admin turns down training you recorded, with their note.
+
+Practice HR sends no leave emails. Leave is in Shift Central.
+
+<Sources />

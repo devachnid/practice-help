@@ -1,0 +1,67 @@
+---
+// A hand-made SVG from src/assets/diagrams, inlined so it uses the site font and so its
+// <title> and <desc> reach screen readers (role="img", labelled by both). On a narrow
+// screen it keeps a readable size (drawn at least 600 px wide, so 17-unit text stays over
+// 14 px) and scrolls sideways inside its own box, with a hint saying so.
+const diagrams = import.meta.glob<string>('../assets/diagrams/*.svg', { query: '?raw', import: 'default' });
+
+interface Props {
+  name: string;
+  caption?: string;
+}
+const { name, caption } = Astro.props;
+const load = diagrams[`../assets/diagrams/${name}.svg`];
+if (!load) throw new Error(`No diagram named ${name}`);
+const raw = await load();
+const titleId = /<title\s+id="([^"]+)"/.exec(raw)?.[1];
+const descId = /<desc\s+id="([^"]+)"/.exec(raw)?.[1];
+if (!titleId || !descId) throw new Error(`Diagram ${name} needs <title id> and <desc id>`);
+const svg = raw
+  .replace(/<\?xml[^>]*>\s*/, '')
+  .replace(/<svg\b/, `<svg role="img" aria-labelledby="${titleId} ${descId}" focusable="false"`)
+  .replace(/\swidth="[^"]*"\s+height="[^"]*"/, '');
+---
+
+<figure class="diagram">
+  <div class="diagram-scroll" tabindex="0" role="group" aria-label={caption ?? 'Diagram'}>
+    <Fragment set:html={svg} />
+  </div>
+  <p class="diagram-hint" aria-hidden="true">Swipe the diagram sideways to see all of it.</p>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .diagram {
+    margin: 1.5rem 0;
+    container-type: inline-size;
+  }
+  .diagram-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    background: #ffffff;
+    line-height: 0;
+  }
+  .diagram-scroll :global(svg) {
+    display: block;
+    width: 100%;
+    min-width: 600px;
+    height: auto;
+  }
+  .diagram-hint {
+    display: none;
+    margin-top: 0.4rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+  @container (max-width: 601px) {
+    .diagram-hint {
+      display: block;
+    }
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+</style>

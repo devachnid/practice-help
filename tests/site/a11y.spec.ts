@@ -1,15 +1,23 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// Later tasks add one page of each kind to this list.
+// Later tasks add one page of each kind to these lists. Published pages are checked
+// against the default build; draft pages against the SHOW_DRAFTS=1 build (the "drafts"
+// project), since the default build leaves them out. Move a page across when it is approved.
 const PAGES = ['/', '/_fixtures/components/'];
+const DRAFT_PAGES = ['/how-it-works/two-apps-one-system/'];
 
 for (const scheme of ['light', 'dark'] as const) {
-  for (const url of PAGES) {
-    test(`${url} has no axe violations (${scheme})`, async ({ page }) => {
+  for (const [url, project] of [
+    ...PAGES.map((u) => [u, 'default'] as const),
+    ...DRAFT_PAGES.map((u) => [u, 'drafts'] as const),
+  ]) {
+    test(`${url} has no axe violations (${scheme})`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== project, `checked in the ${project} build`);
       await page.emulateMedia({ colorScheme: scheme });
       await page.addInitScript((s) => localStorage.setItem('starlight-theme', s), scheme);
-      await page.goto(url);
+      const res = await page.goto(url);
+      expect(res?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

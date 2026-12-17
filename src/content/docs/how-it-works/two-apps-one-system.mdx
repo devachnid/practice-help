@@ -1,0 +1,52 @@
+---
+title: Two apps, one system
+description: What Practice HR holds, what Shift Central holds, and how the two stay in step.
+kind: concept
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+sources:
+  - shift-central/docs/admin/README.md
+  - shift-central/docs/admin/sync.md
+  - shift-central/docs/admin/access.md
+  - practice-hr/docs/admin/absence.md
+draft: true
+---
+
+import Diagram from '../../../components/Diagram.astro';
+import Sources from '../../../components/Sources.astro';
+
+Practice HR holds who you are and your contract. Shift Central holds your rota and your time off. Shift Central copies what it needs from Practice HR every 15 minutes.
+
+<Diagram name="two-apps" caption="Practice HR owns the person. Shift Central owns the schedule." />
+
+## Which app do I use?
+
+- **Practice HR**: your record, your contract, checks, training and policies.
+- **Shift Central**: the rota, requesting leave, sickness, open shifts and messages.
+
+In Practice HR, **Leave and rota** in the menu opens Shift Central.
+
+## Where do my details in Shift Central come from?
+
+Shift Central keeps a copy of Practice HR's people. Every 15 minutes it reads your name, email, team, start and finish dates, contract, leave terms, working pattern and sick pay scheme.
+
+It never writes anything back. To fix one of these details, change it in Practice HR. See [Why can't I edit this?](/how-it-works/why-cant-i-edit-this/)
+
+## What does Shift Central never get?
+
+Your date of birth, gender, phone numbers, address, NI number and pay. Those stay in Practice HR.
+
+## How do I sign in to Shift Central?
+
+Select **Sign in with the practice account**. Practice HR asks for your email and password, or your passkey, then sends you back.
+
+If you see **You're not yet on the rota**, Shift Central has not had your record yet. Wait 15 minutes and reload the page. If it stays, ask an HR admin to check your login is linked to your record.
+
+## What if the copy fails?
+
+Shift Central carries on with the last copy it had. Nothing is half-changed. Managers see the failure in red on the **Health** card on the **Staff** page.
+
+## Is anything deleted?
+
+No. Neither app has a delete button for people. A leaver stays on record. Shift Central logs every change to a person, with who made it and when.
+
+<Sources />

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, Arial, sans-serif">
+  <title id="two-apps-title">How Practice HR and Shift Central fit together</title>
+  <desc id="two-apps-desc">Two boxes side by side. On the left, Practice HR owns the person: the person, their contract, leave terms, working pattern, line manager, sick pay scheme, checks, training and policies. On the right, Shift Central owns the schedule: the rota, leave, sickness, allowances and the payroll report. Two arrows go from Practice HR to Shift Central. The first says: every 15 minutes, people, contracts and terms. The second says: sign-in, because you sign in to Shift Central with your Practice HR login.</desc>
+  <defs>
+    <marker id="two-apps-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#06283D"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="400" fill="#FFFFFF"/>
+
+  <!-- Practice HR -->
+  <rect x="8" y="8" width="236" height="384" rx="10" fill="#FFFFFF" stroke="#096E5E" stroke-width="2"/>
+  <path d="M8 18 a10 10 0 0 1 10 -10 h216 a10 10 0 0 1 10 10 v62 h-236 Z" fill="#096E5E"/>
+  <text x="26" y="40" font-size="22" font-weight="700" fill="#FFFFFF">Practice HR</text>
+  <text x="26" y="66" font-size="17" fill="#FFFFFF">owns the person</text>
+  <g font-size="18" fill="#06283D">
+    <g fill="#096E5E">
+      <circle cx="32" cy="106" r="4"/><circle cx="32" cy="136" r="4"/><circle cx="32" cy="166" r="4"/>
+      <circle cx="32" cy="196" r="4"/><circle cx="32" cy="226" r="4"/><circle cx="32" cy="256" r="4"/>
+      <circle cx="32" cy="286" r="4"/><circle cx="32" cy="316" r="4"/><circle cx="32" cy="346" r="4"/>
+    </g>
+    <text x="46" y="112">The person</text>
+    <text x="46" y="142">Contract</text>
+    <text x="46" y="172">Leave terms</text>
+    <text x="46" y="202">Working pattern</text>
+    <text x="46" y="232">Line manager</text>
+    <text x="46" y="262">Sick pay scheme</text>
+    <text x="46" y="292">Checks</text>
+    <text x="46" y="322">Training</text>
+    <text x="46" y="352">Policies</text>
+  </g>
+
+  <!-- Shift Central -->
+  <rect x="476" y="8" width="236" height="384" rx="10" fill="#FFFFFF" stroke="#013856" stroke-width="2"/>
+  <path d="M476 18 a10 10 0 0 1 10 -10 h216 a10 10 0 0 1 10 10 v62 h-236 Z" fill="#013856"/>
+  <text x="494" y="40" font-size="22" font-weight="700" fill="#FFFFFF">Shift Central</text>
+  <text x="494" y="66" font-size="17" fill="#FFFFFF">owns the schedule</text>
+  <g font-size="18" fill="#06283D">
+    <g fill="#013856">
+      <circle cx="500" cy="106" r="4"/><circle cx="500" cy="136" r="4"/><circle cx="500" cy="166" r="4"/>
+      <circle cx="500" cy="196" r="4"/><circle cx="500" cy="226" r="4"/>
+    </g>
+    <text x="514" y="112">Rota</text>
+    <text x="514" y="142">Leave</text>
+    <text x="514" y="172">Sickness</text>
+    <text x="514" y="202">Allowances</text>
+    <text x="514" y="232">Payroll report</text>
+  </g>
+
+  <!-- The two arrows -->
+  <g fill="#06283D" text-anchor="middle">
+    <text x="360" y="128" font-size="18" font-weight="700">Every 15 minutes</text>
+    <text x="360" y="150" font-size="17">people, contracts, terms</text>
+    <line x1="252" y1="168" x2="466" y2="168" stroke="#06283D" stroke-width="3" marker-end="url(#two-apps-arrow)"/>
+
+    <text x="360" y="268" font-size="18" font-weight="700">Sign-in</text>
+    <line x1="252" y1="284" x2="466" y2="284" stroke="#06283D" stroke-width="3" marker-end="url(#two-apps-arrow)"/>
+    <text x="360" y="310" font-size="17">You sign in with</text>
+    <text x="360" y="330" font-size="17">your Practice HR login</text>
+  </g>
+</svg>
