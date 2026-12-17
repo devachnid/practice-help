@@ -1,14 +1,33 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
+import inlineScriptHashes from './integrations/inline-script-hashes.mjs';
 
 export default defineConfig({
   // SHOW_DRAFTS=1 builds into its own folder so both builds can exist side by side.
   outDir: process.env.SHOW_DRAFTS === '1' ? './dist-drafts' : './dist',
   site: 'https://help.ashgrovemedicalgroup.app',
+  // Strict CSP: Astro hashes the inline scripts and styles Starlight emits.
+  // frame-ancestors is ignored in a <meta>, so it is sent as a header (vercel.json).
+  security: {
+    csp: {
+      directives: [
+        "img-src 'self' data:",
+        "media-src 'self'",
+        "font-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+      ],
+      // Starlight uses inline style attributes (icon sizes, hidden elements). Scripts get no such allowance.
+      styleDirective: {
+        resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }],
+      },
+    },
+  },
   // Keep bundled scripts as files (no inline script) so a strict CSP can work later.
   vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
+    inlineScriptHashes(),
     starlight({
       title: 'Practice Help',
       logo: { src: './src/assets/logo.svg', alt: 'Ashgrove Medical Group' },

@@ -19,3 +19,43 @@ Set `PW_CHROMIUM_PATH` to use a Chromium you already have, or run `npx playwrigh
 
 - [STYLE.md](STYLE.md): how pages are written.
 - [Design spec](docs/superpowers/specs/2026-12-17-help-site-design.md): what the site is for and how it is organised.
+
+## Deploy
+
+Two Vercel projects are built from this repo's `main` branch. Both use `vercel.json` (Astro, `npm run build`, output `dist`).
+
+| Vercel project | Address | Environment variable | Shows |
+| --- | --- | --- | --- |
+| `practice-help` | `help.ashgrovemedicalgroup.app` | none | Reviewed pages only. This is production. |
+| `practice-help-review` | its `*.vercel.app` address | `SHOW_DRAFTS=1` | Reviewed pages and drafts, with a draft banner. This is the review site. |
+
+Rules for both projects:
+
+- Leave the build command and output directory as `vercel.json` sets them. Do not set `FIXTURES`, and do not point either project at `dist-drafts/`. That folder is only for local tests.
+- Do not set `SHOW_DRAFTS` on `practice-help`. Without it, draft pages are not built, so they cannot be published by mistake.
+- Set `SHOW_DRAFTS=1` on `practice-help-review` for Production and Preview.
+
+Headers (in `vercel.json`): `noindex, nofollow`, `nosniff`, a strict referrer policy, no camera, microphone or location, HSTS and `frame-ancestors 'none'`. The page-level Content Security Policy is built by Astro (`security.csp`) and allows scripts only from this site or by exact hash.
+
+### DNS (Cloudflare)
+
+1. In the `practice-help` Vercel project, open Settings, Domains and add `help.ashgrovemedicalgroup.app`.
+2. In Cloudflare, add a CNAME record: name `help`, target the value Vercel shows (usually `cname.vercel-dns.com`).
+3. Set the proxy status to **DNS only** (grey cloud), as the `carenav` record is.
+4. Wait for Vercel to show the domain as valid, then open the address to check.
+
+The review site needs no DNS record. Its address: _to be added once the project exists_.
+
+## Review
+
+Pages start as drafts (`draft: true`). They are not on the production site until someone approves them.
+
+**Reading the review site.** Open the review site address. Every page is there, and drafts show a banner saying so. Check the page against the app, then tell the author what to change.
+
+**Recording approval.** Only the practice manager or the project owner approves a page. In the page's front matter:
+
+1. Delete the line `draft: true`.
+2. Add `reviewed: <date>, <name>`, for example `reviewed: 2027-03-10, A. Manager`.
+3. Commit to `main`. Production rebuilds and the page appears.
+
+Pages that explain Q-01, Q-02, Q-03 or Q-13 keep their "under review" note until the open question is settled.
