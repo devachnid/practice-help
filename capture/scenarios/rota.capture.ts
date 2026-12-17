@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from '../fixtures';
-import { clip, highlight, highlightBoth, keyHint, moveTo, shot, showPointer, spanRect } from '../helpers';
+import { clip, clipCaption, clipResult, clipStep, highlight, highlightBoth, keyHint, moveTo, shot, showPointer, spanRect } from '../helpers';
 import { appShell, resetApps, stopApps } from '../apps';
 
 // Rosa Delgado (Reception Manager, all-teams manager) builds the Reception rota.
@@ -84,20 +84,24 @@ test('enter-shifts-on-the-grid: typing into a cell, then the clip', async ({ asP
   await clip(
     'rota/enter-shifts-on-the-grid-2',
     async (p) => {
+      // Each change is outlined and captioned before it happens, then its result is held.
       await showPointer(p);
       await receptionRota(p, THIS_WEEK);
-      await p.waitForTimeout(800);
-      await moveTo(p, cell(p, 'Tomasz Kowal', '2027-03-03'));
-      await p.waitForTimeout(300);
-      await typeCell(p, 'Tomasz Kowal', '2027-03-03', '8-1 Reception PMC', 90);
-      await expect(cell(p, 'Tomasz Kowal', '2027-03-03')).toContainText('08:00–13:00');
-      await p.waitForTimeout(1200);
-      await moveTo(p, cell(p, 'Aisha Rahman', '2027-03-02'));
-      await p.waitForTimeout(300);
-      await typeCell(p, 'Aisha Rahman', '2027-03-02', '9:00-17:30 30m Reception PMC', 90);
-      await expect(cell(p, 'Aisha Rahman', '2027-03-02')).toContainText('09:00–17:30');
+      const tomasz = cell(p, 'Tomasz Kowal', '2027-03-03');
+      const aisha = cell(p, 'Aisha Rahman', '2027-03-02');
+      await clipStep(p, tomasz, "Select Tomasz's empty Wednesday and type: 8-1 Reception PMC", async () => {
+        await moveTo(p, tomasz);
+        await typeCell(p, 'Tomasz Kowal', '2027-03-03', '8-1 Reception PMC', 110);
+      });
+      await expect(tomasz).toContainText('08:00–13:00');
+      await clipResult(p, tomasz, 'It becomes 08:00–13:00 at Reception PMC');
+      await clipStep(p, aisha, 'Times, a 30-minute break and a place: 9:00-17:30 30m Reception PMC', async () => {
+        await moveTo(p, aisha);
+        await typeCell(p, 'Aisha Rahman', '2027-03-02', '9:00-17:30 30m Reception PMC', 110);
+      });
+      await expect(aisha).toContainText('09:00–17:30');
       await p.mouse.move(700, 600, { steps: 10 }); // the pointer off the tiles for the last frame
-      await p.waitForTimeout(2500);
+      await clipResult(p, aisha, '09:00–17:30 with a 30-minute break', 3200);
     },
     'allteams',
     'sc',
@@ -128,20 +132,23 @@ test('move-and-copy-shifts: drag a shift, then copy a week onto the next', async
     async (p) => {
       await showPointer(p);
       await receptionRota(p, THIS_WEEK);
-      await p.waitForTimeout(800);
       const from = cell(p, 'Aisha Rahman', '2027-03-05');
       const to = cell(p, 'Aisha Rahman', '2027-03-04');
-      await moveTo(p, from);
-      await from.click();
-      await p.waitForTimeout(600);
-      await p.mouse.down();
-      await moveTo(p, to, 25);
-      await p.waitForTimeout(500);
-      await p.mouse.up();
+      await clipStep(p, from, "Select Aisha's Friday shift", async () => {
+        await moveTo(p, from);
+        await from.click();
+      });
+      await clipStep(p, to, 'Drag it to Thursday and let go', async () => {
+        await moveTo(p, from);
+        await p.mouse.down();
+        await moveTo(p, to, 45);
+        await p.waitForTimeout(700);
+        await p.mouse.up();
+      });
       await expect(to).toContainText('10:15–18:30');
       await expect(from).not.toContainText('10:15');
       await p.mouse.move(700, 600, { steps: 10 });
-      await p.waitForTimeout(2500);
+      await clipResult(p, to, 'The shift is now on Thursday. Ctrl + Z undoes it', 3200);
     },
     'allteams',
     'sc',
@@ -174,26 +181,34 @@ test('move-and-copy-shifts: drag a shift, then copy a week onto the next', async
       await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
       await showPointer(p);
       await receptionRota(p, THIS_WEEK);
-      await p.waitForTimeout(700);
-      await dragSelect(p, cell(p, 'Sophie Brennan', '2027-03-01'), cell(p, 'Aisha Rahman', '2027-03-07'), 25);
-      await p.waitForTimeout(500);
+      const monday = cell(p, 'Sophie Brennan', '2027-03-01');
+      await clipStep(p, monday, 'Drag from the first Monday to the last Sunday to select the week', () =>
+        dragSelect(p, monday, cell(p, 'Aisha Rahman', '2027-03-07'), 45),
+      );
+      await clipCaption(p, 'Ctrl + C copies it');
+      await p.waitForTimeout(800);
       await keyHint(p, 'Ctrl + C');
       await p.keyboard.press('Control+c');
-      await p.waitForTimeout(500);
-      await moveTo(p, p.getByRole('link', { name: 'Forward' }));
-      await Promise.all([p.waitForEvent('load'), p.getByRole('link', { name: 'Forward' }).click()]);
+      await p.waitForTimeout(1400);
+      const forward = p.getByRole('link', { name: 'Forward' });
+      await clipStep(p, forward, 'Go Forward to next week', async () => {
+        await moveTo(p, forward);
+        await Promise.all([p.waitForEvent('load'), forward.click()]);
+      });
       await expect(p.locator('tr[data-person]').first()).toBeVisible();
-      await p.waitForTimeout(600);
       const target = cell(p, 'Sophie Brennan', '2027-03-08');
-      await moveTo(p, target);
-      await target.click();
-      await p.waitForTimeout(400);
-      await keyHint(p, 'Ctrl + V');
-      await p.keyboard.press('Control+v');
+      await clipStep(p, target, 'Select the first Monday, then Ctrl + V', async () => {
+        await moveTo(p, target);
+        await target.click();
+        await p.waitForTimeout(600);
+        await keyHint(p, 'Ctrl + V');
+        await p.keyboard.press('Control+v');
+      });
       await expect(cell(p, 'Tomasz Kowal', '2027-03-09')).toContainText('08:00–16:15');
       await expect(bar(p)).toContainText("1 leave day couldn't be pasted onto.");
       await p.mouse.move(700, 600, { steps: 10 });
-      await p.waitForTimeout(2500);
+      await clipResult(p, grid(p), 'The week is copied onto next week');
+      await clipResult(p, bar(p), "Aisha's approved holiday is left as it is", 3200);
     },
     'allteams',
     'sc',
