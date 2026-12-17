@@ -1,0 +1,59 @@
+---
+title: Enter a sick pay scheme
+description: Enter the months on full and half pay that someone's contract gives, so Shift Central can show how much is left.
+kind: task
+roles: [hr-manager, practice-manager]
+area: People
+sidebar:
+  order: 5
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#how-to-enter-someones-sick-pay
+  - practice-hr/people/services/sick_pay.py
+  - practice-hr/templates/people/admin/sick_pay_help.html
+  - shift-central/docs/admin/sync.md#what-one-sync-does
+  - shift-central/docs/admin/absence.md#sick-pay
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Do this when you add someone's contract, or when their sick pay scheme changes. Schemes differ from person to person, so each is entered on the contract, as the contract words it.
+
+<Steps>
+
+1. In Practice HR's admin, open **People** › **Employments** and open their current employment.
+
+2. In **Contracts**, select **Change sick pay** beside the contract.
+
+   <Shot src="people/enter-a-sick-pay-scheme-1" alt="Sophie Brennan's contract: Reception, Permanent, from 01/10/2018, 37.50 a week. The Sick pay cell is highlighted and numbered 2: 'None entered, so not tracked', with the link Change sick pay." />
+
+3. Add a row for each length of service: the complete years of service it starts from (0 for the first day), the months on full pay and the months on half pay.
+
+   <Shot src="people/enter-a-sick-pay-scheme-2" alt="Sick pay: months on full pay, then on half pay, by length of service. Three rows: from 0 years, 1 month full and 1 month half pay, highlighted and numbered 3; from 1 year, 2 and 2; from 5 years, 6 and 6." />
+
+4. Select **Save**.
+
+   <Shot src="people/enter-a-sick-pay-scheme-3" alt="The contract row again. The Sick pay cell now reads: 'From 0 years: 1 month full pay, 1 month half pay; from 1 year: 2 months full pay, 2 months half pay; from 5 years: 6 months full pay, 6 months half pay', with Change sick pay below." />
+
+</Steps>
+
+Service is counted from the employment's **Continuous service date**. Leave the table empty and sick pay is not tracked for that contract.
+
+When you add a new contract, it starts with the old contract's scheme. There is nothing to enter again unless the scheme has changed.
+
+## What happens next
+
+Shift Central reads the scheme within 15 minutes. Nobody needs to confirm anything. It shows the person and their manager how many days on full and half pay are left. See [Check your sick pay](/how-to/leave/check-your-sick-pay/).
+
+It counts time, never money. Statutory sick pay stays with the payroll bureau.
+
+Shift Central works the figures out afresh each time from the sickness entries and the scheme. If you correct the scheme, every figure after it is corrected too.
+
+## If something goes wrong
+
+- "Two sick pay steps start from the same number of years.": each row needs a different number of years.
+- "Months on full or half pay are from 0 to 24.": check the months.
+
+<Sources />

@@ -1,0 +1,61 @@
+---
+title: Correct a mistake
+description: Put right a position or contract that was typed in wrongly, such as the wrong team, manager or hours, without changing its dates.
+kind: task
+roles: [hr-manager, practice-manager]
+area: People
+sidebar:
+  order: 6
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#how-to-correct-a-mistake
+  - practice-hr/docs/guides/hr-administrator.md#changing-someones-hours-pattern-or-manager
+  - practice-hr/people/admin_forms.py
+  - practice-hr/templates/people/admin/correct.html
+  - shift-central/docs/admin/sync.md#what-one-sync-does
+  - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Do this when a position or contract was typed in wrongly: the wrong title, team or manager, or the wrong contract type or hours. For a change that happened on a date, end the row and add a new one instead, as in [Change someone's hours or working pattern](/how-to/people/change-hours-or-working-pattern/).
+
+<Steps>
+
+1. In Practice HR's admin, open **People** › **Employments** and open their employment.
+
+2. In **Positions** or **Contracts**, find the row and select **Correct a mistake** at its end.
+
+   <Shot src="people/correct-a-mistake-1" alt="Bethan Lloyd's position: Receptionist, Admin/Secretarial, line manager Rosa Delgado, from 15/03/2027. Correct a mistake, under Entered wrongly?, is highlighted and numbered 2." />
+
+3. Put the right value in.
+
+4. Turn on **This corrects a mistake in what was entered**.
+
+   <Shot src="people/correct-a-mistake-2" alt="The correction page: 'Use this only where the position was entered wrongly. What you save here replaces what the row says for the whole of those dates, which do not change.' Team is now Reception. This corrects a mistake in what was entered is on, highlighted and numbered 4. Below: Save the correction and Back without saving." />
+
+5. Select **Save the correction**.
+
+   <Shot src="people/correct-a-mistake-3" alt="The highlighted message 'Bethan Lloyd: Team corrected from Admin/Secretarial to Reception.' above the employment. The position now reads Receptionist (Reception)." />
+
+</Steps>
+
+The row keeps its dates. The audit log keeps the old and the new value. Positions and contracts cannot be deleted, so a correction is the only way to change what a saved row says.
+
+## What happens next
+
+Shift Central reads the corrected row within 15 minutes, for the whole of its dates. A corrected team moves the person. A corrected contract works their allowances out again, and any figure that changes goes back to "worked out, not yet checked" until a manager selects **Confirm**.
+
+## If something goes wrong
+
+- "Tick this to confirm you are correcting a mistake.": turn on **This corrects a mistake in what was entered**.
+- A wrong date cannot be corrected here. Change a wrong **To date** on the employment page. For a wrong **From date**, end the row on its first day and add a new one.
+
+## Related tasks
+
+- [Change someone's line manager](/how-to/people/change-someones-line-manager/)
+- [Why can't I edit this?](/how-it-works/why-cant-i-edit-this/)
+
+<Sources />

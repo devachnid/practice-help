@@ -1,0 +1,73 @@
+---
+title: Record a leaver and work the checklist
+description: Set someone's leaving date, end their position and contract, and tick off their leaver checklist.
+kind: task
+roles: [hr-manager, practice-manager]
+area: People
+sidebar:
+  order: 7
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#when-someone-leaves
+  - practice-hr/docs/guides/hr-administrator.md#how-to-record-a-leaver
+  - practice-hr/docs/guides/hr-administrator.md#working-the-leaver-list
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/onboarding/services/checklists.py
+  - practice-hr/onboarding/views.py
+  - practice-hr/onboarding/migrations/0002_seed_templates.py
+  - shift-central/docs/admin/sync.md#what-one-sync-does
+  - shift-central/docs/admin/absence.md#leavers
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Do this as soon as you know someone's last day. Practice HR then makes their leaver checklist, and Shift Central tells their managers.
+
+<Steps>
+
+1. In Practice HR's admin, open **People** › **Employments** and open their current employment.
+
+2. Set **End date** to their last day and choose a **Leaving reason**.
+
+3. Set the **To date** on their position and their contract to the same day.
+
+   <Shot src="people/record-a-leaver-and-work-the-checklist-1" alt="Owen Pryce's employment. End date 05/03/2027 and Leaving reason Resigned are highlighted and numbered 2. The To date of his position and of his contract, both 05/03/2027, are highlighted and numbered 3." />
+
+4. Select **Save**.
+
+5. Open **Compliance** › **Starters and leavers** and select their name.
+
+   <Shot src="people/record-a-leaver-and-work-the-checklist-2" alt="Starters and leavers. Owen Pryce, Leaver, Leaves 5 Mar 2027, 0 of 6 done, 1 overdue since 28 Feb 2027. His name is highlighted and numbered 5." />
+
+6. For an item that is done, add a note if you like, and select **Done**.
+
+7. For an item that does not apply, type the reason in **Why not** and select **Not needed**.
+
+   <Shot src="people/record-a-leaver-and-work-the-checklist-3" alt="Leaver checklist: Owen Pryce, six items. Handover completed has the note 'Handed over to Grace on 4 March', and its Done button is numbered 6. Equipment returned has Why not 'No practice equipment issued', and its Not needed button is numbered 7." />
+
+</Steps>
+
+You see a message such as "Equipment returned: not needed." The checklist leaves the list once every item is done or not needed.
+
+<Shot src="people/record-a-leaver-and-work-the-checklist-4" alt="The checklist after both. Handover completed: Done, 3 Mar 2027, with Jo's note. Equipment returned, highlighted: Not needed, 3 Mar 2027, No practice equipment issued. The other four items are still open." />
+
+**Done** and **Not needed** cannot be reopened. **Remove** takes an item off at once, without asking. Only HR can mark an item not needed.
+
+## What happens next
+
+- The line manager's items (handover, equipment, systems access, smartcard) are on their **To do**. See [Work your To do list](/how-to/team/work-your-to-do-list/).
+- Their login is switched off the night after their last day.
+- Within 15 minutes, Shift Central emails their managers "[Name] is leaving on …", and again a week before. It cuts their allowance at the leaving date. Bookings after it are marked "after leaving date" for a manager to shorten or cancel. They are never cancelled for you.
+
+<Shot src="people/record-a-leaver-and-work-the-checklist-5" alt="The Health card on Shift Central's Staff page. The highlighted box: Leaving in the next 30 days, 1, 'Owen Pryce (5 Mar, 28 h 30 min of annual leave remaining)'." />
+
+If they are staying after all, clear the **End date**. Open items close as not needed, noted "leaving date cleared". Setting a date again adds fresh items. Moving the date moves open items with it.
+
+## If something goes wrong
+
+- "Say why it is not needed.": **Why not** was empty.
+- "Already closed.": someone ticked it off first. Nothing more is needed.
+
+<Sources />

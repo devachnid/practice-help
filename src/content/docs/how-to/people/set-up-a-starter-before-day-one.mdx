@@ -1,0 +1,71 @@
+---
+title: Set up a starter before day one
+description: Set a new starter up as soon as they accept the job, so they, you and their line manager can work their starter checklist before they start.
+kind: task
+roles: [hr-manager, practice-manager]
+area: People
+sidebar:
+  order: 2
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#setting-someone-up-before-day-one
+  - practice-hr/docs/guides/hr-administrator.md#what-the-starter-sees
+  - practice-hr/docs/guides/hr-administrator.md#how-to-check-their-details
+  - practice-hr/docs/guides/hr-administrator.md#what-ticks-itself-off
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/onboarding/services/checklists.py
+  - practice-hr/onboarding/migrations/0002_seed_templates.py
+  - practice-hr/onboarding/middleware.py
+  - practice-hr/templates/onboarding/getting_started.html
+  - practice-hr/templates/onboarding/hr_detail.html
+  - practice-hr/api/views.py
+  - shift-central/docs/admin/sync.md#what-one-sync-does
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Set a starter up as soon as they accept the job. Practice HR then makes their starter checklist, and they can do their part from home.
+
+<Steps>
+
+1. Add their employee record as in [Add a new employee](/how-to/people/add-a-new-employee/). Fill in **Personal email** and choose it under **Send the invitation to**.
+
+   <Shot src="people/set-up-a-starter-before-day-one-1" alt="The employee form. Work email staff+bethan.lloyd@example.org, personal email staff+bethan.home@example.org, Create a login account on. Send the invitation to: Personal email, highlighted and numbered 1." />
+
+2. Add their employment with their real **Start date**, and their position and contract. Select **Save**.
+
+3. Open **Compliance** › **Starters and leavers**. They are listed with their start date.
+
+   <Shot src="people/set-up-a-starter-before-day-one-2" alt="Starters and leavers. The highlighted row: Bethan Lloyd, Starter, Starts 15 Mar 2027, 1 of 10 done, 1 overdue since 1 Mar 2027. Gaps: no check types for the title Receptionist." />
+
+4. Select their name to see the checklist, with each item's owner and due date.
+
+   <Shot src="people/set-up-a-starter-before-day-one-3" alt="Starter checklist: Bethan Lloyd. Ten items with owner, due date and state, such as Contract issued (HR, overdue), Complete your details (the person), Clinical and practice systems access set up (line manager Rosa Delgado). Read and sign the practice policies is Done: no policies to sign yet." />
+
+</Steps>
+
+**Gaps** lists anything missing. With no line manager on the position, the line manager's items come to you.
+
+## What the starter sees
+
+Before their first day, **Getting started** is the only page they can open, and the only link in the menu. It lists their part: their details, right-to-work document, policies to sign, and any evidence you asked for. The rest of Practice HR opens on day one.
+
+<Shot src="people/set-up-a-starter-before-day-one-4" alt="Getting started on a phone. 'Welcome. You start on Monday 15 March. … The rest of Practice HR opens on your first day.' Your checklist: Complete your details, with a Your details button; Upload your right-to-work document; Read and sign the practice policies. The bottom bar has only Getting started and More." />
+
+## What happens next
+
+- The line manager's items appear on their **My team**, under **To do**, straight away. See [Work your To do list](/how-to/team/work-your-to-do-list/).
+- Everyone with an item is emailed before it is due, and while it is overdue.
+- Some items tick themselves off, such as a DBS check once you record it.
+- When they save their details, check them and select **Done** on **Complete your details**. After that, bank and NI changes come to you.
+- Within 15 minutes Shift Central lists them under **Starting**, in their team. A manager checks their allowances: see [Add a new employee](/how-to/people/add-a-new-employee/).
+
+**Done** and **Not needed** cannot be reopened. **Remove** takes an item off at once, without asking.
+
+## If something goes wrong
+
+"There is no employee record linked to your login yet" on **Getting started**: choose their login in **User** on their employee record.
+
+<Sources />

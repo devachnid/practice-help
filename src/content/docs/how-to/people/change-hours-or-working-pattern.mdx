@@ -1,0 +1,69 @@
+---
+title: Change someone's hours or working pattern
+description: End the old contract and add a new one from the day of the change, then add a working pattern from the same day.
+kind: task
+roles: [hr-manager, practice-manager]
+area: People
+sidebar:
+  order: 3
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#changing-someones-hours-pattern-or-manager
+  - practice-hr/docs/guides/hr-administrator.md#how-to-change-someones-hours
+  - practice-hr/docs/guides/hr-administrator.md#how-to-change-someones-pattern-only
+  - practice-hr/people/admin_forms.py
+  - practice-hr/people/services/contracts.py
+  - shift-central/docs/admin/sync.md#what-one-sync-does
+  - shift-central/docs/admin/leave.md#allowances-and-hours-changes
+  - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Do this when someone's hours or sessions change from a date. You end the old contract and add a new one.
+
+<Steps>
+
+1. In Practice HR's admin, open **People** › **Employments** and open their current employment.
+
+2. In **Contracts**, set the old contract's **To date** to the day before the change.
+
+3. Add a contract row from the day of the change, with the new **Weekly amount**.
+
+   <Shot src="people/change-hours-or-working-pattern-1" alt="Liam Doyle's contracts. The old row, 30.00 hours a week from 08/03/2021, has To date 31/03/2027, highlighted and numbered 2. The new row is highlighted and numbered 3: Reception, Permanent, from 01/04/2027, 37.5." />
+
+4. Select **Save**.
+
+5. Select **Add a working pattern**, with **Effective from** the day of the change. Fill in the new week and select **Save**.
+
+   <Shot src="people/change-hours-or-working-pattern-2" alt="A new working pattern for Liam Doyle. Effective from 01/04/2027, highlighted and numbered 5. Monday to Friday 3.75 and 3.75; Saturday and Sunday 0 and 0." />
+
+</Steps>
+
+If only the pattern changes, do step 5 alone. The old pattern stays for the days before.
+
+The new contract takes its type's usual leave terms: if the old one had its own, set them again with **Change leave terms**. It keeps the old sick pay scheme.
+
+## How this affects leave
+
+Shift Central reads the change within 15 minutes. From that day their weekly hours come from the new contract, and the new pattern sets what a day of leave costs. Leave already booked keeps its cost.
+
+A manager then acts on **Staff** › **Allowances**:
+
+- Allowance worked out from the contract: a new figure from that day waits until a manager checks the days per week and selects **Confirm**.
+- Allowances typed in Shift Central: the line says the hours changed. A manager selects **Add hours change…** and enters the new full-year figures.
+
+<Shot src="people/change-hours-or-working-pattern-3" alt="Allowances to check in Shift Central. Liam Doyle, 2027: 'hours changed on 1 April; add the hours change'. The Add hours change… link is highlighted." />
+
+## If something goes wrong
+
+- "Existing positions and contracts only end; add a new row for a change. If the row was entered wrongly, use Correct a mistake beside it.": set only the old row's **To date**. If it was typed wrongly, see [Correct a mistake](/how-to/people/correct-a-mistake/).
+- "Pattern totals 30 a week; contracts total 37.5.": saved anyway. Check which is wrong.
+
+## Related tasks
+
+- [Why can't I edit this?](/how-it-works/why-cant-i-edit-this/)
+
+<Sources />

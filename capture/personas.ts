@@ -1,4 +1,4 @@
-export type PersonaKey = 'employee' | 'parttime' | 'linemanager' | 'allteams' | 'hr' | 'pm' | 'partner' | 'nurse' | 'latedesk';
+export type PersonaKey = 'employee' | 'parttime' | 'linemanager' | 'allteams' | 'hr' | 'pm' | 'partner' | 'nurse' | 'latedesk' | 'starter';
 export type Persona = { name: string; email: string; allTeams: boolean };
 
 /** Demo address: staff+<first>.<last>@example.org, lower case. */
@@ -18,4 +18,7 @@ export const PERSONAS: Record<PersonaKey, Persona> = {
   nurse: { name: 'Grace Tanaka', email: email('Grace', 'Tanaka'), allTeams: false },
   // Aisha Rahman, Receptionist (22.5 h, Monday, Wednesday and Friday, late shifts): one of Rosa's team.
   latedesk: { name: 'Aisha Rahman', email: email('Aisha', 'Rahman'), allTeams: false },
+  // Bethan Lloyd, Receptionist starting 15 March 2027: not in either seed. A scenario
+  // first makes her through Practice HR's admin (capture/hr-admin.ts setUpStarter).
+  starter: { name: 'Bethan Lloyd', email: email('Bethan', 'Lloyd'), allTeams: false },
 };

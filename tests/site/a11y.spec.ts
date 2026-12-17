@@ -43,6 +43,13 @@ const DRAFT_PAGES = [
   '/how-to/team/verify-an-upload/',
   '/how-to/team/record-a-training-session/',
   '/how-to/team/work-your-to-do-list/',
+  '/how-to/people/add-a-new-employee/',
+  '/how-to/people/set-up-a-starter-before-day-one/',
+  '/how-to/people/change-hours-or-working-pattern/',
+  '/how-to/people/change-someones-line-manager/',
+  '/how-to/people/enter-a-sick-pay-scheme/',
+  '/how-to/people/correct-a-mistake/',
+  '/how-to/people/record-a-leaver-and-work-the-checklist/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

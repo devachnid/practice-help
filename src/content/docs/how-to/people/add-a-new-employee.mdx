@@ -1,0 +1,82 @@
+---
+title: Add a new employee
+description: Set someone up in Practice HR's admin, with their record, employment, contract, leave terms and working pattern, and see them arrive in Shift Central.
+kind: task
+roles: [hr-manager, practice-manager]
+area: People
+sidebar:
+  order: 1
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#setting-someone-up
+  - practice-hr/docs/guides/hr-administrator.md#how-to-add-their-employee-record
+  - practice-hr/docs/guides/hr-administrator.md#how-to-add-their-employment-position-and-contract
+  - practice-hr/docs/guides/hr-administrator.md#leave-terms
+  - practice-hr/docs/guides/hr-administrator.md#how-to-add-their-working-pattern
+  - practice-hr/people/admin.py
+  - practice-hr/people/admin_forms.py
+  - practice-hr/api/views.py
+  - shift-central/docs/admin/sync.md#what-one-sync-does
+  - shift-central/docs/admin/leave.md#allowances-worked-out-from-the-contract
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Do this when someone joins. For a future start, also see [Set up a starter before day one](/how-to/people/set-up-a-starter-before-day-one/).
+
+<Steps>
+
+1. In Practice HR's admin, open **People** › **Employees** and select **+**.
+
+2. Fill in **First name**, **Last name** and **Work email**.
+
+3. Leave **Create a login account** on, and select **Save**. They are emailed a link to choose a password.
+
+   <Shot src="people/add-a-new-employee-1" alt="The add employee form for Bethan Lloyd, work email staff+bethan.lloyd@example.org. Create a login account is on, highlighted and numbered 3. Send the invitation to: Work email." />
+
+4. Open **People** › **Employments** and select **+**. Choose the **Employee** and **Start date**.
+
+5. Under **Positions**, add a row: **Title**, **Team**, **Line manager**, **Primary** on, **From date**.
+
+6. Under **Contracts**, add a row: **Contract type**, **Basis**, **From date**, **Weekly amount** (hours, or sessions for a GP).
+
+7. Select **Save**.
+
+   <Shot src="people/add-a-new-employee-2" alt="The new employment for Bethan Lloyd, starting 15/03/2027. The position row is numbered 5: Receptionist, Reception, line manager Rosa Delgado, Primary on, from 15/03/2027. The contract row is numbered 6: Reception, Permanent, from 15/03/2027, 22.5 a week." />
+
+8. **Leave terms** shows the contract type's usual terms. If the contract differs, or none are set, select **Change leave terms**.
+
+   <Shot src="people/add-a-new-employee-3" alt="The saved contract row. The Leave terms cell is highlighted and numbered 8: 'Usual for Reception: none set, so not worked out', with the link Change leave terms." />
+
+9. Choose **Own terms**, give the days a year and any service steps, and **Save**.
+
+   <Shot src="people/add-a-new-employee-4" alt="Leave terms in force: 'Usual for Reception: none set, so not worked out'. Leave terms is set to Own terms, highlighted and numbered 9. Annual leave a year: 27 days. One service step: after 5 complete years, the total becomes 29." />
+
+10. Select **Add a working pattern**, with **Effective from** their start date.
+
+11. For each working day, give the hours in **Morning** and **Afternoon**. Leave other days at 0. Select **Save**.
+
+    <Shot src="people/add-a-new-employee-5" alt="The working pattern for Bethan Lloyd from 15/03/2027. Tuesday, Wednesday and Thursday are highlighted and numbered 11, each 3.75 in the morning and 3.75 in the afternoon. The other days are 0 and 0." />
+
+</Steps>
+
+## What happens next in Shift Central
+
+Within 15 minutes they are on **Staff** in their team, under **Starting** until day one.
+
+Their allowances for this year and next are worked out from the contract and count at once. Each shows "worked out, not yet checked" on **Staff** › **Allowances** until a manager selects **Confirm**. Nobody is emailed.
+
+<Shot src="people/add-a-new-employee-6" alt="Allowances to check in Shift Central. Two rows for Bethan Lloyd. 2027: 121 h 30 min annual leave, 36 h bank holidays, highlighted: 'worked out, not yet checked', '27 days (no complete years on 1 Jan 2027) × 22.5 h ÷ 5 = 121 h 30 min'. 2028: 121 h 30 min, 0 min. Each has Confirm and Change…, then Confirm all shown (2)." />
+
+Without leave terms, a manager types them: see [Why can't I edit this?](/how-it-works/why-cant-i-edit-this/)
+
+## If something goes wrong
+
+- "A login account with this email already belongs to …": correct the work email.
+- "Email isn't set up — copy this link…": the record was saved. Send them the link, shown only once.
+- "Own terms need a figure.": give the days a year.
+- "Pattern totals 30 a week; contracts total 37.5.": saved anyway. Check which is wrong.
+
+<Sources />

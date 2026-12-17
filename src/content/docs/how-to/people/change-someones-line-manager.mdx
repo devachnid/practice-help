@@ -1,0 +1,63 @@
+---
+title: Change someone's line manager
+description: End their position and add a new one from the day of the change, with the new line manager.
+kind: task
+roles: [hr-manager, practice-manager]
+area: People
+sidebar:
+  order: 4
+sources:
+  - practice-hr/docs/guides/hr-administrator.md#how-to-change-someones-line-manager
+  - practice-hr/docs/guides/hr-administrator.md#changing-someones-hours-pattern-or-manager
+  - practice-hr/people/services/positions.py
+  - practice-hr/people/admin_forms.py
+  - practice-hr/api/views.py
+  - shift-central/docs/admin/sync.md#what-one-sync-does
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+Do this when someone moves to a new line manager from a date. A saved position is never edited: you end it and add a new one. It takes two saves.
+
+<Steps>
+
+1. In Practice HR's admin, open **People** › **Employments** and open their current employment.
+
+2. In **Positions**, set the old position's **To date** to the day before the change.
+
+   <Shot src="people/change-someones-line-manager-1" alt="Marcus Bell's position: Medical Secretary, Admin/Secretarial, line manager Jo Whitaker, Primary on, from 04/09/2023. To date 31/03/2027 is highlighted and numbered 2." />
+
+3. Select **Save and continue editing**. The old position must be ended before you add the new one.
+
+4. Add a position row from the day of the change: the same **Title** and **Team**, the new **Line manager**, and **Primary** on.
+
+   <Shot src="people/change-someones-line-manager-2" alt="The old position now ends 31/03/2027. The new row is highlighted and numbered 4: Medical Secretary, Admin/Secretarial, line manager Dev Anand, Primary on, from 01/04/2027." />
+
+5. Select **Save**.
+
+   <Shot src="people/change-someones-line-manager-3" alt="Two saved positions for Marcus Bell: with Jo Whitaker from 04/09/2023 to 31/03/2027, then with Dev Anand from 01/04/2027. Each has Correct a mistake at its end." />
+
+</Steps>
+
+## What happens next
+
+From that day, their requests in Practice HR go to the new manager, including any already waiting. The old manager was emailed about those, so tell the new manager. The person moves to the new manager's **My team**.
+
+Shift Central does not read the line manager, so nothing changes there. If the team changes too, Shift Central moves them to the new team from the day it starts.
+
+A saved position cannot be deleted. If the new row is wrong, see [Correct a mistake](/how-to/people/correct-a-mistake/).
+
+## If something goes wrong
+
+- "There is already a primary position on those dates.": the old position's **To date** is not saved yet. Save it first, as in step 3.
+- "A person cannot be their own manager." or "That would make the reporting line a loop.": choose another **Line manager**.
+
+## Related tasks
+
+- [Work your To do list](/how-to/team/work-your-to-do-list/) (what the line manager does)
+- [Two apps, one system](/how-it-works/two-apps-one-system/)
+
+<Sources />

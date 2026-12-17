@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect } from './fixtures';
 import { pdfUpload } from './example-file';
 import type { AppKey } from './login';
-import type { PersonaKey } from './personas';
+import { personaEmail, type PersonaKey } from './personas';
 
 // Practice HR set-up steps for the scenarios, each done by Jo Whitaker (HR admin)
 // through Practice HR's own screens. The demo seed records no checks, training,
@@ -79,5 +79,117 @@ export async function recordTraining(asPersona: AsPersona, person: string, cours
   await page.getByLabel('Date done').fill(doneOn);
   await reloads(page, () => page.getByRole('button', { name: 'Record' }).click());
   await expect(page.getByText(`${course} recorded for ${person}.`)).toBeVisible();
+  await page.close();
+}
+
+// ---- People: setting someone up, through the admin's own forms -------------
+
+/** Bethan Lloyd: the help site's new starter (not in either app's seed). A
+ *  receptionist on 22.5 hours, Tuesday to Thursday, reporting to Rosa Delgado,
+ *  who starts on Monday 15 March 2027. */
+export const STARTER = {
+  first: 'Bethan',
+  last: 'Lloyd',
+  name: 'Bethan Lloyd',
+  email: personaEmail('Bethan', 'Lloyd'),
+  personal: 'staff+bethan.home@example.org',
+  start: '15/03/2027',
+  title: 'Receptionist',
+  team: 'Reception',
+  manager: 'Rosa Delgado',
+  contractType: 'Reception',
+  hours: '22.5',
+  days: [1, 2, 3], // Tuesday to Thursday (Monday is 0)
+};
+
+const adminSave = (page: Page) => page.locator('button[name="_save"]');
+
+/** Saves an admin form with its Save button and waits for the next page. */
+export async function adminSaves(page: Page): Promise<void> {
+  await reloads(page, () => adminSave(page).click());
+}
+
+/** The Add employee form, filled in. `personal`: a starter who cannot read the
+ *  work mailbox yet, so the invitation goes to their personal email. */
+export async function fillEmployee(page: Page, opts: { personal?: boolean } = {}): Promise<void> {
+  await page.goto('/admin/people/employee/add/');
+  await page.locator('#id_first_name').fill(STARTER.first);
+  await page.locator('#id_last_name').fill(STARTER.last);
+  await page.locator('#id_work_email').fill(STARTER.email);
+  if (opts.personal) {
+    await page.locator('#id_personal_email').fill(STARTER.personal);
+    await page.locator('#id_invite_to').selectOption({ label: 'Personal email' });
+  }
+}
+
+/** The Add employment form, filled in: a primary position and a contract. */
+export async function fillEmployment(page: Page, team = STARTER.team): Promise<void> {
+  await page.goto('/admin/people/employment/add/');
+  await page.locator('#id_employee').selectOption({ label: STARTER.name });
+  await page.locator('#id_start_date').fill(STARTER.start);
+  await page.getByRole('link', { name: 'Add another Position' }).click();
+  await page.locator('#id_positions-0-title').selectOption({ label: STARTER.title });
+  await page.locator('#id_positions-0-team').selectOption({ label: team });
+  await page.locator('#id_positions-0-line_manager').selectOption({ label: STARTER.manager });
+  await page.locator('#id_positions-0-primary').check();
+  await page.locator('#id_positions-0-from_date').fill(STARTER.start);
+  await page.getByRole('link', { name: 'Add another Contract' }).click();
+  await page.locator('#id_contracts-0-contract_type').selectOption({ label: STARTER.contractType });
+  await page.locator('#id_contracts-0-basis').selectOption({ label: 'Permanent' });
+  await page.locator('#id_contracts-0-from_date').fill(STARTER.start);
+  await page.locator('#id_contracts-0-weekly_amount').fill(STARTER.hours);
+}
+
+/** Opens someone's employment from People > Employments. */
+export async function openEmployment(page: Page, name: string): Promise<void> {
+  const last = name.split(' ').pop()!;
+  await page.goto(`/admin/people/employment/?q=${last}`);
+  await page.getByRole('link', { name: new RegExp(`^${name}`) }).first().click();
+  await expect(page.locator('#id_start_date')).toBeVisible();
+}
+
+/** On a contract's own page (Change leave terms): Own terms, 27 days rising to 29 after 5 years. */
+export async function fillOwnTerms(page: Page): Promise<void> {
+  await page.locator('#id_leave_terms').selectOption({ label: 'Own terms' });
+  await page.locator('#id_leave_base').fill('27');
+  await page.getByRole('link', { name: 'Add another Step' }).first().click();
+  await page.locator('#id_leave_steps-0-after_years').fill('5');
+  await page.locator('#id_leave_steps-0-total').fill('29');
+}
+
+/** From the employment page, Add a working pattern: 7.5 hours a day on the starter's days. */
+export async function fillPattern(page: Page, from = STARTER.start, days = STARTER.days, half = '3.75'): Promise<void> {
+  await page.getByRole('link', { name: 'Add a working pattern' }).click();
+  await page.locator('#id_effective_from').fill(from);
+  for (let d = 0; d < 7; d++) {
+    const worked = days.includes(d);
+    await page.locator(`#id_days-${d}-am_units`).fill(worked ? half : '0');
+    await page.locator(`#id_days-${d}-pm_units`).fill(worked ? half : '0');
+  }
+}
+
+/** Jo sets the starter up: her record and employment, then (unless `recordOnly`)
+ *  her own leave terms and working pattern. `team`: a team chosen by mistake. */
+export async function setUpStarter(
+  asPersona: AsPersona,
+  opts: { personal?: boolean; team?: string; recordOnly?: boolean } = {},
+): Promise<void> {
+  const page = await asPersona('hr', 'hr');
+  await fillEmployee(page, opts);
+  await adminSaves(page);
+  await expect(page.getByText('was added successfully')).toBeVisible();
+  await fillEmployment(page, opts.team);
+  await adminSaves(page);
+  await expect(page.getByText('was added successfully')).toBeVisible();
+  if (!opts.recordOnly) {
+    await openEmployment(page, STARTER.name);
+    await page.getByRole('link', { name: 'Change leave terms' }).click();
+    await fillOwnTerms(page);
+    await adminSaves(page);
+    await expect(page.getByText('was changed successfully')).toBeVisible();
+    await fillPattern(page);
+    await adminSaves(page);
+    await expect(page.getByText('was added successfully')).toBeVisible();
+  }
   await page.close();
 }
