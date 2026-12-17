@@ -4,7 +4,7 @@ import { HIGHLIGHT_COLOUR, highlight, highlightBoth, shot, spanRect } from '../h
 import { appShell, resetApps, runSync, stopApps } from '../apps';
 import { recordLeaver, setUpStarter, type AsPersona } from '../hr-admin';
 import {
-  DESKTOP, TALL, aroundDialog, blur, dialogRect, morgan, openProfile, reloads, setUsualTerms, typeAllowance,
+  DESKTOP, TALL, aroundDialog, blur, dialogRect, giveGraceSickPay, morgan, openProfile, reloads, setUsualTerms, typeAllowance,
 } from '../leave-helpers';
 
 // "How the rules work" for leave. Each test reproduces a worked example, or
@@ -369,4 +369,139 @@ test('the-leave-statement: Liam Doyle’s statement, line by line', async ({ asP
   await gutterBadge(liam, row(/^Annual leave available to request/), undefined, '7');
   await gutterBadge(liam, row(/^TOIL earned/), lines.getByRole('row').last(), '8');
   await shot(liam, 'rules/the-leave-statement-2', { rect: r2 });
+});
+
+// Sickness. Fiona Marsh (linemanager) manages Nursing: Grace Tanaka (30 h,
+// Monday to Thursday) and Owen Pryce. On 3 March 2027 the rolling six months
+// run from 4 September 2026.
+
+/** A dates-only entry on Time off > Past schedule, saved as a separate instance. */
+async function addPastSickness(page: Page, person: string, first: string, last: string): Promise<void> {
+  await page.setViewportSize(TALL);
+  await page.goto('/time-off/past/');
+  await page.getByRole('link', { name: 'Add past sickness +' }).click();
+  const dialog = page.locator('.dialog');
+  await dialog.getByLabel('Staff member').selectOption({ label: person });
+  await dialog.getByLabel('Type', { exact: true }).selectOption({ label: 'Sick leave' });
+  await dialog.getByLabel('First day', { exact: true }).fill(first);
+  await dialog.getByLabel('Last day', { exact: true }).fill(last);
+  await dialog.getByLabel('Last day', { exact: true }).blur();
+  await expect(dialog.getByText(/^Instances in the last six months after this entry/)).toBeVisible();
+  await reloads(page, () => dialog.getByRole('button', { name: 'Add past sickness' }).click());
+  await page.setViewportSize(DESKTOP);
+}
+
+/** Add time off, filled in and saved. */
+async function saveTimeOff(page: Page, person: string, type: string, first: string, last: string, expectText?: string): Promise<void> {
+  const dialog = await addTimeOffDialog(page, person, type, first, last);
+  if (expectText) await expect(dialog).toContainText(expectText);
+  await reloads(page, () => dialog.getByRole('button', { name: 'Add time off' }).click());
+  await page.setViewportSize(DESKTOP);
+}
+
+test('sickness-triggers: Grace Tanaka’s four instances, and Owen Pryce’s long sickness', async ({ asPersona }) => {
+  // SICK-01's shape on 3 March 2027: one entry ends before the six months
+  // (17-18 Aug), one starts before them and ends inside (1-7 Sep), and three
+  // are this year. The 2026 ones are typed on the past schedule.
+  const page = await asPersona('linemanager', 'sc');
+  await addPastSickness(page, 'Grace Tanaka', '2026-08-17', '2026-08-18');
+  await addPastSickness(page, 'Grace Tanaka', '2026-09-01', '2026-09-07');
+  await saveTimeOff(page, 'Grace Tanaka', 'Sick leave', '2027-01-12', '2027-01-12');
+  await saveTimeOff(page, 'Grace Tanaka', 'Sick leave', '2027-02-09', '2027-02-10');
+  await saveTimeOff(page, 'Grace Tanaka', 'Sick leave', '2027-03-03', '2027-03-03',
+    'Instances in the last six months after this entry: 4 (Trigger 2)');
+
+  await page.goto('/reports/sickness/');
+  await page.getByLabel('From').fill('2026-08-01');
+  await page.getByLabel('To', { exact: true }).fill('2027-03-03');
+  await page.getByLabel('Person').selectOption({ label: 'Grace Tanaka' });
+  await reloads(page, () => page.getByRole('button', { name: 'Refresh' }).click());
+  const people = page.locator('section.report-block').nth(2);
+  const entries = page.locator('section.report-block').last();
+  await expect(people.locator('tbody tr')).toContainText('Trigger 2');
+  await expect(entries.locator('tbody tr')).toHaveCount(5);
+  const august = entries.getByRole('row', { name: /Mon 17 Aug 2026/ });
+  const september = entries.getByRole('row', { name: /Tue 1 Sep 2026/ });
+  await expect(september).toContainText('Yes');
+  await expect(august.locator('td').nth(6)).toHaveText('');
+  const r1 = await spanRect(page, people, entries);
+  await highlight(page, people.locator('tbody tr'), undefined, { offset: 1 });
+  await highlightBoth(page, august, september, undefined, { offset: 1 });
+  await shot(page, 'rules/sickness-triggers-1', { rect: r1 });
+
+  // SICK-02 in the demo: 28 days is not long sickness; 29 days is.
+  const four = await addTimeOffDialog(page, 'Owen Pryce', 'Sick leave', '2027-02-01', '2027-02-28');
+  // Tall enough that the dialog, with a row for each day, does not scroll.
+  await page.setViewportSize({ width: 1280, height: 3400 });
+  await expect(four.locator('.preview-table')).toBeVisible();
+  await expect(four.getByText(/^This is long sickness/)).toHaveCount(0);
+  await four.getByLabel('Last day off').fill('2027-03-01');
+  await four.getByLabel('Last day off').blur();
+  const note = four.getByText(/^This is long sickness \(29 days or more\)/);
+  await expect(note).toBeVisible();
+  await blur(page);
+  const add = four.getByRole('button', { name: 'Add time off' });
+  // From the total down: 4 px above it, clear of the last day's boxes.
+  const r2 = await dialogRect(four, four.locator('.preview-table tfoot'), add, 10);
+  r2.y += 6;
+  r2.height -= 6;
+  await highlight(page, note, undefined, { offset: 2 });
+  await shot(page, 'rules/sickness-triggers-2', { rect: r2 });
+});
+
+test('sick-pay: Grace Tanaka’s scheme after two days off sick', async ({ asPersona }) => {
+  // Grace has over 5 years' service (from 1 June 2020): 6 months of each.
+  await giveGraceSickPay();
+  const page = await asPersona('linemanager', 'sc');
+  await saveTimeOff(page, 'Grace Tanaka', 'Sick leave', '2027-03-02', '2027-03-03', 'full pay 2 days');
+
+  const profile = await openProfile(page, 'Grace Tanaka', 'Pay & time off');
+  const block = profile.locator('section.sick-pay');
+  await expect(block).toContainText('102 days');
+  await expect(block).toContainText('of 104 (6 months)');
+  const r1 = await dialogRect(profile, block.getByRole('heading', { name: 'Sick pay' }), block.locator('p.field-help'), 10);
+  await highlightBoth(page, block.locator('dt').first(), block.locator('dd').first(), undefined, { offset: 1 });
+  await highlight(page, block.locator('p.field-help'), undefined, { offset: 1 });
+  await shot(page, 'rules/sick-pay-1', { rect: r1 });
+});
+
+test('sick-during-leave: SICK-03 for Elena Fischer, ill on Wednesday and Thursday', async ({ asPersona }) => {
+  // Elena Fischer works 37.5 h, Monday to Friday. She had last week off
+  // (22 to 26 February) and was ill on the Wednesday and Thursday. Back at
+  // work, she tells Morgan, who converts those days. (Sick days still to come
+  // fall outside the six months to today, so their instance would not show yet.)
+  const page = await morgan(asPersona);
+  await saveTimeOff(page, 'Elena Fischer', 'Holiday', '2027-02-22', '2027-02-26', '37 h 30 min');
+
+  await page.setViewportSize(TALL);
+  await page.goto('/time-off/');
+  await page.locator('main table').last().getByRole('row', { name: /Elena Fischer 22 Feb 2027/ })
+    .getByRole('link', { name: 'View' }).click();
+  await page.locator('.dialog').getByRole('link', { name: 'Convert days to sickness…' }).click();
+  const dialog = page.locator('.dialog', { hasText: 'Convert days to sickness' });
+  await dialog.getByLabel('First sick day').fill('2027-02-24');
+  await dialog.getByLabel('Last sick day').fill('2027-02-25');
+  await dialog.getByLabel('Last sick day').blur();
+  const back = dialog.getByText(/goes back to the allowance/);
+  await expect(back).toHaveText('15 h goes back to the allowance. Instances in the last six months after this: 1 instance.');
+  await blur(page);
+  await highlight(page, back, undefined, { offset: 2 });
+  await shot(page, 'rules/sick-during-leave-1', { clip: dialog });
+  await reloads(page, () => dialog.getByRole('button', { name: 'Convert to sickness' }).click());
+
+  const profile = await openProfile(page, 'Elena Fischer', 'Pay & time off');
+  const statement = profile.locator('section.statement');
+  const lines = statement.locator('table').first();
+  const sick = statement.locator('tr.statement-no-allowance', { hasText: 'Sick leave' });
+  await expect(sick.first()).toBeVisible();
+  const holiday = lines.getByRole('row', { name: /^(Mon 22|Tue 23|Fri 26) Feb/ });
+  await expect(holiday).toHaveCount(3);
+  // The Adjust… links sit right under the table: hidden for the picture.
+  await statement.locator('.dialog-links').evaluate((el) => { (el as HTMLElement).style.visibility = 'hidden'; });
+  const r2 = await dialogRect(profile, lines.getByRole('row').first(), statement.locator('table').last(), 5);
+  r2.y -= 9;
+  r2.height += 9;
+  await highlightBoth(page, holiday.first(), holiday.last(), undefined, { offset: 1 });
+  await highlightBoth(page, sick.first(), sick.last(), undefined, { offset: 1 });
+  await shot(page, 'rules/sick-during-leave-2', { rect: r2 });
 });

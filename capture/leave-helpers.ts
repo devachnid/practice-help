@@ -1,6 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from './fixtures';
 import { adminSaves, type AsPersona } from './hr-admin';
+import { appShell, runSync } from './apps';
+import { PERSONAS } from './personas';
 
 // Shift Central leave steps shared by the rules scenarios, each done through
 // the app's own screens as the persona named.
@@ -94,4 +96,25 @@ export async function setUsualTerms(
   await adminSaves(page);
   await expect(page.getByText('was changed successfully')).toBeVisible();
   await page.close();
+}
+
+/** Grace Tanaka's contract gets a sick pay scheme in Practice HR (the People
+ *  guide's example: from 0 years 1 month full and 1 month half pay, from 1
+ *  year 2 and 2, from 5 years 6 and 6), then Shift Central reads it, as the
+ *  15-minute sync does. Capture-only: the demo seed gives nobody a scheme. */
+export async function giveGraceSickPay(): Promise<void> {
+  appShell(
+    'practice-hr',
+    [
+      'import os',
+      'from decimal import Decimal',
+      'from people.models import Contract, ContractSickPayStep',
+      'c = Contract.objects.get(employment__employee__work_email__iexact=os.environ["SCHEME_EMAIL"], to_date__isnull=True)',
+      'for years, full, half in [(0, 1, 1), (1, 2, 2), (5, 6, 6)]:',
+      '    ContractSickPayStep.objects.update_or_create(contract=c, after_years=years, defaults={"full_months": Decimal(full), "half_months": Decimal(half)})',
+      'print(c.sick_pay_steps.count())',
+    ].join('\n'),
+    { SCHEME_EMAIL: PERSONAS.nurse.email },
+  );
+  await runSync();
 }

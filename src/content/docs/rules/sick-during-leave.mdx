@@ -1,0 +1,85 @@
+---
+title: Sick during leave
+description: What happens when someone falls ill during booked holiday and a manager converts those days to sickness.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave and sickness
+sidebar:
+  order: 10
+sources:
+  - SICK-03
+  - Q-03
+  - shift-central/docs/requirements/05-leave-policy.md
+  - shift-central/docs/requirements/06-leave-worked-examples.md
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/docs/admin/absence.md#converting-holiday-to-sickness
+  - shift-central/absence/services/convert.py
+  - shift-central/templates/absence/convert_dialog.html
+  - shift-central/tests/test_absence_convert.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import UnderReview from '../../../components/UnderReview.astro';
+
+## In short
+
+If someone is ill during booked holiday, a manager converts those days to sickness. The hours they cost go back to the allowance. The sick days become one new instance of sickness.
+
+<UnderReview topic="Q-03">The practice's HR adviser is checking that the rules for sickness during annual leave meet the law.</UnderReview>
+
+## A worked example
+
+Elena Fischer works 37 h 30 min, Monday to Friday. She had the week of 22 February 2027 off as holiday, which cost 37 h 30 min. She was ill on the Wednesday and Thursday. Back at work, she tells Morgan Ellis, who converts those two days.
+
+| Day | Before | After converting |
+| --- | --- | --- |
+| Mon 22 Feb | Holiday, 7 h 30 min | Holiday, 7 h 30 min |
+| Tue 23 Feb | Holiday, 7 h 30 min | Holiday, 7 h 30 min |
+| Wed 24 Feb | Holiday, 7 h 30 min | Sick leave: 7 h 30 min back |
+| Thu 25 Feb | Holiday, 7 h 30 min | Sick leave: 7 h 30 min back |
+| Fri 26 Feb | Holiday, 7 h 30 min | Holiday, 7 h 30 min |
+| **From annual leave** | **37 h 30 min** | **22 h 30 min: 15 h back** |
+
+The holiday is cut around the sick days. Elena keeps Monday and Tuesday in the first booking, and Friday becomes a second holiday booking.
+
+A Sick leave entry covers Wednesday and Thursday. It is 1 instance of sickness, and it draws on no allowance.
+
+## Variations
+
+**What if the sick days are at the start or the end?**
+The holiday is shortened. If every day was sick, it is cancelled.
+
+**Which bookings can be converted?**
+Approved Holiday or Bank holiday, booked as whole days. Not a request still waiting, one with a cancellation waiting, a half day or a booking by the hour.
+
+**How many hours come back?**
+Exactly what those days were charged, to the allowance they came from. A figure a manager typed on a day that stays holiday is kept.
+
+**Does the sickness count towards a trigger?**
+Yes. It is a new instance, and the trigger check runs. See [Sickness triggers](/rules/sickness-triggers/).
+
+**What if the sick days are still to come?**
+The count in the box covers the six months to today. It leaves out the new instance until its first day.
+
+**Does sick pay apply?**
+Yes, if the person has a scheme. The sick days count against it like any sickness. See [Sick pay](/rules/sick-pay/).
+
+**Who is told?**
+The person is emailed "Your time off has been changed", naming the sick days. If the whole holiday was converted, they also get the cancellation email.
+
+**Can it be undone?**
+No. Cancel the sickness entry, then book the holiday again.
+
+## Where you'll see this
+
+The **Convert days to sickness** box, from the holiday's **View** on the **Time off** list. See [Convert holiday to sickness](/how-to/managing-leave/convert-holiday-to-sickness/).
+
+<Shot src="rules/sick-during-leave-1" alt="The Convert days to sickness box for Elena Fischer, Holiday 22 Feb–26 Feb 2027. First sick day 24/02/2027, last sick day 25/02/2027, Record as Sick leave, Manager notes empty. Highlighted: '15 h goes back to the allowance. Instances in the last six months after this: 1 instance.' Below, the Convert to sickness button." caption="Converting Elena Fischer's Wednesday and Thursday." />
+
+Afterwards, on her statement, the holiday days stay under **How it is worked out**. The sick days move to **Leave that draws on no allowance**.
+
+<Shot src="rules/sick-during-leave-2" alt="How it is worked out, on Elena Fischer's statement. Annual leave allowance 187 h 30 min and bank holiday allowance 60 h. Highlighted: 'Mon 22 Feb: Holiday (annual, working pattern)', 'Tue 23 Feb' and 'Fri 26 Feb', each −7 h 30 min. Then a half day on Tue 30 Mar, the bank holiday balance, remaining and TOIL lines. In the table Leave that draws on no allowance, highlighted: 'Wed 24 Feb: Sick leave' and 'Thu 25 Feb: Sick leave', 7 h 30 min each." caption="Elena Fischer's statement after the conversion." />
+
+<Sources />

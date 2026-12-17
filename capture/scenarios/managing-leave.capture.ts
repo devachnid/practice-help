@@ -1,8 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from '../fixtures';
 import { highlight, highlightBoth, shot, spanRect } from '../helpers';
-import { appShell, resetApps, runSync, stopApps } from '../apps';
+import { appShell, resetApps, stopApps } from '../apps';
 import { PERSONAS } from '../personas';
+import { giveGraceSickPay } from '../leave-helpers';
 
 // Fiona Marsh (linemanager) is the team manager of Nursing: Grace Tanaka
 // (30 h, Monday to Thursday) and Owen Pryce (22.5 h, Monday, Tuesday, Thursday).
@@ -61,25 +62,6 @@ async function addTimeOff(page: Page, b: Booking, expectText?: string): Promise<
   const dialog = await fillAddTimeOff(page, b, expectText);
   await reloads(page, () => dialog.getByRole('button', { name: /^(Add time off|Extend the existing entry)$/ }).click());
   await page.setViewportSize(DESKTOP);
-}
-
-/** Grace's contract gets a sick pay scheme in Practice HR (the People guide's
- *  example), then Shift Central reads it, as the 15-minute sync does. */
-async function giveGraceSickPay(): Promise<void> {
-  appShell(
-    'practice-hr',
-    [
-      'import os',
-      'from decimal import Decimal',
-      'from people.models import Contract, ContractSickPayStep',
-      'c = Contract.objects.get(employment__employee__work_email__iexact=os.environ["SCHEME_EMAIL"], to_date__isnull=True)',
-      'for years, full, half in [(0, 1, 1), (1, 2, 2), (5, 6, 6)]:',
-      '    ContractSickPayStep.objects.update_or_create(contract=c, after_years=years, defaults={"full_months": Decimal(full), "half_months": Decimal(half)})',
-      'print(c.sick_pay_steps.count())',
-    ].join('\n'),
-    { SCHEME_EMAIL: PERSONAS.nurse.email },
-  );
-  await runSync();
 }
 
 /** Grace's shifts for the week of 22 February (Monday to Thursday, 8:30 to 17:00).

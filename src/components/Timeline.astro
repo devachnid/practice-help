@@ -1,5 +1,5 @@
 ---
-import { checkSegment, layout, monthTicks, type Segment } from '../lib/timeline';
+import { checkSegment, layout, monthTicks, type Segment, type Tone } from '../lib/timeline';
 
 interface Lane { label: string; segments: Segment[] }
 interface Props {
@@ -9,8 +9,10 @@ interface Props {
   markers?: { date: string; label: string }[];
   animate?: boolean;
   caption: string;
+  /** A key to the colours, for bars too narrow to carry their own label. */
+  legend?: { tone: Tone; label: string }[];
 }
-const { from, to, lanes, markers = [], animate = false, caption } = Astro.props;
+const { from, to, lanes, markers = [], animate = false, caption, legend = [] } = Astro.props;
 
 const LABEL_W = 100;
 const PLOT_W = 620;
@@ -62,6 +64,16 @@ const bars = lanes.flatMap((lane, li) =>
       ))}
     </svg>
   </div>
+  {legend.length > 0 && (
+    <ul class="legend not-content">
+      {legend.map((l) => (
+        <li>
+          <svg viewBox="0 0 24 14" width="24" height="14" aria-hidden="true"><rect class={`key tone-${l.tone}`} x="1" y="1" width="22" height="12" rx="2" /></svg>
+          {l.label}
+        </li>
+      ))}
+    </ul>
+  )}
   <figcaption>{caption}</figcaption>
   <table class="sr-only">
     <caption>{caption}</caption>
@@ -115,9 +127,30 @@ const bars = lanes.flatMap((lane, li) =>
     stroke-width: 2;
     stroke-dasharray: 4 3;
   }
-  .seg {
+  .seg,
+  .key {
     stroke: #06283d;
     stroke-width: 1;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    font-size: var(--sl-text-sm);
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .legend svg {
+    display: inline;
+    min-width: 0;
+    flex: none;
   }
   .seg-label {
     font-size: 12px;

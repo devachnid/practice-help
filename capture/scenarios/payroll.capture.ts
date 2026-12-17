@@ -3,7 +3,7 @@ import { test, expect } from '../fixtures';
 import { highlight, highlightBoth, shot, spanRect } from '../helpers';
 import { appShell, resetApps, runSync, stopApps } from '../apps';
 import { recordLeaver, type AsPersona } from '../hr-admin';
-import { PERSONAS } from '../personas';
+import { giveGraceSickPay } from '../leave-helpers';
 
 // Payroll and reports, as Morgan Ellis (pm), the practice manager and an
 // all-teams manager in Shift Central; use-the-reports also as Priya Nair
@@ -53,25 +53,6 @@ async function addTimeOff(page: Page, b: Booking): Promise<void> {
   await expect(dialog.locator('.preview-table')).toBeVisible();
   await reloads(page, () => dialog.getByRole('button', { name: /^(Add time off|Extend the existing entry)$/ }).click());
   await page.setViewportSize(DESKTOP);
-}
-
-/** Grace's contract gets a sick pay scheme in Practice HR (the People guide's
- *  example), then Shift Central reads it, as the 15-minute sync does. */
-async function giveGraceSickPay(): Promise<void> {
-  appShell(
-    'practice-hr',
-    [
-      'import os',
-      'from decimal import Decimal',
-      'from people.models import Contract, ContractSickPayStep',
-      'c = Contract.objects.get(employment__employee__work_email__iexact=os.environ["SCHEME_EMAIL"], to_date__isnull=True)',
-      'for years, full, half in [(0, 1, 1), (1, 2, 2), (5, 6, 6)]:',
-      '    ContractSickPayStep.objects.update_or_create(contract=c, after_years=years, defaults={"full_months": Decimal(full), "half_months": Decimal(half)})',
-      'print(c.sick_pay_steps.count())',
-    ].join('\n'),
-    { SCHEME_EMAIL: PERSONAS.nurse.email },
-  );
-  await runSync();
 }
 
 /** Tomasz Kowal covers Wednesday morning, 8:00 to 13:00, as paid overtime: the

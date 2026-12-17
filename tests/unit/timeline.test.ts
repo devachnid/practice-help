@@ -17,6 +17,9 @@ describe('monthTicks', () => {
   it('starts at the next month when from is mid-month', () => {
     expect(monthTicks('2027-01-15', '2027-03-31').map((m) => m.label)).toEqual(['Feb', 'Mar']);
   });
+  it('labels January with its year when the range crosses a year', () => {
+    expect(monthTicks('2025-11-01', '2026-02-28').map((m) => m.label)).toEqual(['Nov', 'Dec', '2026', 'Feb']);
+  });
 });
 
 describe('checkSegment', () => {

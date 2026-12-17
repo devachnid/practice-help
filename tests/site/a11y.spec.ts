@@ -74,6 +74,9 @@ const DRAFT_PAGES = [
   '/rules/bank-holidays/',
   '/rules/carry-over-and-toil/',
   '/rules/the-leave-statement/',
+  '/rules/sickness-triggers/',
+  '/rules/sick-pay/',
+  '/rules/sick-during-leave/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

@@ -13,18 +13,20 @@ export function layout(from: string, to: string, width: number): (date: string) 
   return (date) => Math.round(((day(date) - start) / DAY) * ((width - 1) / days));
 }
 
-/** First day of each month that falls inside from..to. */
+/** First day of each month that falls inside from..to. When the range runs
+ *  into another year, January is labelled with its year ("2027") instead. */
 export function monthTicks(from: string, to: string): { date: string; label: string }[] {
   const ticks: { date: string; label: string }[] = [];
   const end = day(to);
   const s = new Date(day(from));
+  const years = s.getUTCFullYear() !== new Date(end).getUTCFullYear();
   let y = s.getUTCFullYear();
   let m = s.getUTCDate() === 1 ? s.getUTCMonth() : s.getUTCMonth() + 1;
   for (;; m++) {
     if (m > 11) { m = 0; y++; }
     const t = Date.UTC(y, m, 1);
     if (t > end) break;
-    ticks.push({ date: new Date(t).toISOString().slice(0, 10), label: MONTHS[m] });
+    ticks.push({ date: new Date(t).toISOString().slice(0, 10), label: years && m === 0 ? String(y) : MONTHS[m] });
   }
   return ticks;
 }

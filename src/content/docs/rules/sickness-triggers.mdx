@@ -1,0 +1,113 @@
+---
+title: Sickness triggers
+description: How Shift Central counts instances of sickness over a rolling six months, when two entries join on, and what long sickness is.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave and sickness
+sidebar:
+  order: 8
+sources:
+  - SICK-01
+  - SICK-02
+  - SICK-04
+  - Q-03
+  - shift-central/docs/requirements/05-leave-policy.md
+  - shift-central/docs/requirements/06-leave-worked-examples.md
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/docs/admin/absence.md#the-mental-model
+  - shift-central/docs/admin/absence.md#recording-sickness
+  - shift-central/docs/admin/absence.md#triggers-and-the-sickness-summary
+  - shift-central/docs/admin/absence.md#returning-from-a-long-absence
+  - shift-central/leave/services/sickness.py
+  - shift-central/leave/services/returns.py
+  - shift-central/tests/test_absence_sickness.py
+  - shift-central/tests/test_absence_views.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import Timeline from '../../../components/Timeline.astro';
+import UnderReview from '../../../components/UnderReview.astro';
+
+## In short
+
+Each sickness entry is one instance, however long it lasts. Shift Central counts the instances in the six months to today. Three is **Trigger 1**, four **Trigger 2**, and five or more **Trigger 3+**.
+
+## A worked example
+
+Say today is 1 July 2026. The six months run from 2 January to 1 July: the same day six months back, plus a day. Someone has four sickness entries.
+
+<Timeline
+  from="2025-12-01"
+  to="2026-08-31"
+  caption="Four sickness entries and the six months counted on 1 July and on 1 August 2026. A runs from 20 December to 5 January; B, C and D are single days, on 10 February, 20 April and 15 June. On 1 July all four have a day inside: Trigger 2. On 1 August A has dropped out: Trigger 1."
+  lanes={[
+    { label: 'Entries', segments: [
+      { from: '2025-12-20', to: '2026-01-05', label: 'A', tone: 'sick' },
+      { from: '2026-02-10', to: '2026-02-10', label: 'B', tone: 'sick' },
+      { from: '2026-04-20', to: '2026-04-20', label: 'C', tone: 'sick' },
+      { from: '2026-06-15', to: '2026-06-15', label: 'D', tone: 'sick' },
+    ] },
+    { label: 'On 1 Jul', segments: [
+      { from: '2026-01-02', to: '2026-07-01', label: '2 Jan–1 Jul: 4 instances, Trigger 2', tone: 'neutral' },
+    ] },
+    { label: 'On 1 Aug', segments: [
+      { from: '2026-02-02', to: '2026-08-01', label: '2 Feb–1 Aug: 3 instances, Trigger 1', tone: 'neutral' },
+    ] },
+  ]}
+/>
+
+| Entry | Dates | Counts on 1 July? |
+| --- | --- | --- |
+| A | 20 Dec 2025 to 5 Jan 2026 | Yes: 2 to 5 January are inside |
+| B | 10 Feb 2026 | Yes |
+| C | 20 Apr 2026 | Yes |
+| D | 15 Jun 2026 | Yes |
+| **Instances** | | **4: Trigger 2** |
+
+An entry counts if any one of its days is inside. Recording D takes the person from Trigger 1 to Trigger 2, so their managers are emailed.
+
+On 1 August the six months run from 2 February. A has dropped out, leaving 3 instances: Trigger 1. Nobody is emailed when a level goes down.
+
+## Variations
+
+**What if a new entry joins on to another?**
+Shift Central warns you and offers to extend the other entry, making one instance. It joins on if the dates touch, or if every day between is one the person does not work. Say one entry ends on Friday 9 January and the next starts on Monday 12 January, for someone who never works weekends. A gap of more than 7 days never joins on. See [Record sickness](/how-to/managing-leave/record-sickness/).
+
+**And if I record it as a separate instance?**
+It counts as 2 instances. The choice is yours; the warning never stops you. A dates-only entry from the past schedule and one with hours cannot be extended into each other, so they always stay 2.
+
+**What is a day the person does not work?**
+A day with no shift on their rota and no GP session. A weekend, a part-timer's day off, or a week with no rota yet all count.
+
+**What is long sickness?**
+One entry of 29 days or more, counting the first and last day. 1 to 28 June is 28 days, so it is not long sickness. 1 to 29 June is. It is still one instance.
+
+**What happens after long sickness?**
+The day after it ends, the person's managers are emailed with their annual leave and TOIL left. Their allowance is not cut by the absence. At year end, they are marked **long absence this year**.
+
+<UnderReview topic="Q-03">The practice's HR adviser is checking that the rules for leave during a long absence meet the law.</UnderReview>
+
+**Does sickness typed on the past schedule count?**
+Yes, towards instances and triggers. It never sends the trigger email.
+
+**What if I correct an entry?**
+Nothing is stored, so the count changes at once. Editing or converting can send the email if the level goes up. Cancelling only lowers it.
+
+**Are managers emailed again?**
+Yes, each time the level rises. If someone falls to Trigger 1 and later reaches Trigger 2 again, their managers are emailed again.
+
+## Where you'll see this
+
+The **Sickness summary** under **Reports**. Here it is for Grace Tanaka, from 1 August 2026 to 3 March 2027. On 3 March her six months run from 4 September 2026. Her entry from 1 to 7 September counts, because 4 to 7 September are inside. Her August one does not.
+
+<Shot src="rules/sickness-triggers-1" alt="The Sickness summary for Grace Tanaka. People, highlighted: Nursing, 4 instances in the rolling six months, 13 days and 30 h off sick, longest instance 7 days, Trigger 2. Entries: Mon 17 to Tue 18 Aug 2026, 2 days, blank under In the rolling six months; Tue 1 to Mon 7 Sep 2026, 7 days, Yes. These two rows are highlighted. Then Tue 12 Jan 2027, Tue 9 to Wed 10 Feb 2027 and Wed 3 Mar 2027, each Yes. All are Sick leave and in the range." caption="Grace Tanaka's sickness on 3 March 2027: four instances, Trigger 2." />
+
+The **Time off** box tells you the count as you type an entry, and warns you about long sickness. Owen Pryce's sickness from 1 February to 1 March 2027 is 29 days.
+
+<Shot src="rules/sickness-triggers-2" alt="The foot of the Time off box for Owen Pryce's Sick leave, 1 February to 1 March 2027. Total 97 h 30 min. Highlighted: 'This is long sickness (29 days or more): managers are emailed when the person returns.' Below: 'Instances in the last six months after this entry: 1', then the Add time off button." caption="Owen Pryce's long sickness, before it is saved." />
+
+The person sees their own line on **My leave**, such as "Sickness: 4 instances in the last six months (Trigger 2)". To act on a trigger, see [Act on a sickness trigger](/how-to/managing-leave/act-on-a-sickness-trigger/).
+
+<Sources />

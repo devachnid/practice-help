@@ -72,6 +72,13 @@ test.describe('components fixture', () => {
     await expect(svg.locator('rect.seg')).toHaveCount(3);
   });
 
+  test('Timeline legend lists each tone with its label', async ({ page }) => {
+    await page.goto(PAGE);
+    const legend = page.locator('figure.timeline').first().locator('ul.legend li');
+    await expect(legend).toHaveText(['Full pay', 'Half pay']);
+    await expect(legend.first().locator('rect.tone-full')).toHaveCount(1);
+  });
+
   test('animated Timeline shows every segment under reduced motion', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await ctx.newPage();

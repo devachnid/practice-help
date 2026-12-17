@@ -1,0 +1,139 @@
+---
+title: Sick pay
+description: How Shift Central counts sickness against a sick pay scheme, from full pay to half pay to statutory sick pay only, and how it comes back.
+kind: rule
+roles: [line-manager, hr-manager, practice-manager, partner]
+area: Leave and sickness
+sidebar:
+  order: 9
+sources:
+  - D-44
+  - shift-central/docs/requirements/12-decisions-and-open-questions.md
+  - shift-central/docs/admin/absence.md#sick-pay
+  - shift-central/leave/services/sick_pay.py
+  - shift-central/templates/leave/_sick_pay.html
+  - shift-central/templates/leave/_sick_pay_split.html
+  - shift-central/tests/test_sick_pay.py
+draft: true
+---
+
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+import Timeline from '../../../components/Timeline.astro';
+
+## In short
+
+Where a contract has a sick pay scheme, each working day off sick uses full pay first, then half pay. When both are used, only statutory sick pay applies. Each day counts for 12 months, so sick pay comes back a year on.
+
+## A worked example
+
+A receptionist works 37 h 30 min, Monday to Friday. Their contract gives 1 month on full pay, then 1 month on half pay.
+
+A month is a twelfth of a year of their working week: 37.5 h × 52 ÷ 12 = 162 h 30 min. That is 21.7 of their 7 h 30 min days.
+
+They are off sick for 50 working days, from Monday 5 January to Friday 13 March 2026.
+
+<Timeline
+  from="2026-01-01"
+  to="2027-03-31"
+  animate
+  caption="A receptionist's 50 working days off sick in early 2026, then the same days dropping out of the count a year later. Full pay runs out on 3 February 2026 and half pay on 5 March 2026. In 2027, full pay is all back by 3 February and half pay by 5 March."
+  lanes={[
+    { label: 'Off sick', segments: [
+      { from: '2026-01-05', to: '2026-02-03', label: 'Full pay, 21.7 days', tone: 'full' },
+      { from: '2026-02-03', to: '2026-03-05', label: 'Half pay, 21.7 days', tone: 'half' },
+      { from: '2026-03-05', to: '2026-03-13', label: 'Statutory sick pay only, 6.7 days', tone: 'ssp' },
+    ] },
+    { label: 'Drops out', segments: [
+      { from: '2027-01-05', to: '2027-02-03', label: 'Full pay comes back', tone: 'full' },
+      { from: '2027-02-03', to: '2027-03-05', label: 'Half pay comes back', tone: 'half' },
+      { from: '2027-03-05', to: '2027-03-13', label: 'The last days drop out', tone: 'ssp' },
+    ] },
+  ]}
+  markers={[{ date: '2027-01-05', label: 'A year on' }]}
+  legend={[
+    { tone: 'full', label: 'Full pay' },
+    { tone: 'half', label: 'Half pay' },
+    { tone: 'ssp', label: 'Statutory sick pay only' },
+  ]}
+/>
+
+Each day is taken in date order:
+
+| Days off sick in 2026 | Paid as |
+| --- | --- |
+| Mon 5 Jan to Mon 2 Feb: 21 days | Full pay |
+| Tue 3 Feb | 5 h on full pay, 2 h 30 min on half pay |
+| Wed 4 Feb to Wed 4 Mar: 21 days | Half pay |
+| Thu 5 Mar | 2 h 30 min on half pay, 5 h statutory sick pay only |
+| Fri 6 Mar to Fri 13 Mar: 6 days | Statutory sick pay only |
+| **All 50 days** | **Full pay 21.7 days, half pay 21.7 days, statutory sick pay only 6.7 days** |
+
+Full pay runs out part-way through Tuesday 3 February. Shift Central counts in hours, as it does for leave, so that day is split.
+
+The entry's **View** reads "Sick pay: full pay 21.7 days · half pay 21.7 days from Tue 3 Feb 2026 · statutory sick pay only 6.7 days from Thu 5 Mar 2026".
+
+### A year later
+
+A day stops counting a year after it was taken, so sick pay comes back gradually.
+
+| On | Full pay left | Half pay left |
+| --- | --- | --- |
+| Mon 4 Jan 2027 | 0 days | 0 days |
+| Tue 5 Jan 2027: 5 Jan 2026 drops out | 1 day | 0 days |
+| Wed 3 Feb 2027 | 21.7 days | 0.3 days |
+| Fri 5 Mar 2027 | 21.7 days | 21.7 days |
+
+### A step up during a sickness
+
+Now say the receptionist started on 2 March 2024. From 2 years' service, their scheme gives 3 months on full pay and 2 on half pay. They are off for 40 working days from Monday 26 January 2026.
+
+| Days off sick in 2026 | Paid as |
+| --- | --- |
+| Mon 26 Jan to Mon 23 Feb: 21 days | Full pay |
+| Tue 24 Feb | 5 h on full pay, 2 h 30 min on half pay |
+| Wed 25 Feb to Fri 27 Feb: 3 days | Half pay |
+| Mon 2 Mar to Fri 20 Mar: 15 days | Full pay again: from their 2nd anniversary, 3 months is 65 days |
+| **All 40 days** | **Full pay 36.7 days, half pay 3.3 days** |
+
+The step applies from the anniversary itself, part-way through the sickness. Service counts from the **continuous service date** in Practice HR, so earlier service the contract recognises counts.
+
+## Variations
+
+**What is a working day?**
+The working week comes from the person's working pattern. Without one, it is their weekly hours over their days per week, or a GP's contracted sessions, 2 to a day. A GP on 6 sessions has a month of 108 h 20 min, or 13 days.
+
+**What if they are off for part of a day?**
+Only the hours missed are counted. Half a day off uses half a day.
+
+**Does sickness typed on the past schedule count?**
+Yes. Each day counts the hours their working pattern has for it, or a seventh of the working week without one.
+
+**What if the scheme's first step starts after a year?**
+Until they reach it, the scheme gives nothing, so only statutory sick pay applies.
+
+**What if someone has no scheme?**
+Nothing about sick pay is shown for them. HR enters the scheme on the contract in Practice HR: see [Enter a sick pay scheme](/how-to/people/enter-a-sick-pay-scheme/).
+
+**Is anyone told when full or half pay runs out?**
+No. Nobody is emailed.
+
+**Does it work out the money?**
+No. It counts days only. The payroll bureau works out statutory sick pay and the pay itself.
+
+**What if an entry or the scheme is corrected?**
+Nothing is stored. Every figure after it is worked out again.
+
+## Where you'll see this
+
+- **My leave**, to the person: see [Check your sick pay](/how-to/leave/check-your-sick-pay/).
+- The person's profile, under **Pay & time off**, to their manager.
+- A sickness entry's **View**, and the **Time off** box as you type one.
+- The **Sickness summary**: full pay and half pay left, and how each entry is paid.
+- The [payroll report](/how-to/payroll/run-the-monthly-payroll-report/): each month's sickness hours on full pay, half pay and statutory sick pay only.
+
+Grace Tanaka works 30 h over 4 days, so a month is 130 h, or 17.3 of her days. With over 5 years' service, her scheme gives 6 months of each: 104 days. She was off sick on 2 and 3 March 2027.
+
+<Shot src="rules/sick-pay-1" alt="The Sick pay block on Grace Tanaka's profile. Highlighted: Full pay left, '102 days of 104 (6 months) · 2 used'. Half pay left: '104 days of 104 (6 months)'. Highlighted below: 'Working days, counted over the 12 months from 4 Mar 2026 to 3 Mar 2027; a day drops out a year after it was taken. When full and half pay are both used, only statutory sick pay applies.'" caption="Grace Tanaka's sick pay on 3 March 2027, as her manager sees it." />
+
+<Sources />
