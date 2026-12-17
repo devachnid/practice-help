@@ -19,6 +19,10 @@ const DRAFT_PAGES = [
   '/how-to/shifts/see-your-shifts/',
   '/how-to/shifts/claim-an-open-shift/',
   '/how-to/shifts/read-messages-and-notices/',
+  '/how-to/my-record/see-your-hr-record/',
+  '/how-to/my-record/read-and-sign-a-policy/',
+  '/how-to/my-record/upload-evidence-hr-asked-for/',
+  '/how-to/my-record/record-your-own-training/',
 ];
 
 for (const scheme of ['light', 'dark'] as const) {

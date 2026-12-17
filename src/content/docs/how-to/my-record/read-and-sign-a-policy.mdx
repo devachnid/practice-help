@@ -1,0 +1,65 @@
+---
+title: Read and sign a policy
+description: Read a practice policy in Practice HR and sign to confirm you have read and understood it.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: My record
+sidebar:
+  order: 2
+sources:
+  - practice-hr/docs/guides/manager.md#how-to-read-and-sign-a-policy
+  - practice-hr/docs/admin/compliance.md#policies
+  - practice-hr/docs/admin/compliance.md#what-a-signature-records
+  - practice-hr/docs/admin/compliance.md#re-authentication
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/templates/documents/policies.html
+  - practice-hr/templates/documents/sign.html
+  - practice-hr/documents/views.py
+  - practice-hr/documents/forms.py
+  - practice-hr/documents/services/policies.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+HR asks you to sign each practice policy that applies to you, and each new version of it. Signing confirms you have read and understood it.
+
+<Steps>
+
+1. In Practice HR, select **Policies**. On a phone, it is under **More**. Each policy shows its **Version** and **Status**: **Awaiting signature** with the date to sign by, **Overdue**, or **Signed on** and the date.
+
+   <Shot src="my-record/read-and-sign-a-policy-1" alt="The Policies page. Chaperone policy, version v1, Awaiting signature by 17 Mar 2027, with Read and Sign. Sign is highlighted and numbered 3." />
+
+2. Select **Read** to download the policy, and read it.
+
+3. Select **Sign**.
+
+4. Tick the box. Its sentence names the policy and version: "I confirm I have read and understood Chaperone policy (v1)."
+
+5. Type **Your password** and select **Sign with my password**. If you have a [passkey](/getting-started/add-a-passkey/) on this device, you can select **Sign with a passkey** instead.
+
+   <Shot src="my-record/read-and-sign-a-policy-2" alt="The page Sign Chaperone policy: issued 3 Mar 2027, please sign by 17 Mar 2027, and a Read the policy button. Under Sign, the ticked box 'I confirm I have read and understood Chaperone policy (v1).' is highlighted, then Your password, filled in, and the Sign with my password button, highlighted and numbered 5." />
+
+</Steps>
+
+You see "Signed: Chaperone policy (v1)." The status is now **Signed on** and today's date.
+
+<Shot src="my-record/read-and-sign-a-policy-3" alt="The Policies page with the message 'Signed: Chaperone policy (v1).' The status of Chaperone policy, 'Signed on 3 Mar 2027', is highlighted. Only Read is left beside it." />
+
+## What happens next
+
+You cannot undo a signature. Nobody, HR included, can change or delete it. It records the date and time, the sentence you ticked, and whether you used your password or a passkey.
+
+Signing always asks for your password or passkey, even when you are signed in. That way nobody else can sign for you at a computer you left signed in.
+
+Until you sign, the policy appears in Practice HR's morning reminder emails to you. Once it is overdue, HR admins are reminded too. See [Emails and notifications](/how-it-works/emails-and-notifications/).
+
+## If something goes wrong
+
+- "Tick the box to confirm you have read it." You did not tick the box.
+- "Enter your password, or sign with a passkey." The password box was empty.
+- "That password is not right." Type it again. Wrong passwords here count towards the [sign-in lockout](/getting-started/forgotten-password/#if-you-are-locked-out).
+
+<Sources />

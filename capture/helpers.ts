@@ -56,9 +56,24 @@ type Box = { x: number; y: number; width: number; height: number };
 const EDGE = 3;
 const BADGE = 26;
 
+/** How a highlight is drawn. `side`: which top corner the badge sits at, outside
+ *  the box ('right' when something sits just left of the control). `offset`: the
+ *  gap between the element and the outline (4 px); less for tightly packed lines,
+ *  so the outline stays in the gap between them. `inside`: the badge inside the
+ *  outline at the left, for a wide button whose label is centred, when there is
+ *  no room outside within the picture. */
+export type HighlightOptions = { side?: 'left' | 'right'; offset?: number; inside?: boolean };
+
 /** Where the outline and badge go, in viewport coordinates, kept inside the
  *  viewport. Outline sizes are outer (border-box) sizes. */
-export function highlightGeometry(box: Box, viewport: { width: number; height: number }, off = 4, bw = 3) {
+export function highlightGeometry(
+  box: Box,
+  viewport: { width: number; height: number },
+  off = 4,
+  bw = 3,
+  side: 'left' | 'right' = 'left',
+  inside = false,
+) {
   const grow = off + bw;
   let left = box.x - grow;
   let top = box.y - grow;
@@ -70,9 +85,9 @@ export function highlightGeometry(box: Box, viewport: { width: number; height: n
   // Only clamp the bottom when the element itself is on screen vertically.
   if (box.y + box.height <= viewport.height) bottom = Math.min(bottom, viewport.height - EDGE);
   const outline = { left, top, width: right - left, height: bottom - top };
-  const outsideLeft = box.x - grow - 12;
+  const outsideLeft = side === 'right' ? box.x + box.width + grow - 4 : box.x - grow - 12;
   const outsideTop = box.y - grow - 12;
-  const fitsOutside = outsideLeft >= EDGE && outsideTop >= EDGE;
+  const fitsOutside = !inside && outsideLeft >= EDGE && outsideLeft + BADGE <= viewport.width - EDGE && outsideTop >= EDGE;
   const badge = fitsOutside
     ? { left: outsideLeft, top: outsideTop }
     : { left: left + bw + 2, top: top + Math.max(bw + 2, (outline.height - BADGE) / 2) };
@@ -131,16 +146,22 @@ export async function shot(
 const HL_ATTR = 'data-capture-highlight';
 
 /** Outline box (3 px, amber, 6 px radius, 4 px offset) and optional numbered badge. */
-export async function highlight(page: Page, locator: Locator, label?: string): Promise<void> {
+export async function highlight(page: Page, locator: Locator, label?: string, opts: HighlightOptions = {}): Promise<void> {
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (!box) throw new Error('highlight: the element has no box (is it visible?)');
-  await drawHighlight(page, box, label);
+  await drawHighlight(page, box, label, opts);
 }
 
 /** One outline round two elements (a label and its value, say), from the top
  *  left of the first to the bottom right of the second. */
-export async function highlightBoth(page: Page, first: Locator, second: Locator, label?: string): Promise<void> {
+export async function highlightBoth(
+  page: Page,
+  first: Locator,
+  second: Locator,
+  label?: string,
+  opts: HighlightOptions = {},
+): Promise<void> {
   await first.scrollIntoViewIfNeeded();
   const a = await first.boundingBox();
   const b = await second.boundingBox();
@@ -149,12 +170,12 @@ export async function highlightBoth(page: Page, first: Locator, second: Locator,
   const y = Math.min(a.y, b.y);
   const right = Math.max(a.x + a.width, b.x + b.width);
   const bottom = Math.max(a.y + a.height, b.y + b.height);
-  await drawHighlight(page, { x, y, width: right - x, height: bottom - y }, label);
+  await drawHighlight(page, { x, y, width: right - x, height: bottom - y }, label, opts);
 }
 
-async function drawHighlight(page: Page, box: Box, label?: string): Promise<void> {
+async function drawHighlight(page: Page, box: Box, label?: string, opts: HighlightOptions = {}): Promise<void> {
   const vp = page.viewportSize() ?? DESKTOP;
-  const g = highlightGeometry(box, vp);
+  const g = highlightGeometry(box, vp, opts.offset ?? 4, 3, opts.side ?? 'left', opts.inside ?? false);
   await page.evaluate(
     ({ g, label, colour, attr }) => {
       const sx = window.scrollX;

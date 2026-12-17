@@ -1,0 +1,70 @@
+---
+title: See your HR record
+description: Check what Practice HR holds about your job, open your documents and update your contact details.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: My record
+sidebar:
+  order: 1
+sources:
+  - practice-hr/docs/guides/manager.md#what-my-record-shows
+  - practice-hr/docs/admin/compliance.md#what-each-status-means
+  - practice-hr/docs/admin/compliance.md#what-each-training-status-means
+  - practice-hr/docs/admin/people.md#personal-email--phone--date-of-birth--address--postcode
+  - practice-hr/templates/people/me.html
+  - practice-hr/templates/people/_checks.html
+  - practice-hr/templates/people/_training.html
+  - practice-hr/templates/people/_documents.html
+  - practice-hr/templates/people/_registrations.html
+  - practice-hr/people/views.py
+  - shift-central/people/services/hr_sync.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+**My record** in Practice HR shows what HR holds about your job: your hours, checks, training and documents. You can update your own contact details there.
+
+<Steps>
+
+1. In Practice HR, select **My record**. The top card shows when you started, your position, who you report to and your contracted hours. The table below it is your working week, morning and afternoon.
+
+   <Shot src="my-record/see-your-hr-record-1" alt="My record for Sophie Brennan, with My record highlighted in the menu. Employed since 1 Oct 2018, continuous service from 1 Oct 2018, position Receptionist, Reception, reports to Rosa Delgado, contracted 37.50 hours a week. The pattern shows 3.75 hours each morning and afternoon, Monday to Friday." />
+
+2. Look at **Checks** and **Training**. Each row has a status:
+
+   - **Current**: done and in date.
+   - **Due soon**: it expires soon, usually within 60 days.
+   - **Lapsed**: it has expired. **Missing**: it has not been done.
+   - **Awaiting**: HR has asked you for evidence. See [Upload evidence HR asked for](/how-to/my-record/upload-evidence-hr-asked-for/).
+
+   <Shot src="my-record/see-your-hr-record-2" alt="The Checks card: References, Current, done 10 Sep 2018, outcome Clear. The Training card: Basic life support, Current, done 12 Nov 2026, expires 12 Nov 2027; Fire safety, Missing." />
+
+3. Under **Documents**, select **Download** to open a file HR has shared with you, such as your contract.
+
+   <Shot src="my-record/see-your-hr-record-3" alt="The Documents card: Contract of employment, category Contract, added 3 Mar 2027. Its Download button is highlighted and numbered 3." />
+
+4. To change your personal email, phone number or address, edit **Personal details** and select **Save**. You see "Saved."
+
+   <Shot src="my-record/see-your-hr-record-4" alt="The Personal details form: Personal email, Phone (filled in as 07700 900123), Address line 1, Address line 2, Town and Postcode. The Save button is highlighted and numbered 4." />
+
+</Steps>
+
+Your personal details are for HR's own use. Shift Central does not get them.
+
+## What you cannot change here
+
+Your name, position, hours and checks are kept by HR. If something is wrong, ask HR. [Why can't I edit this?](/how-it-works/why-cant-i-edit-this/) explains why.
+
+If your job needs a professional registration, a **Registrations** card shows your number and when HR last checked it.
+
+You never see HR's own notes, or files HR keeps private. Before your first day, your checks and training are on **Getting started** instead.
+
+## Related tasks
+
+- [Read and sign a policy](/how-to/my-record/read-and-sign-a-policy/)
+- [Record your own training](/how-to/my-record/record-your-own-training/)
+
+<Sources />

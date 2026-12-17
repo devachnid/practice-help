@@ -1,0 +1,80 @@
+---
+title: Record your own training
+description: Record a course you have done on My record, with its certificate, for your line manager or HR to verify.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: My record
+sidebar:
+  order: 4
+sources:
+  - practice-hr/docs/guides/manager.md#what-my-record-shows
+  - practice-hr/docs/admin/compliance.md#how-training-works
+  - practice-hr/docs/admin/compliance.md#courses
+  - practice-hr/docs/admin/compliance.md#verifying-what-someone-recorded
+  - practice-hr/docs/admin/compliance.md#training-reminders
+  - practice-hr/templates/people/_training.html
+  - practice-hr/templates/people/_team_training.html
+  - practice-hr/templates/email/training_rejected.txt
+  - practice-hr/training/forms.py
+  - practice-hr/training/views.py
+  - practice-hr/training/services/training.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When you finish a course, such as fire safety e-learning, record it on **My record**. Your line manager or an HR admin then verifies it.
+
+## Before you start
+
+For an online course, have the certificate ready: a PDF, JPEG, PNG or DOCX file. A face-to-face course needs no certificate.
+
+<Steps>
+
+1. In Practice HR, select **My record** and go down to **Training**.
+
+2. Under **Record training you have done**, choose the **Course**.
+
+3. Enter the **Date done**. It cannot be after today: you see "The date done cannot be after today."
+
+4. Under **Certificate**, select **Choose file** and pick your certificate.
+
+5. Select **Record**.
+
+   <Shot src="my-record/record-your-own-training-1" alt="The Training card. Fire safety is Missing. Below, Record training you have done: Course Fire safety, Date done 01/03/2027, Certificate example-certificate.pdf, 'PDF, JPEG, PNG or DOCX. Needed for an online course.' The Record button is highlighted and numbered 5." />
+
+</Steps>
+
+You see "Recorded. HR or your manager will verify your Fire safety training." The course shows **Awaiting verification**.
+
+<Shot src="my-record/record-your-own-training-2" alt="The Training card. The Fire safety row is highlighted: Awaiting verification, 'Uploaded 3 Mar 2027; waiting for HR or your manager to verify it.'" />
+
+## What happens next
+
+Your line manager or an HR admin checks your record. Your line manager sees it waiting on **My team**, and HR admins in their morning reminder email. Nobody emails you when it is verified.
+
+Once verified, it counts from the date you did the course. The row shows its status, such as **Current**, and when it expires. While it waits, you get no reminders about that course.
+
+Your certificate is kept on your record, under **Documents**.
+
+## If it is turned down
+
+Your line manager or an HR admin can turn it down, with a note saying why. You are emailed the note, with a link to **My record**. The course then shows the note, and the record does not count.
+
+<Shot src="my-record/record-your-own-training-3" alt="The Training card. Fire safety is Missing, and a highlighted line says: 'Your upload of 1 Mar 2027 was turned down: This certificate has no date on it. Please upload the one from the e-learning site. Record it again below.'" />
+
+Put it right, then record the course again.
+
+## If something goes wrong
+
+- "Upload your certificate for this course." It is an online course: add the certificate.
+- "This file is not a PDF." The file's contents do not match its name. Save it again and retry.
+
+## Related tasks
+
+- [See your HR record](/how-to/my-record/see-your-hr-record/)
+- [Emails and notifications](/how-it-works/emails-and-notifications/)
+
+<Sources />

@@ -64,8 +64,9 @@ test('request-leave: a whole day, a half day and by the hour, then sent', async 
   await requestDays(page, '2027-03-15', '2027-03-19');
   const form = page.locator('form.request-form');
   const send = page.getByRole('button', { name: 'Send request' });
+  // The button spans the form: the badge goes inside it, left of the centred label.
   const rect = await spanRect(page, form, form);
-  await highlight(page, send, '5');
+  await highlight(page, send, '5', { inside: true });
   await shot(page, 'leave/request-leave-2', { rect });
 
   // Sent: My leave lists it as waiting.
@@ -86,7 +87,8 @@ test('cancel-or-change-leave: ask to cancel approved leave', async ({ asPersona 
   const row = table.getByRole('row', { name: /Holiday/ });
   const ask = row.getByRole('link', { name: 'Request cancellation' });
   const rect1 = await spanRect(page, table, table);
-  await highlight(page, ask, '2');
+  // The View link is just to its left: badge at the right, outline close in.
+  await highlight(page, ask, '2', { side: 'right', offset: 0 });
   await shot(page, 'leave/cancel-or-change-leave-1', { rect: rect1 });
 
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -118,7 +120,8 @@ test('read-your-leave-statement: the summary, the lines, and a part-time example
   const summary = statement.locator('dl.defs');
   const rect1 = await spanRect(page, statement.locator('form.filters'), summary);
   const remaining = summary.locator('dt', { hasText: 'Annual leave remaining' });
-  await highlightBoth(page, remaining, remaining.locator('xpath=following-sibling::dd[1]'));
+  // The lines are packed tight: a 1 px offset keeps the outline in the gap between them.
+  await highlightBoth(page, remaining, remaining.locator('xpath=following-sibling::dd[1]'), undefined, { offset: 1 });
   await shot(page, 'leave/read-your-leave-statement-1', { rect: rect1 });
 
   await page.setViewportSize({ width: 1280, height: 800 });

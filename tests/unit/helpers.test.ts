@@ -85,4 +85,19 @@ describe('highlightGeometry', () => {
     expect(g.badgeInside).toBe(false);
     expect(g.badge).toEqual({ left: 281, top: 281 });
   });
+  it('can put the badge at the top right, clear of a link to the left', () => {
+    const g = highlightGeometry({ x: 300, y: 300, width: 100, height: 40 }, vp, 4, 3, 'right');
+    expect(g.badgeInside).toBe(false);
+    expect(g.badge).toEqual({ left: 403, top: 281 });
+    expect(g.badge.left).toBeGreaterThan(400); // clear of the element's own text
+  });
+  it('can put the badge inside, at the left', () => {
+    const g = highlightGeometry({ x: 300, y: 300, width: 400, height: 40 }, vp, 4, 3, 'left', true);
+    expect(g.badgeInside).toBe(true);
+    expect(g.badge.left).toBe(g.outline.left + 5);
+  });
+  it('takes a smaller offset for tightly packed lines', () => {
+    const g = highlightGeometry({ x: 300, y: 300, width: 100, height: 40 }, vp, 1);
+    expect(g.outline).toEqual({ left: 296, top: 296, width: 108, height: 48 });
+  });
 });

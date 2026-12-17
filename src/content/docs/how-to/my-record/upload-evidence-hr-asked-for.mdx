@@ -1,0 +1,72 @@
+---
+title: Upload evidence HR asked for
+description: Send HR a document for one of your checks, such as your passport for right to work, from My record.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: My record
+sidebar:
+  order: 3
+sources:
+  - practice-hr/docs/guides/manager.md#how-to-upload-evidence-when-hr-asks
+  - practice-hr/docs/admin/compliance.md#asking-the-person-for-evidence
+  - practice-hr/docs/admin/compliance.md#who-is-reminded-of-what
+  - practice-hr/docs/admin/compliance.md#adding-a-file
+  - practice-hr/templates/people/_checks.html
+  - practice-hr/templates/people/_check_upload.html
+  - practice-hr/checks/views.py
+  - practice-hr/checks/services/checks.py
+  - practice-hr/documents/services/files.py
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../../components/Shot.astro';
+import Sources from '../../../../components/Sources.astro';
+
+When HR needs a document for one of your checks, such as your passport for right to work, you upload it on **My record**.
+
+## Before you start
+
+HR's request shows as **Awaiting** under **Checks** on **My record**. Practice HR does not email you when HR asks, so HR may tell you in person. Before your first day, the request is on **Getting started** instead.
+
+Have the file ready: a PDF, JPEG, PNG or DOCX, up to 10 MB.
+
+<Steps>
+
+1. In Practice HR, select **My record**.
+
+2. Under **Checks**, find the check marked **Awaiting**. Beside "Upload your right to work evidence" (it names the check), select **Choose file** and pick your file.
+
+3. Select **Upload**.
+
+   <Shot src="my-record/upload-evidence-hr-asked-for-1" alt="The Checks card. Right to work, Awaiting, with 'Upload your right to work evidence', a Choose file button showing example-evidence.pdf, and an Upload button, highlighted and numbered 3." />
+
+</Steps>
+
+You see "Uploaded. HR will record your Right to work check." The check now says "Sent. HR will record it."
+
+<Shot src="my-record/upload-evidence-hr-asked-for-2" alt="The Checks card after the upload. Right to work is still Awaiting, and 'Sent. HR will record it.' is highlighted." />
+
+## What happens next
+
+HR looks at your file and records the result. The check then shows its new status, such as **Current**.
+
+Your file is kept on your record. It is listed under **Documents**, for example as "Right to work evidence".
+
+You can upload once for each request. If you sent the wrong file, tell HR.
+
+If HR asks you to renew a check that is still in date, a line under it starts "HR has asked you for a new", then names the check. The same upload form is there.
+
+Some checks need no file from you. Then the check says "HR will record this with you."
+
+## If something goes wrong
+
+- "Upload a PDF, JPEG, PNG or DOCX file." Save it as one of those.
+- "This file is not a PDF." The file's contents do not match its name. Save it again.
+- "That file is bigger than 10 MB." Use a smaller photo or scan.
+
+## Related tasks
+
+- [See your HR record](/how-to/my-record/see-your-hr-record/)
+
+<Sources />
