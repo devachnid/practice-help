@@ -43,6 +43,7 @@ beforeAll(() => {
     'rules/the-leave-statement',
     'rules/bank-holidays',
     'rules/carry-over-and-toil',
+    'how-to/shifts/see-your-shifts',
   ]) makeDraft(slug);
 }, 120_000);
 
