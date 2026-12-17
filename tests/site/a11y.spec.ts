@@ -85,15 +85,23 @@ const DRAFT_PAGES = [
   '/rules/sickness-triggers/',
   '/rules/sick-pay/',
   '/rules/sick-during-leave/',
+  '/review-status/',
 ];
 
-for (const scheme of ['light', 'dark'] as const) {
+// Every page at desktop width and at 390 px (a phone), where wide tables must scroll from the keyboard.
+const VIEWPORTS = [
+  { name: 'desktop', width: 1280, height: 800 },
+  { name: '390 px', width: 390, height: 844 },
+] as const;
+
+for (const viewport of VIEWPORTS) for (const scheme of ['light', 'dark'] as const) {
   for (const [url, project] of [
     ...PAGES.map((u) => [u, 'default'] as const),
     ...DRAFT_PAGES.map((u) => [u, 'drafts'] as const),
   ]) {
-    test(`${url} has no axe violations (${scheme}, ${project} build)`, async ({ page }, testInfo) => {
+    test(`${url} has no axe violations (${scheme}, ${viewport.name}, ${project} build)`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== project, `checked in the ${project} build`);
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.emulateMedia({ colorScheme: scheme });
       await page.addInitScript((s) => localStorage.setItem('starlight-theme', s), scheme);
       const res = await page.goto(url);

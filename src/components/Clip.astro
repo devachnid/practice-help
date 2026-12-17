@@ -9,14 +9,17 @@ interface Props {
 const { src, caption } = Astro.props;
 const { video, poster } = await loadClip(src);
 const posterImage = await getImage({ src: poster });
+// The caption names the video, so screen readers hear it once, with the video; the visible caption is not
+// read again. A <div>, not a <figure>: a figure would take the caption as its name too.
+const captionId = `clip-${src.replace(/[^a-z0-9]+/gi, '-')}`;
 ---
 
-<figure class="clip">
-  <video muted loop playsinline controls preload="metadata" poster={posterImage.src} aria-label={caption} data-clip>
+<div class="clip">
+  <video muted loop playsinline controls preload="metadata" poster={posterImage.src} aria-labelledby={captionId} data-clip>
     <source src={video} type="video/mp4" />
   </video>
-  <figcaption>{caption}</figcaption>
-</figure>
+  <p class="caption" id={captionId} aria-hidden="true">{caption}</p>
+</div>
 
 <style>
   .clip {
@@ -31,7 +34,7 @@ const posterImage = await getImage({ src: poster });
     border-radius: 0.25rem;
     background: var(--sl-color-black);
   }
-  figcaption {
+  .caption {
     margin-top: 0.4rem;
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-2);

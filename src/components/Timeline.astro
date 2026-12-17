@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import { checkSegment, layout, monthTicks, type Segment, type Tone } from '../lib/timeline';
 
 interface Lane { label: string; segments: Segment[] }
@@ -25,6 +26,10 @@ const ticks = monthTicks(from, to);
 const H = TOP + lanes.length * LANE_H + (markers.length ? 30 : 8);
 const fmt = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+// Screen readers hear the caption once: as the name of the scroll region, which holds the data table.
+// The picture is hidden from them (the table says the same) and the visible caption is not read again.
+// A <div>, not a <figure>: a figure would take the caption as its name too.
+const captionId = `timeline-${createHash('sha256').update(`${caption}|${from}|${to}`).digest('hex').slice(0, 10)}`;
 let index = 0;
 const bars = lanes.flatMap((lane, li) =>
   lane.segments.map((s) => {
@@ -36,9 +41,9 @@ const bars = lanes.flatMap((lane, li) =>
 );
 ---
 
-<figure class:list={['timeline', { animate }]}>
-  <div class="scroller" tabindex="0" role="region" aria-label={`${caption} Scrolls sideways on narrow screens.`}>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={caption} width="100%">
+<div class:list={['timeline', { animate }]}>
+  <div class="scroller" tabindex="0" role="region" aria-labelledby={captionId}>
+    <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" width="100%">
       {ticks.map((t) => (
         <g>
           <line class="grid" x1={x(t.date)} x2={x(t.date)} y1={TOP - 6} y2={TOP + lanes.length * LANE_H} />
@@ -63,6 +68,23 @@ const bars = lanes.flatMap((lane, li) =>
         </g>
       ))}
     </svg>
+    <table class="sr-only">
+      <thead>
+        <tr><th scope="col">Row</th><th scope="col">What</th><th scope="col">From</th><th scope="col">To</th></tr>
+      </thead>
+      <tbody>
+        {bars.map((b) => (
+          <tr><th scope="row">{b.lane}</th><td>{b.label}</td><td>{fmt(b.from)}</td><td>{fmt(b.to)}</td></tr>
+        ))}
+      </tbody>
+      {markers.length > 0 && (
+        <tfoot>
+          {markers.map((m) => (
+            <tr><th scope="row">Marker</th><td>{m.label}</td><td colspan="2">{fmt(m.date)}</td></tr>
+          ))}
+        </tfoot>
+      )}
+    </table>
   </div>
   {legend.length > 0 && (
     <ul class="legend not-content">
@@ -74,26 +96,8 @@ const bars = lanes.flatMap((lane, li) =>
       ))}
     </ul>
   )}
-  <figcaption>{caption}</figcaption>
-  <table class="sr-only">
-    <caption>{caption}</caption>
-    <thead>
-      <tr><th scope="col">Row</th><th scope="col">What</th><th scope="col">From</th><th scope="col">To</th></tr>
-    </thead>
-    <tbody>
-      {bars.map((b) => (
-        <tr><th scope="row">{b.lane}</th><td>{b.label}</td><td>{fmt(b.from)}</td><td>{fmt(b.to)}</td></tr>
-      ))}
-    </tbody>
-    {markers.length > 0 && (
-      <tfoot>
-        {markers.map((m) => (
-          <tr><th scope="row">Marker</th><td>{m.label}</td><td colspan="2">{fmt(m.date)}</td></tr>
-        ))}
-      </tfoot>
-    )}
-  </table>
-</figure>
+  <p class="caption" id={captionId} aria-hidden="true">{caption}</p>
+</div>
 
 <style>
   .timeline {
@@ -163,7 +167,7 @@ const bars = lanes.flatMap((lane, li) =>
   .tone-half { fill: #e3f0b5; stroke-dasharray: 5 2; }
   .tone-ssp { fill: #f6dda8; stroke-dasharray: 2 2; }
   .tone-neutral { fill: #d5dee3; }
-  figcaption {
+  .caption {
     margin-top: 0.4rem;
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-2);
