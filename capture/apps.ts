@@ -219,11 +219,13 @@ export async function resetApps(): Promise<void> {
   await startApps();
 }
 
-/** Prints a session key for a persona via login.py. */
-export function sessionKey(app: string, email: string, allTeams = false): string {
+/** Prints a session key for a persona via login.py. unlinked: a Shift Central
+ *  login that names no person (the "not yet on the rota" page). */
+export function sessionKey(app: string, email: string, allTeams = false, unlinked = false): string {
   const r = manage(app, ['shell', '-c', `exec(open(${JSON.stringify(join(CAPTURE_DIR, 'login.py'))}).read())`], {
     PERSONA_EMAIL: email,
     PERSONA_ALL_TEAMS: allTeams ? '1' : '0',
+    PERSONA_UNLINKED: unlinked ? '1' : '0',
   });
   if (r.status !== 0) throw new Error(`login failed for ${email} on ${app}: ${r.stderr}`);
   return r.stdout.trim().split('\n').pop()!.trim();

@@ -1,0 +1,94 @@
+---
+title: Sign in
+description: Sign in to Practice HR and Shift Central with your practice account.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Getting started
+sidebar:
+  order: 1
+sources:
+  - practice-hr/docs/guides/manager.md#signing-in
+  - practice-hr/docs/admin/sign-in.md
+  - shift-central/docs/admin/access.md
+  - practice-hr/templates/registration/login.html
+  - practice-hr/templates/registration/password_reset_confirm.html
+  - shift-central/templates/registration/login.html
+  - shift-central/templates/accounts/not_on_rota.html
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+
+You sign in to both apps with one practice account: your email and your Practice HR password, or a [passkey](/getting-started/add-a-passkey/).
+
+## Sign in to Practice HR
+
+<Steps>
+
+1. Open the Practice HR address your practice gave you. The **Log in** page opens.
+
+2. Type your **Email** and **Password**, then select **Log in**.
+
+   <Shot src="getting-started/sign-in-2" alt="The Practice HR Log in page. The Email and Password boxes and the Log in button are highlighted. Below them are Sign in with a passkey and Forgotten your password?" />
+
+</Steps>
+
+## Sign in to Shift Central
+
+Shift Central uses your Practice HR login.
+
+<Steps>
+
+1. Open Shift Central and select **Sign in with the practice account**.
+
+   <Shot src="getting-started/sign-in-1" alt="The AMG Shift Central Log in page, with one button, Sign in with the practice account, highlighted." />
+
+2. Practice HR's **Log in** page opens, even if you are signed in there. Sign in, and Shift Central opens.
+
+</Steps>
+
+## Your first sign-in
+
+Your first login comes in an email called "Set up your Practice HR login".
+
+<Steps>
+
+1. Open the link in the email. It works once, for 7 days.
+
+2. Type a password of at least 12 characters in both boxes.
+
+3. Select **Set password and sign in**.
+
+   <Shot src="getting-started/sign-in-4" alt="The Practice HR page Welcome, choose a password, for a new starter. It has New password and New password confirmation boxes. The Set password and sign in button is highlighted." />
+
+</Steps>
+
+## Signing out
+
+On a shared PC, always select **Log out** when you finish. In Shift Central, it signs you out of Practice HR too.
+
+Shift Central signs you out after 10 minutes without use.
+
+## If something goes wrong
+
+**"Please enter a correct email and password."** Check both and try again. After 5 wrong passwords, see [Forgotten your password](/getting-started/forgotten-password/).
+
+<Shot src="getting-started/sign-in-3" alt="The Practice HR Log in page after a wrong password. The message Please enter a correct email and password is highlighted." />
+
+**"You're not yet on the rota"** in Shift Central. Wait 15 minutes, then reload the page. If it carries on, ask the practice manager to check your record in Practice HR.
+
+<Shot src="getting-started/sign-in-5" alt="The Shift Central page You're not yet on the rota, for staff+ines.costa@example.org, with a Log out button." />
+
+**"Your session ended. Sign in again."** Your change in Shift Central was not saved. Sign in again, then make the change again.
+
+**"This link is no longer valid"**. Ask an HR admin to send you a new one.
+
+## Related
+
+- [Add a passkey](/getting-started/add-a-passkey/)
+- [Finding your way](/getting-started/finding-your-way/)
+- [Two apps, one system](/how-it-works/two-apps-one-system/)
+
+<Sources />

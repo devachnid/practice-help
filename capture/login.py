@@ -1,6 +1,8 @@
 # Run as: manage.py shell -c "exec(open('capture/login.py').read())"
 # Env: PERSONA_EMAIL, and on Shift Central PERSONA_ALL_TEAMS=1 for managers.
 # Signs the person in as a real sign-in would and prints only the session key.
+# PERSONA_UNLINKED=1 (Shift Central only): a login that names no person, as when
+# Practice HR sends no employee id, so the app shows its "not yet on the rota" page.
 import os
 
 from django.contrib.auth import get_user_model
@@ -17,7 +19,13 @@ try:
 except ImportError:
     Person = None  # Practice HR: no Person model
 
-if Person is not None:
+if Person is not None and os.environ.get("PERSONA_UNLINKED") == "1":
+    if Person.objects.filter(user=_user).exists():
+        raise SystemExit(f"{_email} is linked to a person; PERSONA_UNLINKED needs a login with none")
+    _user.hr_employee_id = None
+    _user.is_all_teams_manager = False
+    _user.save()
+elif Person is not None:
     # Shift Central: what accounts/oidc.py sets at each sign-in.
     _person = Person.objects.get(email__iexact=_email)
     _user.hr_employee_id = _person.hr_employee_id

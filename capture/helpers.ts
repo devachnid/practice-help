@@ -108,8 +108,13 @@ export async function openPage(context: BrowserContext): Promise<Page> {
   return page;
 }
 
-/** PNG in .work/raw, then WebP (quality 82) in src/assets/captures. */
-export async function shot(page: Page, name: string, opts: { fullPage?: boolean; clip?: Locator } = {}): Promise<void> {
+/** PNG in .work/raw, then WebP (quality 82) in src/assets/captures. `clip` keeps one
+ *  element; `rect` keeps a part of the viewport (CSS pixels). */
+export async function shot(
+  page: Page,
+  name: string,
+  opts: { fullPage?: boolean; clip?: Locator; rect?: { x: number; y: number; width: number; height: number } } = {},
+): Promise<void> {
   const png = join(RAW_DIR, `${name}.png`);
   const out = join(OUT_DIR, `${name}.webp`);
   mkdirSync(dirname(png), { recursive: true });
@@ -117,6 +122,7 @@ export async function shot(page: Page, name: string, opts: { fullPage?: boolean;
   await page.evaluate(() => document.fonts.ready);
   const common = { path: png, animations: 'disabled', caret: 'hide' } as const;
   if (opts.clip) await opts.clip.screenshot(common);
+  else if (opts.rect) await page.screenshot({ ...common, clip: opts.rect });
   else await page.screenshot({ ...common, fullPage: opts.fullPage ?? false });
   await clearHighlights(page);
   await sharp(png).webp({ quality: 82 }).toFile(out);

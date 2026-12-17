@@ -5,7 +5,14 @@ import { expect, test } from '@playwright/test';
 // against the default build; draft pages against the SHOW_DRAFTS=1 build (the "drafts"
 // project), since the default build leaves them out. Move a page across when it is approved.
 const PAGES = ['/', '/_fixtures/components/'];
-const DRAFT_PAGES = ['/how-it-works/two-apps-one-system/'];
+const DRAFT_PAGES = [
+  '/how-it-works/two-apps-one-system/',
+  '/getting-started/sign-in/',
+  '/getting-started/add-a-passkey/',
+  '/getting-started/forgotten-password/',
+  '/getting-started/finding-your-way/',
+  '/getting-started/put-shift-central-on-your-phone/',
+];
 
 for (const scheme of ['light', 'dark'] as const) {
   for (const [url, project] of [

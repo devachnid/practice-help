@@ -1,0 +1,71 @@
+---
+title: Add a passkey
+description: Sign in with your face, fingerprint or device PIN instead of a password.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Getting started
+sidebar:
+  order: 2
+sources:
+  - practice-hr/docs/guides/manager.md#how-to-add-a-passkey
+  - practice-hr/docs/admin/sign-in.md#passkeys
+  - practice-hr/templates/accounts/account.html
+  - practice-hr/templates/base.html
+  - practice-hr/static/js/passkeys.js
+  - practice-hr/accounts/recent_auth.py
+  - practice-hr/templates/registration/passkey_added_email.txt
+draft: true
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+
+A passkey lets you sign in with your face, fingerprint or device PIN instead of a password. Your password still works. A passkey belongs to one device, so add one on each device you use.
+
+## Add a passkey from your Account page
+
+<Steps>
+
+1. Select your email address at the top right. On a phone, select **More**, then your email address. The **Account** page opens.
+
+   <Shot src="getting-started/add-a-passkey-2" alt="The top of Practice HR, with Sophie Brennan's email address highlighted at the top right." />
+
+2. Under **Passkeys**, type a name for this device, such as "My laptop". If a **Your password** box shows, type your password too.
+
+   <Shot src="getting-started/add-a-passkey-3" alt="The Passkeys part of the Account page. It says No passkeys yet. The name box, with My laptop typed in, and the Add a passkey button are highlighted." />
+
+3. Select **Add a passkey**.
+
+4. Follow your device's prompt. The passkey is listed with the date you added it.
+
+   <Shot src="getting-started/add-a-passkey-4" alt="The Passkeys list with one row, My laptop, added 3 Mar 2027, last used Never, with a Remove button. The row is highlighted." />
+
+</Steps>
+
+## Add one when Practice HR offers
+
+Just after you sign in, Practice HR may show **Sign in faster next time.** Select **Add a passkey** and follow your device's prompt. **Not now** hides the offer for 30 days in that browser.
+
+<Shot src="getting-started/add-a-passkey-1" alt="Practice HR just after signing in. A green card says Sign in faster next time, with Add a passkey highlighted and Not now beside it." />
+
+## What happens next
+
+Next time, select **Sign in with a passkey** on the Practice HR **Log in** page. This works for Shift Central too, because it sends you to that page.
+
+Each time a passkey is added, you get an email, "A passkey was added to your Practice HR login". If you did not add it, [reset your password](/getting-started/forgotten-password/), tick **Also remove all my passkeys**, and tell an HR admin.
+
+## If something goes wrong
+
+- **No Add a passkey button**: this browser cannot use passkeys. Use your password.
+- **"Cancelled, or no passkey was offered."**: the device prompt was closed. Try again.
+- **"This device already has a passkey here."**: you have one already. Use it.
+- **"That password isn't right."**: type your Practice HR password again.
+- **A lost device**: select **Remove** beside its passkey on your **Account** page, or ask an HR admin to remove it.
+
+## Related
+
+- [Sign in](/getting-started/sign-in/)
+- [Forgotten your password](/getting-started/forgotten-password/)
+
+<Sources />

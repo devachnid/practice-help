@@ -1,0 +1,83 @@
+---
+title: Finding your way
+description: What is in the menu of Practice HR and of Shift Central, for staff and for managers.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Getting started
+sidebar:
+  order: 4
+sources:
+  - practice-hr/templates/base.html
+  - practice-hr/docs/guides/manager.md
+  - practice-hr/docs/guides/hr-administrator.md
+  - shift-central/ui/context_processors.py
+  - shift-central/templates/ui/_sidebar.html
+  - shift-central/docs/admin/access.md
+  - shift-central/docs/admin/engagement.md
+  - shift-central/docs/admin/rota.md#the-hours-report
+draft: true
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+
+Practice HR holds your record and contract. Shift Central holds the rota and your time off. See [Two apps, one system](/how-it-works/two-apps-one-system/).
+
+## Practice HR
+
+The menu runs along the top.
+
+<Tabs>
+<TabItem label="Staff">
+<Shot src="getting-started/finding-your-way-hr-1" alt="The Practice HR menu for a member of staff: My record, Leave and rota, Policies, then Theme." />
+</TabItem>
+<TabItem label="Manager">
+<Shot src="getting-started/finding-your-way-hr-2" alt="The Practice HR menu for the practice manager: My record, Leave and rota, Policies, My team, Admin, then Theme." />
+</TabItem>
+</Tabs>
+
+| Menu | What it is for |
+| --- | --- |
+| **My record** | Your details, hours, checks, training and documents |
+| **Leave and rota** | Opens Shift Central |
+| **Policies** | Read and sign the practice's policies |
+| **My team** | Line managers only: the people who report to you, and your **To do** list |
+| **Admin** | HR admins only: setting people up, checks, policies, payroll and logins |
+
+Your email address, at the top right, opens your **Account** page. There you change your password and add passkeys. On a phone, the menu is a bar along the bottom, and the rest is under **More**.
+
+## Shift Central
+
+The menu is the side panel on the left. Point at an item to see the pages under it.
+
+<Tabs>
+<TabItem label="Staff">
+<Shot src="getting-started/finding-your-way-sc-1" alt="Shift Central for a member of staff. The side panel lists Rota, Time off, Staff, Messages, Notice board, Uploads, Reports and Notifications, with Log out at the bottom. Time off is open, showing Requests, My leave and Year planner." />
+</TabItem>
+<TabItem label="Manager">
+<Shot src="getting-started/finding-your-way-sc-2" alt="Shift Central for the practice manager. The side panel also lists Departments, Outbox, Activity logs and Settings. Time off is open, showing Requests, My leave, Year planner, Waiting for approval, Bank holidays, Blackouts, Past schedule and Year end." />
+</TabItem>
+</Tabs>
+
+| Menu | What it is for |
+| --- | --- |
+| **Rota** | The rota, and **Open shifts** you can ask for |
+| **Time off** | Leave requests, **My leave** and the **Year planner** |
+| **Staff** | The staff list |
+| **Messages** | Messages from managers |
+| **Notice board** | Notices for everyone or for your team |
+| **Uploads** | Shared files, such as the fire plan |
+| **Reports** | Your **Hours** and **Leave** |
+| **Notifications** | Phone notifications, on or off |
+
+Managers also see **Departments**, **Outbox**, **Activity logs** and **Settings**, and more pages under the other items.
+
+**Log out** is at the bottom of the side panel. On a phone, see [Put Shift Central on your phone](/getting-started/put-shift-central-on-your-phone/).
+
+## Related
+
+- [Sign in](/getting-started/sign-in/)
+- [Roles and permissions](/how-it-works/roles-and-permissions/)
+
+<Sources />

@@ -1,0 +1,97 @@
+---
+title: Put Shift Central on your phone
+description: Add Shift Central to your phone's home screen and turn on notifications.
+kind: task
+roles: [employee, line-manager, hr-manager, practice-manager, partner]
+area: Getting started
+sidebar:
+  order: 5
+sources:
+  - shift-central/docs/admin/engagement.md#putting-the-app-on-a-phone
+  - shift-central/templates/messaging/notifications.html
+  - shift-central/static/js/push.js
+  - shift-central/templates/ui/_sidebar.html
+draft: true
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
+import Sources from '../../../components/Sources.astro';
+
+Shift Central can sit on your phone's home screen like an app. Nothing comes from an app store. Notifications reach your phone this way.
+
+## Add it to your home screen
+
+<Tabs>
+<TabItem label="Android">
+<Steps>
+
+1. Open the Shift Central address in Chrome.
+
+2. In the Chrome menu (the three dots), select **Install app** or **Add to Home screen**.
+
+</Steps>
+
+Notifications work from Chrome without this, but the icon is easier to find.
+</TabItem>
+<TabItem label="iPhone and iPad">
+You need iOS 16.4 or later.
+
+<Steps>
+
+1. Open the Shift Central address in Safari.
+
+2. Tap **Share**, then **Add to Home Screen**.
+
+3. From now on, open it from the Home Screen icon, not from Safari.
+
+</Steps>
+</TabItem>
+</Tabs>
+
+## Find your way on a phone
+
+The bar along the bottom has **Rota**, **Time off**, **Messages** and **Menu**. **Menu** has everything else, including **Log out**.
+
+<Shot src="getting-started/put-shift-central-on-your-phone-1" alt="Shift Central on a phone, showing Sophie Brennan's shifts for the week. The bar along the bottom, with Rota, Time off, Messages and Menu, is highlighted." phone={true} />
+
+## Turn on notifications
+
+<Steps>
+
+1. Select **Menu**, then **Notifications**.
+
+   <Shot src="getting-started/put-shift-central-on-your-phone-2" alt="The phone menu open, listing each section and its pages. Notifications is highlighted, above Log out." phone={true} />
+
+2. Select **Turn on notifications on this phone**.
+
+3. Select **Allow** when your phone asks.
+
+</Steps>
+
+The page then says "Notifications are on for this device". Do this on each phone you use.
+
+A notification shows the subject of an email, never the message. You still get every email.
+
+## Turn them off
+
+Select **Turn off notifications on this phone**. **Log out** turns them off too, so turn them on again after signing back in.
+
+## If something goes wrong
+
+**"Phone notifications are not switched on for this practice yet."** The practice has not set them up. Emails still reach you.
+
+<Shot src="getting-started/put-shift-central-on-your-phone-3" alt="The Notifications on this phone page. It says phone notifications are not switched on for this practice yet, and everything still reaches you by email. Your devices says no devices are registered." phone={true} />
+
+**"Notifications are blocked for this site in your browser's settings."** Allow them in your phone's settings, then come back to the page.
+
+**"On an iPhone or iPad, add this app to your Home Screen first"**. You can only turn notifications on from the Home Screen icon.
+
+**Notifications stopped.** On the **Notifications** page, turn them off and on again.
+
+## Related
+
+- [Finding your way](/getting-started/finding-your-way/)
+- [Emails and notifications](/how-it-works/emails-and-notifications/)
+
+<Sources />
