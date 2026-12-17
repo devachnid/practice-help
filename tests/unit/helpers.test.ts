@@ -40,3 +40,49 @@ describe('checkDuration', () => {
     expect(() => checkDuration(15.5, 'x')).toThrow('longer than 15 seconds');
   });
 });
+
+import { contextOptions, highlightGeometry } from '../../capture/helpers';
+
+describe('contextOptions', () => {
+  it.each([{}, { phone: true }, { video: true }, { phone: true, video: true }])('UK, calm and sharp for %o', (o) => {
+    const c = contextOptions(o);
+    expect(c.locale).toBe('en-GB');
+    expect(c.timezoneId).toBe('Europe/London');
+    expect(c.reducedMotion).toBe('reduce');
+    expect(c.deviceScaleFactor).toBe(2);
+  });
+  it('desktop is 1280x800', () => {
+    expect(contextOptions().viewport).toEqual({ width: 1280, height: 800 });
+  });
+  it('phone keeps the iPhone 13 viewport and agent', () => {
+    const c = contextOptions({ phone: true });
+    expect(c.viewport).toEqual({ width: 390, height: 664 });
+    expect(c.userAgent).toMatch(/iPhone/);
+  });
+  it('video is 1280x800 on desktop and the phone viewport on a phone', () => {
+    expect(contextOptions({ video: true }).recordVideo?.size).toEqual({ width: 1280, height: 800 });
+    expect(contextOptions({ phone: true, video: true }).recordVideo?.size).toEqual({ width: 390, height: 664 });
+  });
+});
+
+describe('highlightGeometry', () => {
+  const vp = { width: 1280, height: 800 };
+  it('keeps a full-width element at x=0 inside the viewport, badge inside the box', () => {
+    const g = highlightGeometry({ x: 0, y: 100, width: 208, height: 40 }, vp);
+    expect(g.outline.left).toBeGreaterThanOrEqual(3);
+    expect(g.badgeInside).toBe(true);
+    expect(g.badge.left).toBeGreaterThanOrEqual(g.outline.left);
+    expect(g.badge.top).toBeGreaterThanOrEqual(g.outline.top);
+  });
+  it('clamps right and top edges', () => {
+    const g = highlightGeometry({ x: 1000, y: 0, width: 280, height: 30 }, vp);
+    expect(g.outline.left + g.outline.width).toBeLessThanOrEqual(1277);
+    expect(g.outline.top).toBeGreaterThanOrEqual(3);
+  });
+  it('puts an ordinary element 7 px out with the badge outside', () => {
+    const g = highlightGeometry({ x: 300, y: 300, width: 100, height: 40 }, vp);
+    expect(g.outline).toEqual({ left: 293, top: 293, width: 114, height: 54 });
+    expect(g.badgeInside).toBe(false);
+    expect(g.badge).toEqual({ left: 281, top: 281 });
+  });
+});

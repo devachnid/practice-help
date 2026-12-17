@@ -14,7 +14,12 @@ export const FIXED_TIME = new Date('2027-03-03T10:00:00Z');
 export const DESKTOP = { width: 1280, height: 800 };
 export const HIGHLIGHT_COLOUR = '#E8A33D';
 
-export const launchOptions = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {};
+// --lang makes Chromium's own widgets (date inputs) follow UK settings too.
+export const launchOptions = {
+  args: ['--lang=en-GB'],
+  env: { ...process.env, LANGUAGE: 'en_GB', LC_ALL: 'en_GB.UTF-8' } as Record<string, string>,
+  ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}),
+};
 
 export function checkDuration(seconds: number, name: string): void {
   if (seconds > MAX_CLIP_SECONDS) {
@@ -30,6 +35,48 @@ export function ffmpegArgs(raw: string, out: string): string[] {
     '-movflags', '+faststart',
     out,
   ];
+}
+
+/** The one place that decides how every capture browser context looks. */
+export function contextOptions(opts: { phone?: boolean; video?: boolean } = {}) {
+  const base = opts.phone ? devices['iPhone 13'] : { viewport: DESKTOP };
+  return {
+    ...base,
+    deviceScaleFactor: 2,
+    locale: 'en-GB',
+    timezoneId: 'Europe/London',
+    reducedMotion: 'reduce' as const,
+    ...(opts.video
+      ? { recordVideo: { dir: join(RAW_DIR, 'video'), size: opts.phone ? base.viewport : DESKTOP } }
+      : {}),
+  };
+}
+
+type Box = { x: number; y: number; width: number; height: number };
+const EDGE = 3;
+const BADGE = 26;
+
+/** Where the outline and badge go, in viewport coordinates, kept inside the
+ *  viewport. Outline sizes are outer (border-box) sizes. */
+export function highlightGeometry(box: Box, viewport: { width: number; height: number }, off = 4, bw = 3) {
+  const grow = off + bw;
+  let left = box.x - grow;
+  let top = box.y - grow;
+  let right = box.x + box.width + grow;
+  let bottom = box.y + box.height + grow;
+  left = Math.max(left, EDGE);
+  top = Math.max(top, EDGE);
+  right = Math.min(right, viewport.width - EDGE);
+  // Only clamp the bottom when the element itself is on screen vertically.
+  if (box.y + box.height <= viewport.height) bottom = Math.min(bottom, viewport.height - EDGE);
+  const outline = { left, top, width: right - left, height: bottom - top };
+  const outsideLeft = box.x - grow - 12;
+  const outsideTop = box.y - grow - 12;
+  const fitsOutside = outsideLeft >= EDGE && outsideTop >= EDGE;
+  const badge = fitsOutside
+    ? { left: outsideLeft, top: outsideTop }
+    : { left: left + bw + 2, top: top + Math.max(bw + 2, (outline.height - BADGE) / 2) };
+  return { outline, badge, badgeInside: !fitsOutside };
 }
 
 const run = (cmd: string, args: string[]) => {
@@ -48,14 +95,7 @@ export async function personaContext(
 ): Promise<{ context: BrowserContext; baseURL: string }> {
   const c = login(persona, app);
   const baseURL = `http://127.0.0.1:${c.port}`;
-  const device = opts.phone ? devices['iPhone 13'] : { viewport: DESKTOP, deviceScaleFactor: 2 };
-  const context = await browser.newContext({
-    ...device,
-    baseURL,
-    ...(opts.video
-      ? { recordVideo: { dir: join(RAW_DIR, 'video'), size: opts.phone ? device.viewport : DESKTOP } }
-      : {}),
-  });
+  const context = await browser.newContext({ ...contextOptions(opts), baseURL });
   await context.addCookies([{ name: c.name, value: c.value, url: baseURL }]);
   return { context, baseURL };
 }
@@ -75,8 +115,10 @@ export async function shot(page: Page, name: string, opts: { fullPage?: boolean;
   mkdirSync(dirname(png), { recursive: true });
   mkdirSync(dirname(out), { recursive: true });
   await page.evaluate(() => document.fonts.ready);
-  if (opts.clip) await opts.clip.screenshot({ path: png });
-  else await page.screenshot({ path: png, fullPage: opts.fullPage ?? false });
+  const common = { path: png, animations: 'disabled', caret: 'hide' } as const;
+  if (opts.clip) await opts.clip.screenshot(common);
+  else await page.screenshot({ ...common, fullPage: opts.fullPage ?? false });
+  await clearHighlights(page);
   await sharp(png).webp({ quality: 82 }).toFile(out);
 }
 
@@ -87,34 +129,33 @@ export async function highlight(page: Page, locator: Locator, label?: string): P
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (!box) throw new Error('highlight: the element has no box (is it visible?)');
+  const vp = page.viewportSize() ?? DESKTOP;
+  const g = highlightGeometry(box, vp);
   await page.evaluate(
-    ({ box, label, colour, attr }) => {
+    ({ g, label, colour, attr }) => {
       const sx = window.scrollX;
       const sy = window.scrollY;
       const mk = (css: string, text?: string) => {
         const d = document.createElement('div');
         d.setAttribute(attr, '');
         d.setAttribute('aria-hidden', 'true');
-        d.style.cssText = `position:absolute;z-index:2147483647;pointer-events:none;${css}`;
+        d.style.cssText = `position:absolute;z-index:2147483647;pointer-events:none;box-sizing:border-box;${css}`;
         if (text) d.textContent = text;
         document.body.appendChild(d);
       };
-      const off = 4;
-      const bw = 3;
       mk(
-        `left:${box.x + sx - off - bw}px;top:${box.y + sy - off - bw}px;` +
-          `width:${box.width + 2 * off}px;height:${box.height + 2 * off}px;` +
-          `border:${bw}px solid ${colour};border-radius:6px;box-sizing:content-box;`,
+        `left:${g.outline.left + sx}px;top:${g.outline.top + sy}px;width:${g.outline.width}px;height:${g.outline.height}px;` +
+          `border:3px solid ${colour};border-radius:6px;`,
       );
       if (label) {
         mk(
-          `left:${box.x + sx - off - bw - 12}px;top:${box.y + sy - off - bw - 12}px;width:26px;height:26px;` +
+          `left:${g.badge.left + sx}px;top:${g.badge.top + sy}px;width:26px;height:26px;` +
             `border-radius:50%;background:${colour};color:#06283D;font:700 15px/26px system-ui,sans-serif;text-align:center;`,
           label,
         );
       }
     },
-    { box, label, colour: HIGHLIGHT_COLOUR, attr: HL_ATTR },
+    { g, label, colour: HIGHLIGHT_COLOUR, attr: HL_ATTR },
   );
 }
 
