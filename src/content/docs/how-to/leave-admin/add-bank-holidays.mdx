@@ -11,6 +11,9 @@ sources:
   - shift-central/templates/leave/bank_holidays.html
   - shift-central/leave/views/bank_holidays.py
   - shift-central/leave/services/bank_holidays.py
+  - shift-central/templates/leave/bank_holiday_everyone.html
+  - shift-central/leave/services/bookings.py
+  - shift-central/leave/services/costing.py
   - https://www.gov.uk/bank-holidays
 draft: true
 ---
@@ -19,7 +22,7 @@ import { Steps } from '@astrojs/starlight/components';
 import Shot from '../../../../components/Shot.astro';
 import Sources from '../../../../components/Sources.astro';
 
-Shift Central adds no bank holidays itself. Add next year's before 1 January. Take the dates for England and Wales from [GOV.UK](https://www.gov.uk/bank-holidays).
+Shift Central adds no bank holidays itself. Add next year's before 1 January, taking the dates for England and Wales from [GOV.UK](https://www.gov.uk/bank-holidays).
 
 <Steps>
 
@@ -39,17 +42,23 @@ Shift Central adds no bank holidays itself. Add next year's before 1 January. Ta
 
 ## What the list changes
 
-The list is the whole practice's. Any manager can change it, and nobody is emailed.
+The list is the whole practice's. Any manager can change it. Nobody is emailed.
 
-- Holiday on a listed day draws on the bank holiday allowance.
-- Counting working days skips listed days.
-- Worked-out bank holiday allowances change at the next read of Practice HR. They go back to "worked out, not yet checked", so [check and confirm them](/how-to/leave-admin/check-and-confirm-allowances/).
+- Holiday booked on a listed day draws on the bank holiday allowance. It costs what they would have worked: their rota shift, or their working pattern before the rota is written. A day they do not work costs nothing.
+- Leave already booked keeps the allowance it drew on.
+- Worked-out bank holiday allowances change at the next read of Practice HR. [Check and confirm them](/how-to/leave-admin/check-and-confirm-allowances/) again.
 
-Until a year has its days, the Health card shows **Bank holidays not entered**.
+**Delete** takes a day off the list at once, with no question first. Leave booked on it stays. Both are in the Activity log.
 
-## Undoing it
+## Book it for everyone
 
-**Delete** takes a day off the list straight away, with no question first. Leave already booked on that day stays. Adding and deleting are both in the Activity log.
+1. Select **Add for everyone** on the day's row. Everyone you manage is listed, but not you.
+2. Check each person's hours: the day they most often worked on that weekday in the four weeks before. GPs show 0 and are unticked.
+3. Untick anyone it does not apply to, then select **Add bank holiday for everyone ticked**.
+
+<Shot src="leave-admin/add-bank-holidays-3" alt="Good Friday, 26 Mar 2027: the Add for everyone list. Each person has a tick and their hours, such as Sophie Brennan 7:30 and Doreen Hughes 3:00. Priya Nair, Helen Okafor and Callum Ross are unticked at 0:00, each marked 'GP: sessions come from the rota app'. At the foot, Add bank holiday for everyone ticked." />
+
+This books approved Bank holiday leave at those hours. Anyone already booked that day is skipped. Nobody is emailed. To undo it, cancel each booking on the [Time off list](/how-to/managing-leave/see-whos-off/): each person is then emailed.
 
 ## If something goes wrong
 

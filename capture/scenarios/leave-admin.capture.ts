@@ -112,11 +112,7 @@ test('check-the-health-card-and-sync: the Practice HR box, Sync now and a failed
 
   // Bank holidays not entered: 2028 has none on the list.
   await page.setViewportSize(DESKTOP);
-  const bh = healthItem(page, 'Bank holidays not entered');
-  await expect(bh).toContainText('2028');
-  const r4 = await spanRect(page, health(page), health(page), 10);
-  await highlight(page, bh, undefined, { offset: 2 });
-  await shot(page, 'leave-admin/check-the-health-card-and-sync-4', { rect: r4 });
+  await expect(healthItem(page, 'Bank holidays not entered')).toContainText('2028');
 
   // A failed read: Practice HR is stopped, so Shift Central cannot reach it.
   await page.setViewportSize(DESKTOP);
@@ -167,7 +163,11 @@ test('check-and-confirm-allowances: Bethan Lloyd’s worked-out figures', async 
   const differ = page.locator('main table').nth(1);
   const sophie = differ.getByRole('row', { name: /Sophie Brennan 2027/ });
   await expect(sophie).toContainText('typed figures that are not the contract');
-  const r3 = await spanRect(page, page.getByRole('heading', { name: 'Allowances that differ from the contract' }), differ.getByRole('row', { name: /Sophie Brennan 2028/ }), 4);
+  // Only Sophie's 2027 row is kept for the picture; the other rows are hidden.
+  await differ.locator('tbody tr').evaluateAll((rows) => rows.forEach((r) => {
+    if (!/Sophie Brennan\s*2027/.test(r.textContent ?? '')) (r as HTMLElement).style.display = 'none';
+  }));
+  const r3 = await spanRect(page, page.getByRole('heading', { name: 'Allowances that differ from the contract' }), sophie, 4);
   await highlight(page, sophie.getByRole('button', { name: /Use the worked-out figure/ }), undefined, { offset: 2 });
   await shot(page, 'leave-admin/check-and-confirm-allowances-3', { rect: r3 });
 
@@ -295,6 +295,17 @@ test('add-bank-holidays: the England and Wales bank holidays for 2028', async ({
   await page.setViewportSize(DESKTOP);
   await page.goto('/staff/');
   await expect(healthItem(page, 'Bank holidays not entered')).not.toContainText('2028');
+
+  // Add for everyone, on a 2027 day with a written rota in the weeks before:
+  // the dialog only, nothing is booked.
+  await page.goto('/time-off/bank-holidays/');
+  const goodFriday = page.locator('main table tbody tr', { hasText: 'Good Friday' });
+  await goodFriday.getByRole('link', { name: 'Add for everyone' }).click();
+  const everyone = page.locator('.dialog');
+  await expect(everyone.getByRole('button', { name: 'Add bank holiday for everyone ticked' })).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 2400 });
+  await blur(page);
+  await shot(page, 'leave-admin/add-bank-holidays-3', { rect: await aroundDialog(everyone) });
 });
 
 test('set-a-blackout: Reception, the week the new phones go in', async ({ asPersona }) => {
@@ -357,7 +368,7 @@ test('grant-team-manager-permission: Elena Fischer for Admin/Secretarial', async
   await expect(dialog.getByText('Saved.')).toBeVisible();
   await expect(tick).toBeChecked();
   await blur(page);
-  await highlight(page, tick.locator('xpath=ancestor::div[1]'), '3', { offset: 1, side: 'right' });
+  await highlightBoth(page, tick, dialog.getByText('Admin/Secretarial', { exact: true }), '3', { offset: 0, side: 'right' });
   await highlight(page, dialog.getByText('Saved.'), undefined, { offset: 2 });
   await shot(page, 'leave-admin/grant-team-manager-permission-2', { rect: await aroundDialog(dialog) });
 
