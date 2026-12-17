@@ -267,7 +267,10 @@ GitHub Action that runs it on demand is a later option.
 
 ### Site build and hosting
 
-- Astro + Starlight, Node 22. Pagefind search (built in). Custom theme CSS for the
+- Astro + Starlight on **Node 26** (the current LTS line, supported to April 2029), pinned with
+  `"engines": { "node": "26.x" }` in `package.json` and an `.nvmrc`, so Vercel, CI and local
+  builds use the same major version. Local tools install Node 26 rather than use whatever is
+  on the machine. Pagefind search (built in). Custom theme CSS for the
   brand. The logo is in the header.
 - Vercel project `practice-help` connected to the repo, deploying from `main`.
   `vercel.json` headers: a CSP (self only; Starlight needs its own script, so
