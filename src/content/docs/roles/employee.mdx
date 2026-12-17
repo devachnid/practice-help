@@ -4,13 +4,12 @@ description: Your shifts, your leave and your HR record.
 kind: page
 sidebar:
   order: 1
-tableOfContents: false
 sources:
   - shift-central/docs/admin/access.md
   - practice-hr/docs/admin/sign-in.md
-draft: true
 ---
 
+import { ALSO_USEFUL } from '../../../lib/role-toc';
 import PageLinks from '../../../components/PageLinks.astro';
 import ReadingList from '../../../components/ReadingList.astro';
 import Sources from '../../../components/Sources.astro';
@@ -24,6 +23,6 @@ In **Practice HR** you see your own record, sign the practice's policies, upload
 
 <ReadingList role="employee" />
 
-<PageLinks heading="Also useful" ids={['who-to-ask', 'glossary']} />
+<PageLinks heading="Also useful" ids={ALSO_USEFUL} />
 
 <Sources />

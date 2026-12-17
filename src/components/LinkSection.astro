@@ -1,4 +1,5 @@
 ---
+import { headingId } from '../lib/html';
 // A headed list of page links with their descriptions. Renders nothing when there are no pages.
 import { pageHref, type PageLike } from '../lib/pages';
 
@@ -7,7 +8,7 @@ interface Props {
   pages: PageLike[];
 }
 const { heading, pages } = Astro.props;
-const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const id = headingId(heading);
 ---
 
 {

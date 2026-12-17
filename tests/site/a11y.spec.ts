@@ -4,9 +4,10 @@ import { expect, test } from '@playwright/test';
 // Later tasks add one page of each kind to these lists. Published pages are checked
 // against the default build; draft pages against the SHOW_DRAFTS=1 build (dist-drafts/, the "drafts"
 // project), since the default build leaves them out. Move a page across when it is approved.
-const PAGES = ['/', '/_fixtures/components/'];
+const PAGES = ['/', '/_fixtures/components/', '/roles/employee/', '/roles/line-manager/', '/roles/hr-manager/', '/roles/practice-manager/'];
 const DRAFT_PAGES = [
   '/',
+  // Navigation pages again, with their lists full of drafts.
   '/roles/employee/',
   '/roles/line-manager/',
   '/roles/hr-manager/',

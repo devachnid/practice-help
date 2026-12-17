@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterPublished, firstIn, groupTasks, pageHref, pagesById, readingFor, rolePages, type PageLike } from '../../src/lib/pages';
+import { filterPublished, firstIn, orderedAreas, groupTasks, pageHref, pagesById, readingFor, rolePages, type PageLike } from '../../src/lib/pages';
 
 const page = (id: string, data: Partial<PageLike['data']> = {}): PageLike => ({ id, data: { title: id, ...data } });
 
@@ -96,5 +96,19 @@ describe('readingFor', () => {
 describe('pagesById', () => {
   it('keeps the pages that exist, in the order asked', () => {
     expect(pagesById([page('a'), page('b')], ['b', 'x', 'a']).map((e) => e.id)).toEqual(['b', 'a']);
+  });
+});
+
+describe('orderedAreas', () => {
+  it('puts getting started first, then the how-to areas in sidebar order, then others by name', () => {
+    const groups = new Map([
+      ['Payroll and reports', [page('how-to/payroll/a')]],
+      ['Zeta', [page('elsewhere/z')]],
+      ['Getting started', [page('getting-started/sign-in')]],
+      ['Alpha', [page('elsewhere/a')]],
+      ['Leave', [page('how-to/leave/b')]],
+      ['Compliance', [page('how-to/compliance/c')]],
+    ]);
+    expect(orderedAreas(groups).map(([area]) => area)).toEqual(['Getting started', 'Leave', 'Compliance', 'Payroll and reports', 'Alpha', 'Zeta']);
   });
 });

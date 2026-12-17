@@ -37,6 +37,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en-GB' } },
       components: { PageTitle: './src/components/PageTitle.astro' },
+      routeMiddleware: './src/starlightRouteData.ts',
       customCss: ['./src/styles/brand.css'],
       // The practice's emblem, copied from practice-apps/public (the front door uses the same three files).
       favicon: '/favicon.svg',

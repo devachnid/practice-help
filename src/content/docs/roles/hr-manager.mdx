@@ -4,15 +4,14 @@ description: Setting people up in Practice HR, and what reaches Shift Central.
 kind: page
 sidebar:
   order: 3
-tableOfContents: false
 sources:
   - practice-hr/docs/guides/hr-administrator.md
   - practice-hr/docs/admin/sign-in.md
   - shift-central/docs/admin/sync.md
   - shift-central/docs/admin/access.md
-draft: true
 ---
 
+import { ALSO_USEFUL } from '../../../lib/role-toc';
 import PageLinks from '../../../components/PageLinks.astro';
 import ReadingList from '../../../components/ReadingList.astro';
 import Sources from '../../../components/Sources.astro';
@@ -26,6 +25,6 @@ In **Shift Central**, your changes arrive within 15 minutes. You need no role th
 
 <ReadingList role="hr-manager" />
 
-<PageLinks heading="Also useful" ids={['who-to-ask', 'glossary']} />
+<PageLinks heading="Also useful" ids={ALSO_USEFUL} />
 
 <Sources />

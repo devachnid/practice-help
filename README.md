@@ -34,13 +34,13 @@ npm run login -- employee sc     # prints a session cookie, to walk the apps by 
 npm run capture                  # run the capture scenarios
 ```
 
-`capture:setup` is safe to run again: it rebuilds both databases from scratch. A capture run refuses to start if an app checkout is not at the commit `capture/apps.json` pins. Run `capture:setup` (or `--repin`, then commit the new pins) to fix that. Personas are `employee`, `parttime`, `linemanager`, `allteams`, `hr`, `pm` and `partner`; the second argument to `login` is `hr` or `sc`.
+`capture:setup` is safe to run again: it rebuilds both databases from scratch. A capture run refuses to start if an app checkout is not at the commit `capture/apps.json` pins. Run `capture:setup` (or `--repin`, then commit the new pins) to fix that. Personas are `employee`, `parttime`, `linemanager`, `allteams`, `hr`, `pm` and `partner` (Priya Nair, a demo GP who is a plain staff member; the site has no partner role); the second argument to `login` is `hr` or `sc`.
 
 ## Writing
 
 - [STYLE.md](STYLE.md): how pages are written.
 - [Design spec](docs/superpowers/specs/2026-12-17-help-site-design.md): what the site is for and how it is organised.
-- The sidebar is built from the folders by `integrations/sidebar.mjs`. A how-to folder is labelled with the `area` its pages share; a new folder also goes in `HOW_TO_ORDER` there. Sections with nothing approved are left out of the live site.
+- The sidebar is built from the folders by `integrations/sidebar.mjs`. A how-to folder is labelled with the `area` its pages share; a new folder also goes in `HOW_TO_ORDER` in `integrations/how-to-order.mjs`, which orders the role pages' task lists too. Sections with nothing approved are left out of the live site.
 - The home page cards and the role pages' task and reading lists are built from each page's `kind` and `roles`, and list approved pages only.
 
 ## Deploy

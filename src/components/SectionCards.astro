@@ -1,4 +1,5 @@
 ---
+import { headingId } from '../lib/html';
 // Cards that open a section (a docs folder) at its first built page. A section with no built page is left out.
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import { firstIn, pageHref, publishedPages } from '../lib/pages';
@@ -19,7 +20,7 @@ const cards = sections.flatMap((s) => {
   const first = firstIn(pages, s.dir);
   return first ? [{ ...s, href: pageHref(first.id) }] : [];
 });
-const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const id = headingId(heading);
 ---
 
 {

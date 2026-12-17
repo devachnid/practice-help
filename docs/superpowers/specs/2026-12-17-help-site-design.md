@@ -41,7 +41,11 @@ manager can point a new HR administrator at one address.
 | Line manager | Practice HR *line manager*. In Shift Central only a *team manager* (a grant per team, e.g. lead nurse) or an *all-teams manager* decides leave and edits the rota | Tasks, plus why the numbers are what they are: deciding leave, recording sickness, triggers, the team's checks and training |
 | HR manager | Practice HR *HR admin* (Admin status) | Setting people up, contracts and leave terms, starters and leavers, checks, registrations, training, policies, payroll changes. Needs the full model |
 | Practice manager | HR admin **and** Shift Central all-teams manager (*Admin of shift-central*) | Everything above, plus how the two apps fit together, the rota, allowances, the payroll report, permissions |
-| Partner | Employee on sessions; may also hold admin roles | A short overview, their own leave and sessions, and where the reports are. **The builder confirms this with the user at the content review.** |
+
+**Partners are not a separate reader group** (the user's decision, 17 December 2026). For these apps
+a GP partner is an employee like anyone else. Some partners lead HR or the practice's management and
+are made all-teams managers; the line manager and practice manager pages explain that anyone can be
+made one.
 
 That a Practice HR line manager is not automatically a Shift Central approver is
 a known point of confusion. The "How it fits together" page must state it plainly.
@@ -140,7 +144,7 @@ deliberately has no build step.
 ### Site structure
 
 ```
-/                        Start here: "I am a…" cards (5 roles) + search
+/                        Start here: "I am a…" cards (4 roles) + search
 /roles/<role>/           Per role: what you'll use, top tasks, deeper reading
 /getting-started/        Signing in (practice account, passkeys, forgotten password),
                          finding your way round each app, putting Shift Central on a phone
@@ -187,7 +191,7 @@ where a task proves smaller or bigger than expected.
   make an adjustment; grant team-manager permissions; the Health card and Sync
   now; run and send the monthly payroll report and correct a sent month; the
   sickness and leave summaries; the year-end and leaver flags.
-- **Partner**: decided after the user confirms what partners use (see Readers).
+- **Partners**: no separate list. They use the employee tasks, and the manager tasks if they are made team or all-teams managers (see Readers).
 
 ### Page anatomy
 

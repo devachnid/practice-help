@@ -1,4 +1,5 @@
 import { ROLES, type Role } from './roles';
+import { HOW_TO_ORDER } from '../../integrations/how-to-order.mjs';
 
 /** The parts of a docs entry that the page model needs. */
 export interface PageLike {
@@ -72,6 +73,20 @@ export function readingFor<T extends PageLike>(entries: T[], role: Role, first: 
 /** The pages among `ids` that exist, in the order given. */
 export function pagesById<T extends PageLike>(entries: T[], ids: string[]): T[] {
   return ids.flatMap((id) => entries.filter((e) => e.id === id));
+}
+
+/** Where a page's folder comes in reading order: getting started, then the how-to areas as in the sidebar. */
+function folderRank(id: string): number {
+  if (id.startsWith('getting-started/')) return -1;
+  const folder = /^how-to\/([^/]+)\//.exec(id)?.[1];
+  const i = folder ? HOW_TO_ORDER.indexOf(folder) : -1;
+  return i >= 0 ? i : HOW_TO_ORDER.length;
+}
+
+/** Task groups in reading order (as the sidebar has them), then by area name. */
+export function orderedAreas<T extends PageLike>(groups: Map<string, T[]>): [string, T[]][] {
+  const rank = (pages: T[]) => Math.min(...pages.map((p) => folderRank(p.id)));
+  return [...groups].sort(([a, pa], [b, pb]) => rank(pa) - rank(pb) || a.localeCompare(b, 'en-GB'));
 }
 
 /** All pages, minus drafts unless SHOW_DRAFTS=1. */

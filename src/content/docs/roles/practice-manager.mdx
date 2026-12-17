@@ -4,14 +4,13 @@ description: Both apps in full, how they fit together, and who can do what.
 kind: page
 sidebar:
   order: 4
-tableOfContents: false
 sources:
   - shift-central/docs/admin/access.md
   - practice-hr/docs/admin/sign-in.md
   - practice-hr/docs/guides/hr-administrator.md
-draft: true
 ---
 
+import { ALSO_USEFUL } from '../../../lib/role-toc';
 import PageLinks from '../../../components/PageLinks.astro';
 import ReadingList from '../../../components/ReadingList.astro';
 import Sources from '../../../components/Sources.astro';
@@ -24,7 +23,7 @@ In **Shift Central** you are an all-teams manager: the rota, leave and sickness 
 ## Who else can manage?
 
 - An **all-teams manager** manages every team, except their own leave and profile. Anyone can be made one, such as someone who leads HR or runs the practice. An HR admin ticks **Admin of shift-central** on their login account in Practice HR. It takes effect at their next sign-in to Shift Central.
-- A **team manager** manages one or more teams. You give this with the **Permissions** link on their profile in Shift Central.
+- A **team manager** manages one or more teams. You make someone one with the **Permissions** link on their profile in Shift Central.
 
 A Practice HR line manager is not a manager in Shift Central unless you make them one.
 
@@ -32,6 +31,6 @@ A Practice HR line manager is not a manager in Shift Central unless you make the
 
 <ReadingList role="practice-manager" first={['how-it-works/roles-and-permissions']} />
 
-<PageLinks heading="Also useful" ids={['who-to-ask', 'glossary']} />
+<PageLinks heading="Also useful" ids={ALSO_USEFUL} />
 
 <Sources />

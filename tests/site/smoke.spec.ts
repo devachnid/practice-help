@@ -48,16 +48,28 @@ test('every link on the home page opens a page', async ({ page, request }) => {
   for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
 });
 
-// Role pages, the rules and most content are drafts until approved, so these run against the SHOW_DRAFTS=1 build.
+// The home and role pages are navigation pages, built in both builds; their lists hold built pages only.
+test('the home page has a role card for each role', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('main .sl-link-card a[href^="/roles/"]');
+  await expect(cards).toHaveCount(ROLES.length);
+  expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(ROLES.map((r) => `/roles/${r}/`));
+});
+
+test('every link on a role page opens a page, and its contents links land on headings', async ({ page, request }) => {
+  for (const role of ROLES) {
+    await page.goto(`/roles/${role}/`);
+    await expect(page.getByText('Draft: not yet approved')).toHaveCount(0);
+    const hrefs = await page.locator('main a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+    for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+    const anchors = await page.locator('starlight-toc a[href^="#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!.slice(1)));
+    for (const id of anchors.filter((a) => a !== '_top')) await expect(page.locator(`[id="${id}"]`), id).toHaveCount(1);
+  }
+});
+
+// Most content is a draft until approved, so these run against the SHOW_DRAFTS=1 build.
 test.describe('with drafts shown', () => {
   test.beforeEach(({}, testInfo) => test.skip(testInfo.project.name !== 'drafts'));
-
-  test('the home page has a role card for each role', async ({ page }) => {
-    await page.goto('/');
-    const cards = page.locator('main .sl-link-card a[href^="/roles/"]');
-    await expect(cards).toHaveCount(ROLES.length);
-    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(ROLES.map((r) => `/roles/${r}/`));
-  });
 
   test('a search for "leave" finds pages', async ({ page }) => {
     await page.goto('/');

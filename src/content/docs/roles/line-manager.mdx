@@ -4,14 +4,13 @@ description: Your team's training and checks in Practice HR, and its rota and le
 kind: page
 sidebar:
   order: 2
-tableOfContents: false
 sources:
   - shift-central/docs/admin/access.md
   - practice-hr/docs/guides/manager.md
   - practice-hr/docs/admin/sign-in.md
-draft: true
 ---
 
+import { ALSO_USEFUL } from '../../../lib/role-toc';
 import PageLinks from '../../../components/PageLinks.astro';
 import ReadingList from '../../../components/ReadingList.astro';
 import Sources from '../../../components/Sources.astro';
@@ -23,7 +22,7 @@ In **Shift Central**, being a line manager gives you nothing by itself. To write
 
 ## Team manager or all-teams manager?
 
-- A **team manager** manages one or more teams. An all-teams manager gives this with the **Permissions** link on your profile.
+- A **team manager** manages one or more teams. An all-teams manager makes you one, with the **Permissions** link on your profile.
 - An **all-teams manager** manages every team and gives out team manager access. Anyone can be made one, such as someone who leads HR or runs the practice. An HR admin ticks **Admin of shift-central** on their login account in Practice HR.
 
 Nobody manages themselves: another manager approves your leave.
@@ -32,6 +31,6 @@ Nobody manages themselves: another manager approves your leave.
 
 <ReadingList role="line-manager" first={['how-it-works/roles-and-permissions']} />
 
-<PageLinks heading="Also useful" ids={['who-to-ask', 'glossary']} />
+<PageLinks heading="Also useful" ids={ALSO_USEFUL} />
 
 <Sources />

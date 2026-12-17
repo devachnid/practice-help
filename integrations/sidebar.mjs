@@ -4,19 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** How-to area folders, in the order a reader meets them: staff first, then managers, then HR and admin. */
-export const HOW_TO_ORDER = [
-  'leave',
-  'shifts',
-  'my-record',
-  'managing-leave',
-  'rota',
-  'team',
-  'people',
-  'compliance',
-  'leave-admin',
-  'payroll',
-];
+import { HOW_TO_ORDER } from './how-to-order.mjs';
+
+export { HOW_TO_ORDER };
 
 const PAGE = /\.mdx?$/;
 
