@@ -241,7 +241,7 @@ test('use-a-rota-template: save a week, then apply it to the next', async ({ asP
   const list = page.locator('.dialog');
   const tRow = list.getByRole('row', { name: /Reception week, Sophie early/ });
   await expect(tRow).toBeVisible();
-  await highlight(page, tRow.getByRole('button', { name: 'Apply' }), '5', { offset: 0 });
+  await highlight(page, tRow.getByRole('button', { name: 'Apply' }), '4', { offset: 0 });
   await shot(page, 'rota/use-a-rota-template-3', { clip: list });
   await tRow.getByRole('button', { name: 'Apply' }).click();
   // Aisha's approved holiday on Friday 12 March is left alone, and the dialog says so.
@@ -407,7 +407,7 @@ test('message-your-team: a message, who has read it, and a notice', async ({ asP
   await notice.getByLabel('Show until').fill('2027-03-12');
   const tell = notice.getByLabel('Also tell staff by email and notification');
   await tell.check();
-  await highlight(rosa, tell.locator('xpath=..'), '4', { offset: 2 });
+  await highlight(rosa, tell.locator('xpath=..'), '5', { offset: 2 });
   await shot(rosa, 'rota/message-your-team-3', { clip: notice });
 });
 
