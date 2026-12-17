@@ -12,6 +12,9 @@ sources:
   - shift-central/docs/admin/rota.md
   - practice-hr/docs/admin/compliance.md
   - practice-hr/docs/admin/sign-in.md
+  - shift-central/leave/services/notify.py
+  - shift-central/leave/services/bookings.py
+  - shift-central/messaging/services/__init__.py
 draft: true
 ---
 
@@ -19,7 +22,7 @@ import Sources from '../../../components/Sources.astro';
 
 Most emails come from Shift Central, as things happen. Practice HR sends a reminder email early each morning, only when something is due.
 
-If you have turned on notifications on your phone, Shift Central sends a copy of each email there too. The notification shows only the subject.
+If you have turned on notifications on your phone, Shift Central sends a copy of each email there too. The notification shows only the subject. For a sickness trigger or a return from a long absence it shows a general line instead: "A sickness trigger needs your attention" or "Someone is back from a long absence".
 
 ## Shift Central: leave
 
@@ -28,7 +31,9 @@ In these tables, "their managers" means the person's team managers and the all-t
 | When | Who is emailed |
 | --- | --- |
 | Someone asks for leave, or asks to cancel it | Their managers |
-| A manager approves or declines it | The person. The email carries the manager's note. |
+| A manager approves or declines a request for leave | The person. The email carries the manager's note. |
+| A manager approves or declines a request to cancel | The person. The email does not carry the note. |
+| A manager cancels someone's leave or sickness | The person. The email does not carry the note. |
 | A request is still waiting after a set number of working days (3 to start) | Their managers, once, at about 8:20 on a weekday |
 | A day of leave is costed before the rota for that week is written | Their managers: "Leave cost to check" |
 | A manager adds an hours change that leaves annual leave below zero | Their managers |

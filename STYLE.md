@@ -37,7 +37,7 @@ Aim for under 300 words of prose (warning at 300, error at 400).
 ## Rules page
 
 1. **In short**: two or three sentences.
-2. **A worked example**: one named fictional person, real numbers, as a timeline or table.
+2. **A worked example**: one fictional person, real numbers, as a timeline or table. Name them only if a picture on the page shows that cast member, so the text and the pictures agree; otherwise use an unnamed person ("a receptionist on 37.5 hours", "someone").
 3. **Variations**: edge cases as short questions and answers ("What if their hours change in June?").
 4. **Where you will see this**: a screenshot of the statement, summary or report line.
 5. Source footnote: the requirement IDs and app commits checked against.
@@ -46,7 +46,7 @@ Aim for under 300 words of prose (warning at 300, error at 400).
 
 - Bold the label exactly as shown, including capitals: **Request leave**.
 - Name the control type only if the label is unclear: "the **Start date** box".
-- Menu paths use an arrow: **People** > **Leave**.
+- Menu paths use the › character between bold labels: **Time off** › **My leave**.
 
 ## A good step and a bad step
 

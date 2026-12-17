@@ -10,6 +10,8 @@ sources:
   - shift-central/docs/admin/engagement.md#putting-the-app-on-a-phone
   - shift-central/templates/messaging/notifications.html
   - shift-central/static/js/push.js
+  - shift-central/messaging/services/__init__.py
+  - shift-central/leave/services/notify.py
   - shift-central/templates/ui/_sidebar.html
 draft: true
 ---
@@ -18,7 +20,7 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 import Shot from '../../../components/Shot.astro';
 import Sources from '../../../components/Sources.astro';
 
-Shift Central can sit on your phone's home screen like an app. Nothing comes from an app store. Notifications reach your phone this way.
+Shift Central can sit on your phone's home screen like an app, with no app store. Notifications reach your phone this way.
 
 ## Add it to your home screen
 
@@ -32,7 +34,7 @@ Shift Central can sit on your phone's home screen like an app. Nothing comes fro
 
 </Steps>
 
-Notifications work from Chrome without this, but the icon is easier to find.
+Notifications work in Chrome without this, but the icon is handy.
 </TabItem>
 <TabItem label="iPhone and iPad">
 You need iOS 16.4 or later.
@@ -71,15 +73,15 @@ The bar along the bottom has **Rota**, **Time off**, **Messages** and **Menu**. 
 
 The page then says "Notifications are on for this device". Do this on each phone you use.
 
-A notification shows the subject of an email, never the message. You still get every email.
+A notification shows an email's subject, never the message. A sickness trigger or a return from long absence shows a general line instead. You still get every email.
 
 ## Turn them off
 
-Select **Turn off notifications on this phone**. **Log out** turns them off too, so turn them on again after signing back in.
+Select **Turn off notifications on this phone**. **Log out** turns them off too: turn them on again after signing in.
 
 ## If something goes wrong
 
-**"Phone notifications are not switched on for this practice yet."** The practice has not set them up. Emails still reach you.
+**"Phone notifications are not switched on for this practice yet."** Emails still reach you.
 
 <Shot src="getting-started/put-shift-central-on-your-phone-3" alt="The Notifications on this phone page. It says phone notifications are not switched on for this practice yet, and everything still reaches you by email. Your devices says no devices are registered." phone={true} />
 
