@@ -3,6 +3,8 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 
 export default defineConfig({
+  // SHOW_DRAFTS=1 builds into its own folder so both builds can exist side by side.
+  outDir: process.env.SHOW_DRAFTS === '1' ? './dist-drafts' : './dist',
   site: 'https://help.ashgrovemedicalgroup.app',
   integrations: [
     starlight({
@@ -10,6 +12,7 @@ export default defineConfig({
       logo: { src: './src/assets/logo.svg', alt: 'Ashgrove Medical Group' },
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en-GB' } },
+      components: { PageTitle: './src/components/PageTitle.astro' },
       customCss: ['./src/styles/brand.css'],
       head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
       plugins: [starlightLinksValidator()],

@@ -1,0 +1,24 @@
+---
+import { tasksFor } from '../lib/pages';
+import type { Role } from '../lib/roles';
+
+interface Props {
+  role: Role;
+}
+const groups = [...(await tasksFor(Astro.props.role))].sort(([a], [b]) => a.localeCompare(b, 'en-GB'));
+---
+
+{
+  groups.map(([area, pages]) => (
+    <section class="task-area">
+      <h3>{area}</h3>
+      <ul>
+        {pages.map((page) => (
+          <li>
+            <a href={`/${page.id}/`}>{page.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}

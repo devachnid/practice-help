@@ -1,14 +1,27 @@
 import { defineConfig } from '@playwright/test';
 
+const launchOptions = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {};
+
+// Two builds, both with the _fixtures test pages:
+//   default  -> dist/        on :4321  (runs every spec; what later site tests run against)
+//   drafts   -> dist-drafts/ on :4322  (SHOW_DRAFTS=1; only drafts.spec.ts)
 export default defineConfig({
   testDir: 'tests/site',
   webServer: {
-    command: 'npm run preview',
-    url: 'http://localhost:4321',
-    reuseExistingServer: !process.env.CI,
+    command: './scripts/serve-test-sites.sh',
+    url: 'http://localhost:4322',
+    reuseExistingServer: false,
+    timeout: 300_000,
   },
-  use: {
-    baseURL: 'http://localhost:4321',
-    launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
-  },
+  projects: [
+    {
+      name: 'default',
+      use: { baseURL: 'http://localhost:4321', launchOptions },
+    },
+    {
+      name: 'drafts',
+      testMatch: /drafts\.spec\.ts/,
+      use: { baseURL: 'http://localhost:4322', launchOptions },
+    },
+  ],
 });
