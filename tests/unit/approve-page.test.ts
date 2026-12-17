@@ -8,11 +8,22 @@ import { buildIn, makeWorkCopy, removeWork } from './helpers/temp-build';
 // Vercel's production project does: no SHOW_DRAFTS, no FIXTURES.
 let work: string | undefined;
 
+// The copy is set to a known state whatever has been approved for real: these two pages approved,
+// and the pages the assertions treat as drafts made drafts again.
+const REVIEWED_LINE = /\nreviewed: [^\n]*\n/;
 function approve(slug: string) {
   const file = path.join(work!, 'src/content/docs', `${slug}.mdx`);
   const text = fs.readFileSync(file, 'utf8');
+  if (REVIEWED_LINE.test(text)) return;
   expect(text).toContain('\ndraft: true\n');
   fs.writeFileSync(file, text.replace('\ndraft: true\n', '\nreviewed: 2027-03-10, Test Approver\n'));
+}
+function makeDraft(slug: string) {
+  const file = path.join(work!, 'src/content/docs', `${slug}.mdx`);
+  const text = fs.readFileSync(file, 'utf8');
+  if (text.includes('\ndraft: true\n')) return;
+  expect(text).toMatch(REVIEWED_LINE);
+  fs.writeFileSync(file, text.replace(REVIEWED_LINE, '\ndraft: true\n'));
 }
 
 // The page's own content: the Markdown body, its Sources line and the footer's previous and next links.
@@ -25,6 +36,14 @@ beforeAll(() => {
   work = makeWorkCopy('approve', { content: true });
   approve('how-to/leave/request-leave');
   approve('rules/leave-in-hours');
+  for (const slug of [
+    'how-to/leave/cancel-or-change-leave',
+    'how-to/leave/read-your-leave-statement',
+    'how-to/leave/check-your-sick-pay',
+    'rules/the-leave-statement',
+    'rules/bank-holidays',
+    'rules/carry-over-and-toil',
+  ]) makeDraft(slug);
 }, 120_000);
 
 afterAll(() => removeWork(work));
