@@ -5,44 +5,30 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { HOW_TO_ORDER } from './how-to-order.mjs';
+import { isDraft, pageFiles, readFrontmatter } from './page-status.mjs';
 
 export { HOW_TO_ORDER };
 
-const PAGE = /\.mdx?$/;
-
-function frontmatter(file) {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(file, 'utf8'));
-  return match ? match[1] : '';
-}
-
-function field(fm, name) {
-  const match = new RegExp(`^${name}:\\s*(.+?)\\s*$`, 'm').exec(fm);
-  return match ? match[1].replace(/^(['"])(.*)\1$/, '$2') : undefined;
-}
-
-const isDraft = (fm) => field(fm, 'draft') === 'true';
-
-/** Page files under a folder, at any depth, skipping files that start with "_" (as the docs loader does). */
-function pageFiles(dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
-    const full = path.join(dir, d.name);
-    if (d.isDirectory()) return pageFiles(full);
-    return PAGE.test(d.name) && !d.name.startsWith('_') ? [full] : [];
-  });
-}
+/**
+ * @typedef {{ autogenerate: { directory: string } }} Autogenerate
+ * @typedef {{ label: string, slug?: string, link?: string, collapsed?: boolean, items?: (SidebarEntry | Autogenerate)[] }} SidebarEntry
+ */
 
 /**
  * @param {{ root?: string, withDrafts?: boolean, fixtures?: boolean }} options
  *   root: the docs folder; withDrafts: SHOW_DRAFTS=1; fixtures: FIXTURES=1 (the site tests' fixture pages).
+ * @returns {SidebarEntry[]}
  */
 export function buildSidebar({ root = 'src/content/docs', withDrafts = false, fixtures = false } = {}) {
-  const built = (file) => withDrafts || !isDraft(frontmatter(file));
+  /** @param {string} file */
+  const built = (file) => withDrafts || !isDraft(readFrontmatter(file));
   const hasBuilt = (dir) => pageFiles(path.join(root, dir)).some(built);
 
+  /** @returns {SidebarEntry | undefined} */
   const group = (label, directory, extra = {}) =>
     hasBuilt(directory) ? { label, ...extra, items: [{ autogenerate: { directory } }] } : undefined;
 
+  /** @returns {SidebarEntry | undefined} */
   const page = (label, slug) => {
     const file = ['.mdx', '.md'].map((ext) => path.join(root, slug + ext)).find((f) => fs.existsSync(f));
     return file && built(file) ? { label, slug } : undefined;
@@ -57,13 +43,13 @@ export function buildSidebar({ root = 'src/content/docs', withDrafts = false, fi
   folders.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   const howTo = folders
     .map((name) => {
-      const areas = [...new Set(pageFiles(path.join(howToDir, name)).map((f) => field(frontmatter(f), 'area')))];
+      const areas = [...new Set(pageFiles(path.join(howToDir, name)).map((f) => readFrontmatter(f).area))];
       if (areas.length !== 1 || !areas[0]) {
         throw new Error(`how-to/${name}: every page needs the same area (found ${areas.map(String).join(', ') || 'none'}).`);
       }
       return group(areas[0], `how-to/${name}`, { collapsed: true });
     })
-    .filter(Boolean);
+    .filter(defined);
 
   return [
     group('Start here', 'roles'),
@@ -74,5 +60,16 @@ export function buildSidebar({ root = 'src/content/docs', withDrafts = false, fi
     page('Glossary', 'glossary'),
     page('Who to ask', 'who-to-ask'),
     fixtures ? group('Test fixtures', '_fixtures') : undefined,
-  ].filter(Boolean);
+    // The review site's list of every page and whether it is approved (integrations/review-status.mjs).
+    withDrafts ? { label: 'Review status', link: '/review-status/' } : undefined,
+  ].filter(defined);
+}
+
+/**
+ * @template T
+ * @param {T | undefined} x
+ * @returns {x is T}
+ */
+function defined(x) {
+  return x !== undefined;
 }

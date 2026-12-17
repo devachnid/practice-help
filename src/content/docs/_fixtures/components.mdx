@@ -1,7 +1,8 @@
 ---
 title: Components
 description: Test fixture for the media and explanation components.
-sources: [LV-08a, LV-08b]
+kind: rule
+sources: [LV-08a, LV-08b, shift-central/leave/services/costing.py]
 ---
 
 import Shot from '../../../components/Shot.astro';
@@ -50,6 +51,12 @@ import Timeline from '../../../components/Timeline.astro';
   caption="An animated timeline."
   lanes={[{ label: 'Sick', segments: [{ from: '2027-02-01', to: '2027-02-28', label: 'Sick', tone: 'sick' }] }]}
 />
+
+## A wide table
+
+| Day | Starts | Ends | Break | Hours | Leave type | Balance before | Balance after | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Monday 15 March 2027 | 9:00 | 17:00 | 30 min | 7 h 30 min | Holiday | 210 h | 202 h 30 min | Booked by a manager |
 
 ## Sources
 

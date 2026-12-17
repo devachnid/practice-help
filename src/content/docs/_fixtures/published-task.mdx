@@ -4,6 +4,22 @@ description: Test fixture.
 kind: task
 roles: [employee]
 area: Test
+sources:
+  - shift-central/leave/views/request.py
+  - LV-01
 ---
 
-Fixture page.
+import Sources from '../../../components/Sources.astro';
+
+Fixture page. It names [the draft task](/_fixtures/draft-task/) and [the components page](/_fixtures/components/).
+
+## Related tasks
+
+- [Draft task](/_fixtures/draft-task/)
+
+## Related rules
+
+- [Draft task](/_fixtures/draft-task/)
+- [Components](/_fixtures/components/)
+
+<Sources />

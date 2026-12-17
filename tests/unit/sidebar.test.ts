@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildSidebar, HOW_TO_ORDER } from '../../integrations/sidebar.mjs';
+import { buildSidebar, HOW_TO_ORDER, type SidebarEntry } from '../../integrations/sidebar.mjs';
 
 let root: string | undefined;
 afterEach(() => {
@@ -20,7 +20,12 @@ function docs(files: Record<string, string>) {
   return root;
 }
 
-const labels = (items: { label: string }[]) => items.map((i) => i.label);
+const labels = (items: unknown[] | undefined) => (items ?? []).map((i) => (i as { label: string }).label);
+const section = (sidebar: SidebarEntry[], label: string) => {
+  const found = sidebar.find((s) => s.label === label);
+  if (!found) throw new Error(`no ${label} section`);
+  return found;
+};
 
 describe('buildSidebar', () => {
   const files = {
@@ -38,12 +43,13 @@ describe('buildSidebar', () => {
 
   it('has every section in order when drafts are shown', () => {
     const sidebar = buildSidebar({ root: docs(files), withDrafts: true });
-    expect(labels(sidebar)).toEqual(['Start here', 'Getting started', 'How-to', 'How it works', 'How the rules work', 'Glossary', 'Who to ask']);
-    expect(sidebar.find((s) => s.label === 'Glossary')).toEqual({ label: 'Glossary', slug: 'glossary' });
+    expect(labels(sidebar)).toEqual(['Start here', 'Getting started', 'How-to', 'How it works', 'How the rules work', 'Glossary', 'Who to ask', 'Review status']);
+    expect(section(sidebar, 'Glossary')).toEqual({ label: 'Glossary', slug: 'glossary' });
+    expect(section(sidebar, 'Review status')).toEqual({ label: 'Review status', link: '/review-status/' });
   });
 
   it('labels each how-to folder with its area, in reading order, collapsed', () => {
-    const howTo = buildSidebar({ root: docs(files), withDrafts: true }).find((s) => s.label === 'How-to');
+    const howTo = section(buildSidebar({ root: docs(files), withDrafts: true }), 'How-to');
     expect(howTo.items).toEqual([
       { label: 'Leave', collapsed: true, items: [{ autogenerate: { directory: 'how-to/leave' } }] },
       { label: 'Leave set-up', collapsed: true, items: [{ autogenerate: { directory: 'how-to/leave-admin' } }] },
@@ -54,7 +60,17 @@ describe('buildSidebar', () => {
   it('leaves out sections and pages with nothing built, so no slug names a missing page', () => {
     const sidebar = buildSidebar({ root: docs(files), withDrafts: false });
     expect(labels(sidebar)).toEqual(['How-to']);
-    expect(labels(sidebar[0].items)).toEqual(['Leave set-up']);
+    expect(labels(sidebar[0]!.items)).toEqual(['Leave set-up']);
+  });
+
+  it('reads draft as YAML, as Astro does (finding M8)', () => {
+    const dir = docs({ 'glossary.mdx': 'draft:   true   # until approved', 'who-to-ask.mdx': "draft: 'true'" });
+    // A comment after `true` is still a draft; the string 'true' is not (Astro's schema would refuse it).
+    expect(labels(buildSidebar({ root: dir }))).toEqual(['Who to ask']);
+  });
+
+  it('has no Review status link without drafts', () => {
+    expect(labels(buildSidebar({ root: docs(files) }))).not.toContain('Review status');
   });
 
   it('adds the test fixtures only when asked', () => {
@@ -72,7 +88,7 @@ describe('the real docs folder', () => {
   it('gives every how-to folder a readable label and a place in the order', () => {
     const folders = fs.readdirSync(path.join(real, 'how-to'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
     expect([...folders].sort()).toEqual([...HOW_TO_ORDER].sort());
-    const howTo = buildSidebar({ root: real, withDrafts: true }).find((s: { label: string }) => s.label === 'How-to');
-    for (const item of howTo.items) expect(item.label).toMatch(/^[A-Z][a-z]+( [a-z-]+)*$/);
+    const howTo = section(buildSidebar({ root: real, withDrafts: true }), 'How-to');
+    for (const label of labels(howTo.items)) expect(label).toMatch(/^[A-Z][a-z]+( [a-z-]+)*$/);
   });
 });

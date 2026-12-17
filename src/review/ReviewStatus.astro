@@ -1,0 +1,53 @@
+---
+// The review site's list of every content page and whether it is approved. Built only with SHOW_DRAFTS=1
+// (integrations/review-status.mjs injects the route), so it never exists in production.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { pageStatus } from '../../integrations/page-status.mjs';
+import { reviewSections } from '../../integrations/review-status.mjs';
+import { headingId } from '../lib/html';
+import { pageHref } from '../lib/pages';
+
+const sections = reviewSections(pageStatus({ withDrafts: true }));
+const all = sections.flatMap((s) => s.pages);
+const drafts = all.filter((p) => p.draft).length;
+---
+
+<StarlightPage frontmatter={{ title: 'Review status', description: 'Every page on the review site, and whether it is approved.', pagefind: false }}>
+  <p>
+    {all.length} pages: {all.length - drafts} approved, {drafts} still drafts. Only approved pages are on the live site.
+    The home page and the role pages are always live and are not listed.
+  </p>
+  <p>
+    To approve a page, follow "Review and approval" in the README. You can approve a section at a time. A link to a page
+    that is still a draft shows as plain text on the live site until that page is approved too.
+  </p>
+  {
+    sections.map((section) => (
+      <section aria-labelledby={headingId(section.label)}>
+        <h2 id={headingId(section.label)}>{section.label}</h2>
+        <div class="table-scroll" role="region" tabindex="0" aria-label={`Table: ${section.label}`}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Page</th>
+                <th scope="col">Status</th>
+                <th scope="col">Reviewed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {section.pages.map((p) => (
+                <tr>
+                  <td>
+                    <a href={pageHref(p.slug)}>{p.title}</a>
+                  </td>
+                  <td>{p.draft ? 'Draft' : 'Approved'}</td>
+                  <td>{p.reviewed ?? '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+</StarlightPage>

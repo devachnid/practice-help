@@ -1,0 +1,71 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildIn, makeWorkCopy, removeWork } from './helpers/temp-build';
+
+// Finding C1: approving one real page, whose links mostly point at drafts, must not fail the production
+// build. This approves two pages in a throwaway copy of the real content (never in src/) and builds it as
+// Vercel's production project does: no SHOW_DRAFTS, no FIXTURES.
+let work: string | undefined;
+
+function approve(slug: string) {
+  const file = path.join(work!, 'src/content/docs', `${slug}.mdx`);
+  const text = fs.readFileSync(file, 'utf8');
+  expect(text).toContain('\ndraft: true\n');
+  fs.writeFileSync(file, text.replace('\ndraft: true\n', '\nreviewed: 2027-03-10, Test Approver\n'));
+}
+
+// The page's own content: the Markdown body, its Sources line and the footer's previous and next links.
+const main = (slug: string) => {
+  const page = fs.readFileSync(path.join(work!, 'dist', slug, 'index.html'), 'utf8');
+  return page.slice(page.indexOf('class="sl-markdown-content"'), page.indexOf('</main>'));
+};
+
+beforeAll(() => {
+  work = makeWorkCopy('approve', { content: true });
+  approve('how-to/leave/request-leave');
+  approve('rules/leave-in-hours');
+}, 120_000);
+
+afterAll(() => removeWork(work));
+
+describe('approving a page that links to drafts', () => {
+  it('builds for production, with links to drafts as plain text', () => {
+    const { ok, output } = buildIn(work!, { FIXTURES: '' });
+    expect(ok, output).toBe(true);
+    const built = fs.readdirSync(path.join(work!, 'dist/how-to/leave'));
+    expect(built).toEqual(['request-leave']);
+
+    const page = main('how-to/leave/request-leave');
+    // The approved rules page stays a link; the three draft rules leave the Related rules list.
+    expect(page).toContain('<a href="/rules/leave-in-hours/">Leave in hours</a>');
+    for (const draft of ['/rules/the-leave-statement/', '/rules/bank-holidays/', '/rules/carry-over-and-toil/']) {
+      expect(page).not.toContain(`href="${draft}"`);
+    }
+    expect(page).not.toContain('Carry-over and TOIL');
+    // Finding M7: only the pictures and clips of built pages ship. No fixture or smoke-test capture, no
+    // picture of a draft page, and every picture left is used by a built page.
+    expect(fs.existsSync(path.join(work!, 'dist/_fixtures'))).toBe(false);
+    const assets = fs.readdirSync(path.join(work!, 'dist/_astro'));
+    const media = assets.filter((n) => /\.(webp|mp4|png|jpe?g)$/.test(n));
+    expect(media.filter((n) => /^(sample|menu|hr-home|sc-home|see-your-shifts-1)\./.test(n))).toEqual([]);
+    expect(media.some((n) => n.startsWith('request-leave-1.'))).toBe(true);
+    const html = page + fs.readFileSync(path.join(work!, 'dist/rules/leave-in-hours/index.html'), 'utf8');
+    for (const n of media) expect(html.includes(n), n).toBe(true);
+
+    // No link in the page body points at a page the build left out.
+    const hrefs = [...page.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]);
+    for (const href of hrefs.filter((h) => !h.startsWith('/_astro/'))) {
+      const out = path.join(work!, 'dist', href, 'index.html');
+      expect(fs.existsSync(out), href).toBe(true);
+    }
+  }, 300_000);
+
+  it('builds for the review site too, where its links to drafts stay links', () => {
+    const { ok, output } = buildIn(work!, { FIXTURES: '', SHOW_DRAFTS: '1', OUT_DIR: 'dist-drafts' });
+    expect(ok, output).toBe(true);
+    const page = fs.readFileSync(path.join(work!, 'dist-drafts/how-to/leave/request-leave/index.html'), 'utf8');
+    expect(page).toContain('href="/rules/carry-over-and-toil/"');
+    expect(page).not.toContain('Draft: not yet approved');
+  }, 300_000);
+});

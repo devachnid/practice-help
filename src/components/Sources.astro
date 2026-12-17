@@ -1,8 +1,13 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import { showDrafts } from '../lib/pages';
+import { sourcesShown } from '../lib/sources';
 
-const sources: string[] = Astro.locals.starlightRoute.entry.data.sources ?? [];
+// Reviewers (SHOW_DRAFTS=1) see every source, file paths included. Staff see only the requirement IDs, on
+// rules pages, and the app commits the page was checked against.
+const { sources = [], kind } = Astro.locals.starlightRoute.entry.data;
+const shown = sourcesShown(sources, { kind, reviewer: showDrafts() });
 
 interface Pin { commit?: string }
 let pins: Record<string, Pin> | undefined;
@@ -17,7 +22,7 @@ const hr = short(pins?.['practice-hr']);
 ---
 
 <p class="sources">
-  {sources.length > 0 && <>Based on: {sources.join(', ')}. </>}
+  {shown.length > 0 && <>Based on: {shown.join(', ')}. </>}
   {
     shift && hr ? (
       <>Checked against Shift Central {shift} and Practice HR {hr}.</>
