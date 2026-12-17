@@ -6,6 +6,13 @@ import { expect, test } from '@playwright/test';
 // project), since the default build leaves them out. Move a page across when it is approved.
 const PAGES = ['/', '/_fixtures/components/'];
 const DRAFT_PAGES = [
+  '/',
+  '/roles/employee/',
+  '/roles/line-manager/',
+  '/roles/hr-manager/',
+  '/roles/practice-manager/',
+  '/glossary/',
+  '/who-to-ask/',
   '/how-it-works/two-apps-one-system/',
   '/getting-started/sign-in/',
   '/getting-started/add-a-passkey/',
@@ -84,7 +91,7 @@ for (const scheme of ['light', 'dark'] as const) {
     ...PAGES.map((u) => [u, 'default'] as const),
     ...DRAFT_PAGES.map((u) => [u, 'drafts'] as const),
   ]) {
-    test(`${url} has no axe violations (${scheme})`, async ({ page }, testInfo) => {
+    test(`${url} has no axe violations (${scheme}, ${project} build)`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== project, `checked in the ${project} build`);
       await page.emulateMedia({ colorScheme: scheme });
       await page.addInitScript((s) => localStorage.setItem('starlight-theme', s), scheme);

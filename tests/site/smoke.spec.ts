@@ -33,3 +33,48 @@ test.describe('Content Security Policy', () => {
     expect(messages.filter((t) => t.includes('Content Security Policy'))).toEqual([]);
   });
 });
+
+const ROLES = ['employee', 'line-manager', 'hr-manager', 'practice-manager'];
+
+test('favicon is served', async ({ request }) => {
+  const res = await request.get('/favicon.svg');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('image/svg+xml');
+});
+
+test('every link on the home page opens a page', async ({ page, request }) => {
+  await page.goto('/');
+  const hrefs = await page.locator('main a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+  for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+});
+
+// Role pages, the rules and most content are drafts until approved, so these run against the SHOW_DRAFTS=1 build.
+test.describe('with drafts shown', () => {
+  test.beforeEach(({}, testInfo) => test.skip(testInfo.project.name !== 'drafts'));
+
+  test('the home page has a role card for each role', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.locator('main .sl-link-card a[href^="/roles/"]');
+    await expect(cards).toHaveCount(ROLES.length);
+    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(ROLES.map((r) => `/roles/${r}/`));
+  });
+
+  test('a search for "leave" finds pages', async ({ page }) => {
+    await page.goto('/');
+    const count = await page.evaluate(async () => {
+      const pagefind = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+      return (await pagefind.search('leave')).results.length;
+    });
+    expect(count).toBeGreaterThan(0);
+  });
+
+  test('at 390 px the menu opens and lists How the rules work', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/roles/employee/');
+    const sidebar = page.locator('#starlight__sidebar');
+    await expect(sidebar).toBeHidden();
+    await page.locator('button.sl-menu-button').click();
+    await expect(sidebar).toBeVisible();
+    await expect(sidebar.getByText('How the rules work', { exact: true })).toBeVisible();
+  });
+});

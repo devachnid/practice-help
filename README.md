@@ -40,6 +40,8 @@ npm run capture                  # run the capture scenarios
 
 - [STYLE.md](STYLE.md): how pages are written.
 - [Design spec](docs/superpowers/specs/2026-12-17-help-site-design.md): what the site is for and how it is organised.
+- The sidebar is built from the folders by `integrations/sidebar.mjs`. A how-to folder is labelled with the `area` its pages share; a new folder also goes in `HOW_TO_ORDER` there. Sections with nothing approved are left out of the live site.
+- The home page cards and the role pages' task and reading lists are built from each page's `kind` and `roles`, and list approved pages only.
 
 ## Deploy
 

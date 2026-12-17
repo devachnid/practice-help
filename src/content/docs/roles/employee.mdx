@@ -1,0 +1,29 @@
+---
+title: Employee
+description: Your shifts, your leave and your HR record.
+kind: page
+sidebar:
+  order: 1
+tableOfContents: false
+sources:
+  - shift-central/docs/admin/access.md
+  - practice-hr/docs/admin/sign-in.md
+draft: true
+---
+
+import PageLinks from '../../../components/PageLinks.astro';
+import ReadingList from '../../../components/ReadingList.astro';
+import Sources from '../../../components/Sources.astro';
+import TaskList from '../../../components/TaskList.astro';
+
+In **Shift Central** you see the rota and your shifts, request leave, claim open shifts and read messages. **My leave** shows what you have left.
+
+In **Practice HR** you see your own record, sign the practice's policies, upload evidence HR asks for and record your training.
+
+<TaskList role="employee" heading="Your tasks" />
+
+<ReadingList role="employee" />
+
+<PageLinks heading="Also useful" ids={['who-to-ask', 'glossary']} />
+
+<Sources />

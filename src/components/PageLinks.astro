@@ -1,0 +1,13 @@
+---
+// A headed list of links to named pages, leaving out any that are not built (drafts in production).
+import LinkSection from './LinkSection.astro';
+import { pagesById, publishedPages } from '../lib/pages';
+
+interface Props {
+  heading: string;
+  ids: string[];
+}
+const { heading, ids } = Astro.props;
+---
+
+<LinkSection heading={heading} pages={pagesById(await publishedPages(), ids)} />

@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import inlineScriptHashes from './integrations/inline-script-hashes.mjs';
 import { chooseOutDir } from './integrations/out-dir.mjs';
+import { buildSidebar } from './integrations/sidebar.mjs';
 
 export default defineConfig({
   // Always ./dist, with or without SHOW_DRAFTS (Vercel serves dist). Only the local site tests
@@ -37,7 +38,14 @@ export default defineConfig({
       locales: { root: { label: 'English', lang: 'en-GB' } },
       components: { PageTitle: './src/components/PageTitle.astro' },
       customCss: ['./src/styles/brand.css'],
-      head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+      // The practice's emblem, copied from practice-apps/public (the front door uses the same three files).
+      favicon: '/favicon.svg',
+      head: [
+        { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+      ],
+      sidebar: buildSidebar({ withDrafts: process.env.SHOW_DRAFTS === '1', fixtures: process.env.FIXTURES === '1' }),
       plugins: [starlightLinksValidator()],
     }),
   ],

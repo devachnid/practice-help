@@ -1,6 +1,31 @@
 ---
 title: Practice Help
-description: Help for the practice's staff apps.
+description: How to use Shift Central and Practice HR, and why they work the way they do.
+template: splash
+kind: page
+hero:
+  tagline: How to use Shift Central and Practice HR, and why they work the way they do.
 ---
 
-This site is being built.
+import RoleCards from '../../components/RoleCards.astro';
+import SectionCards from '../../components/SectionCards.astro';
+
+<RoleCards />
+
+Looking for something else? Use **Search** (the magnifying glass on a phone) at the top of any page.
+
+<SectionCards
+  heading="Understand the apps"
+  sections={[
+    {
+      dir: 'how-it-works',
+      title: 'How it works',
+      description: 'How the two apps fit together, who can do what, and why you can’t change some details where you see them.',
+    },
+    {
+      dir: 'rules',
+      title: 'How the rules work',
+      description: 'Why a balance, a day’s cost or a sick pay figure is what it is, with worked examples.',
+    },
+  ]}
+/>

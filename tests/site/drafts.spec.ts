@@ -35,7 +35,8 @@ test.describe('default build', () => {
   });
 
   test('sidebar and search have the published task but not the draft', async ({ page }) => {
-    await page.goto('/');
+    // The home page is a splash page with no sidebar, so read it from a fixture page.
+    await page.goto('/_fixtures/published-task/');
     const nav = page.locator('nav[aria-label="Main"]');
     await expect(nav.locator('a', { hasText: 'Published task' })).toHaveCount(1);
     await expect(nav.locator('a', { hasText: 'Draft task' })).toHaveCount(0);
@@ -54,7 +55,8 @@ test.describe('drafts build', () => {
   });
 
   test('sidebar and search have both tasks', async ({ page }) => {
-    await page.goto('/');
+    // The home page is a splash page with no sidebar, so read it from a fixture page.
+    await page.goto('/_fixtures/published-task/');
     const nav = page.locator('nav[aria-label="Main"]');
     await expect(nav.locator('a', { hasText: 'Published task' })).toHaveCount(1);
     await expect(nav.locator('a', { hasText: 'Draft task' })).toHaveCount(1);

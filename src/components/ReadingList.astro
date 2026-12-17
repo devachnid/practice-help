@@ -1,0 +1,15 @@
+---
+// "Worth understanding" on a role page: the built concept and rules pages for the role.
+import LinkSection from './LinkSection.astro';
+import { publishedPages, readingFor } from '../lib/pages';
+import type { Role } from '../lib/roles';
+
+interface Props {
+  role: Role;
+  /** Page ids to put at the top, in this order. */
+  first?: string[];
+}
+const { role, first = [] } = Astro.props;
+---
+
+<LinkSection heading="Worth understanding" pages={readingFor(await publishedPages(), role, first)} />

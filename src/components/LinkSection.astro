@@ -1,0 +1,27 @@
+---
+// A headed list of page links with their descriptions. Renders nothing when there are no pages.
+import { pageHref, type PageLike } from '../lib/pages';
+
+interface Props {
+  heading: string;
+  pages: PageLike[];
+}
+const { heading, pages } = Astro.props;
+const id = heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+{
+  pages.length > 0 && (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{heading}</h2>
+      <ul>
+        {pages.map((page) => (
+          <li>
+            <a href={pageHref(page.id)}>{page.data.title}</a>
+            {page.data.description && <>: {page.data.description}</>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

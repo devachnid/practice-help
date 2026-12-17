@@ -1,0 +1,26 @@
+---
+// The home page's "I am a…" cards: one per role page that is built, so a draft never leaves a dead link.
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { pageHref, publishedPages, rolePages } from '../lib/pages';
+import { escapeHtml } from '../lib/html';
+
+const cards = rolePages(await publishedPages());
+---
+
+{
+  cards.length > 0 && (
+    <section class="role-cards" aria-labelledby="i-am-a">
+      <h2 id="i-am-a">I am a…</h2>
+      <CardGrid>
+        {cards.map(({ role, page }) => (
+          <LinkCard
+            href={pageHref(page.id)}
+            title={escapeHtml(page.data.title)}
+            description={page.data.description ? escapeHtml(page.data.description) : undefined}
+            data-role={role}
+          />
+        ))}
+      </CardGrid>
+    </section>
+  )
+}

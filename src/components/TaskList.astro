@@ -4,10 +4,15 @@ import type { Role } from '../lib/roles';
 
 interface Props {
   role: Role;
+  /** Optional h2 above the list, shown only when the list has tasks. */
+  heading?: string;
 }
-const groups = [...(await tasksFor(Astro.props.role))].sort(([a], [b]) => a.localeCompare(b, 'en-GB'));
+const { role, heading } = Astro.props;
+const groups = [...(await tasksFor(role))].sort(([a], [b]) => a.localeCompare(b, 'en-GB'));
+const id = heading?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
+{heading && groups.length > 0 && <h2 id={id}>{heading}</h2>}
 {
   groups.map(([area, pages]) => (
     <section class="task-area">
