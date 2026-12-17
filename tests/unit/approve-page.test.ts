@@ -50,8 +50,15 @@ describe('approving a page that links to drafts', () => {
     const media = assets.filter((n) => /\.(webp|mp4|png|jpe?g)$/.test(n));
     expect(media.filter((n) => /^(sample|menu|hr-home|sc-home|see-your-shifts-1)\./.test(n))).toEqual([]);
     expect(media.some((n) => n.startsWith('request-leave-1.'))).toBe(true);
-    const html = page + fs.readFileSync(path.join(work!, 'dist/rules/leave-in-hours/index.html'), 'utf8');
+    // Every picture left is used by some built page (pages approved for real are built here too).
+    const htmlFiles = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? htmlFiles(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : [],
+      );
+    const html = htmlFiles(path.join(work!, 'dist')).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
     for (const n of media) expect(html.includes(n), n).toBe(true);
+    // No picture of a page that is still a draft here.
+    expect(media.some((n) => n.startsWith('cancel-or-change-leave-'))).toBe(false);
 
     // No link in the page body points at a page the build left out.
     const hrefs = [...page.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]);

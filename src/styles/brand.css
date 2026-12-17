@@ -84,3 +84,21 @@
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: 2px;
 }
+
+/* Wide screens: Starlight gives "On this page" half of all spare width (600 px at 1920 px).
+   Hold it at a fixed width and give the room to the page instead, centred in its pane. */
+@media (min-width: 72rem) {
+  :root {
+    --toc-width: 16rem;
+    --sl-content-width: 50rem;
+  }
+
+  .right-sidebar-container {
+    width: var(--toc-width);
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--toc-width));
+  }
+}
