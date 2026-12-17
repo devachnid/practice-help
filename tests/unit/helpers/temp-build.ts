@@ -12,6 +12,7 @@ export const root = path.resolve(__dirname, '../../..');
 export function makeWorkCopy(prefix: string): string {
   const work = fs.mkdtempSync(path.join(root, `.tmp-${prefix}-`));
   for (const f of ['astro.config.mjs', 'package.json', 'tsconfig.json']) fs.copyFileSync(path.join(root, f), path.join(work, f));
+  fs.cpSync(path.join(root, 'integrations'), path.join(work, 'integrations'), { recursive: true });
   const under = (p: string, dir: string) => p === dir || p.startsWith(dir + path.sep);
   const docs = path.join(root, 'src/content/docs');
   const captures = path.join(root, 'src/assets/captures');
