@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../fixtures';
-import { clip, highlight, highlightBoth, shot, spanRect } from '../helpers';
+import { CLIP_HOLD_BEFORE, clip, clipCaption, clipResult, clipStep, highlight, highlightBoth, shot, spanRect } from '../helpers';
 import { appShell, resetApps, runSync, stopApps } from '../apps';
 import { PERSONAS } from '../personas';
 
@@ -37,23 +37,39 @@ test('request-leave: a whole day, a half day and by the hour, then sent', async 
   await clip(
     'leave/request-leave-1',
     async (page) => {
+      // Each change is outlined with a caption that matches the page's step, held,
+      // made, and then its result is outlined and held (the owner found the first,
+      // 10-second version too fast to follow).
       await page.goto('/time-off/request/');
-      await page.waitForTimeout(600);
-      await page.getByLabel('Type of time off').selectOption({ label: 'Holiday' });
-      await page.getByLabel('First day off').fill('2027-03-18');
-      await reloads(page, () => page.getByLabel('Last day off').fill('2027-03-18'));
+      const type = page.getByLabel('Type of time off');
+      const first = page.getByLabel('First day off');
+      const last = page.getByLabel('Last day off');
+      const include = page.getByLabel('Days to include');
       const table = page.locator('.preview-table');
-      await table.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(2500);
-      await reloads(page, () => page.getByLabel('Days to include').selectOption({ label: 'Morning' }));
-      await table.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(2500);
-      await reloads(page, () => page.getByLabel('Start').fill('14:00'));
-      await reloads(page, () => page.getByLabel('Finish').fill('16:15'));
-      await reloads(page, () => page.getByLabel('Days to include').selectOption({ label: 'Times' }));
+      await clipCaption(page, 'Request time off: one day, Thursday 18 March');
+      await page.waitForTimeout(CLIP_HOLD_BEFORE);
+      await clipStep(page, type, '2. Choose the Type of time off: Holiday', () => type.selectOption({ label: 'Holiday' }));
+      await clipStep(page, first, '3. First day off: 18 March', () => first.fill('2027-03-18'));
+      await clipStep(page, last, '3. Last day off: the same date, for one day', () =>
+        reloads(page, () => last.fill('2027-03-18')),
+      );
+      await expect(table).toContainText('7 h 30 min');
+      await clipResult(page, table, 'A whole day costs 7 h 30 min');
+      await clipStep(page, include, '4. Days to include: Morning', () =>
+        reloads(page, () => include.selectOption({ label: 'Morning' })),
+      );
+      await expect(table).toContainText('3 h 45 min');
+      await clipResult(page, table, 'A morning costs 3 h 45 min');
+      const start = page.getByLabel('Start');
+      const finish = page.getByLabel('Finish');
+      await clipStep(page, start, '4. For Times, give the Start: 14:00', () => reloads(page, () => start.fill('14:00')));
+      await clipStep(page, finish, '4. …and the Finish: 16:15', () => reloads(page, () => finish.fill('16:15')));
+      await clipStep(page, include, '4. Days to include: Times', () =>
+        reloads(page, () => include.selectOption({ label: 'Times' })),
+      );
       await expect(table).toContainText('2 h 15 min');
-      await page.getByRole('button', { name: 'Send request' }).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(3000);
+      await clipResult(page, table, '14:00 to 16:15 costs 2 h 15 min');
+      await clipResult(page, page.getByRole('button', { name: 'Send request' }), '5. Check the cost, then Send request', 3200);
     },
     'employee',
     'sc',

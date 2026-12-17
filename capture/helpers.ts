@@ -9,7 +9,7 @@ import type { PersonaKey } from './personas';
 
 export const OUT_DIR = join(ROOT, 'src', 'assets', 'captures');
 export const RAW_DIR = join(WORK_DIR, 'raw');
-export const MAX_CLIP_SECONDS = 15;
+export const MAX_CLIP_SECONDS = 40;
 export const FIXED_TIME = new Date('2027-03-03T10:00:00Z');
 export const DESKTOP = { width: 1280, height: 800 };
 export const HIGHLIGHT_COLOUR = '#E8A33D';
@@ -204,11 +204,61 @@ async function drawHighlight(page: Page, box: Box, label?: string, opts: Highlig
   );
 }
 
+/** Clips only: a caption bar along the foot of the view, saying what the
+ *  viewer is watching ("3. Choose the First day off"). It is a highlight
+ *  overlay, so clearHighlights() removes it and a page reload drops it. */
+export async function clipCaption(page: Page, text: string, avoid?: Locator): Promise<void> {
+  // At the foot of the view, unless that would cover `avoid`: then at the top.
+  const box = avoid ? await avoid.boundingBox() : null;
+  const vp = page.viewportSize() ?? DESKTOP;
+  const atTop = box !== null && box.y + box.height > vp.height - 110;
+  await page.evaluate(
+    ({ text, attr, atTop }) => {
+      const d = document.createElement('div');
+      d.setAttribute(attr, '');
+      d.setAttribute('aria-hidden', 'true');
+      d.style.cssText =
+        `position:fixed;left:50%;${atTop ? 'top' : 'bottom'}:24px;transform:translateX(-50%);max-width:90%;z-index:2147483647;` +
+        'pointer-events:none;background:#06283D;color:#fff;border-radius:8px;padding:10px 18px;' +
+        'font:600 20px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);';
+      d.textContent = text;
+      document.body.appendChild(d);
+    },
+    { text, attr: HL_ATTR, atTop },
+  );
+}
+
+/** Pauses in a clip, in milliseconds: long enough to read a caption and see
+ *  where the next change happens, then to see what it changed. */
+export const CLIP_HOLD_BEFORE = 1600;
+export const CLIP_HOLD_AFTER = 2800;
+
+/** Clips only: one step, slow enough to follow. Outlines `target` with the
+ *  caption, holds, then runs `action` (which may reload the page). */
+export async function clipStep(page: Page, target: Locator, caption: string, action: () => Promise<unknown>): Promise<void> {
+  await clearHighlights(page);
+  await highlight(page, target);
+  await clipCaption(page, caption, target);
+  await page.waitForTimeout(CLIP_HOLD_BEFORE);
+  await action();
+  await clearHighlights(page);
+}
+
+/** Clips only: outlines what a step changed (a cost, a total) with a caption,
+ *  and holds on it. */
+export async function clipResult(page: Page, target: Locator, caption: string, ms = CLIP_HOLD_AFTER): Promise<void> {
+  await clearHighlights(page);
+  await highlight(page, target);
+  await clipCaption(page, caption, target);
+  await page.waitForTimeout(ms);
+  await clearHighlights(page);
+}
+
 export async function clearHighlights(page: Page): Promise<void> {
   await page.evaluate((attr) => document.querySelectorAll(`[${attr}]`).forEach((e) => e.remove()), HL_ATTR);
 }
 
-/** Records fn as a clip: <name>.mp4 (H.264, no audio, at most 15 s) and
+/** Records fn as a clip: <name>.mp4 (H.264, no audio, at most 40 s) and
  *  <name>.poster.webp from its last frame. Pass phone: true for an iPhone 13 view. */
 export async function clip(
   name: string,

@@ -38,12 +38,12 @@ describe('ffmpegArgs', () => {
 });
 
 describe('checkDuration', () => {
-  it('accepts up to 15 seconds', () => {
-    expect(() => checkDuration(15, 'x')).not.toThrow();
-    expect(MAX_CLIP_SECONDS).toBe(15);
+  it('accepts up to 40 seconds', () => {
+    expect(() => checkDuration(40, 'x')).not.toThrow();
+    expect(MAX_CLIP_SECONDS).toBe(40);
   });
-  it('throws over 15 seconds', () => {
-    expect(() => checkDuration(15.5, 'x')).toThrow('longer than 15 seconds');
+  it('throws over 40 seconds', () => {
+    expect(() => checkDuration(40.5, 'x')).toThrow('longer than 40 seconds');
   });
 });
 

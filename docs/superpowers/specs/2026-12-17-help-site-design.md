@@ -259,7 +259,8 @@ A `STYLE.md` in the repo, short:
    - Highlight boxes are drawn by an injected overlay, never by editing images.
    - Clips are recorded with Playwright video, trimmed and converted with ffmpeg
      to MP4 (H.264) plus a poster frame. They are silent, loop, autoplay muted, have
-     controls, and are at most about 15 seconds.
+     controls, and are at most about 40 seconds. Each step is outlined with a caption
+     and held long enough to follow (the owner found 15-second clips too fast).
 6. **Output** goes to `src/assets/captures/<area>/<name>.(webp|mp4)`, committed.
    The site build never runs the apps.
 7. **Rules diagrams** (timelines, flows) are hand-made SVG or Mermaid in the
