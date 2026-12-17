@@ -1,4 +1,4 @@
-import type { AppName } from './apps';
+import { CAPTURE_NOW, type AppName } from './apps';
 
 /** One change to the demo data: in `model.field`, a value equal to `from`
  *  (match "exact") or containing it (match "contains") gets `from` replaced by `to`. */
@@ -51,5 +51,20 @@ export function tidyScript(rules: TidyRule[]): string {
     '    else:',
     '        n += qs.filter(**{f + "__contains": r["from"]}).update(**{f: Replace(F(f), Value(r["from"]), Value(r["to"]))})',
     'print(n)',
+  ].join('\n');
+}
+
+/** Python for `manage.py shell -c` (Shift Central): sets every seeded message's
+ *  sent time to CAPTURE_NOW exactly. The seed writes it a few real seconds after
+ *  10:00, and a scenario's own message is stamped 10:00 plus the seconds since the
+ *  apps started, so which one listed first (newest first) depended on timing. At
+ *  exactly 10:00 a seeded message is always older; both still show "10:00".
+ *  Runs before the snapshot, so it only touches seeded rows. A second run changes nothing. */
+export function settleMessagesScript(now: string = CAPTURE_NOW): string {
+  return [
+    'from datetime import datetime',
+    'from messaging.models import Message',
+    `NOW = datetime.fromisoformat(${JSON.stringify(now)})`,
+    'print(Message.objects.exclude(created_at=NOW).update(created_at=NOW))',
   ].join('\n');
 }

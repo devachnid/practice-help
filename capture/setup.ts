@@ -6,7 +6,7 @@ import {
   ANCHOR_FILE, APP_NAMES, APPS_JSON, SNAPSHOT_DIR, WORK_DIR,
   envLines, manage, paths, readPins, startApp, stopApp, type AppName, type Pins,
 } from './apps';
-import { TIDY_RULES, tidyScript } from './tidy';
+import { TIDY_RULES, settleMessagesScript, tidyScript } from './tidy';
 
 const repin = process.argv.includes('--repin');
 const EMAIL_BASE = 'staff@example.org';
@@ -106,6 +106,7 @@ async function main() {
   for (const app of APP_NAMES) {
     console.log(`${app}: ${lastLine(manageOk(app, ['shell', '-c', tidyScript(TIDY_RULES[app])]))} rows changed`);
   }
+  console.log(`shift-central: ${lastLine(manageOk('shift-central', ['shell', '-c', settleMessagesScript()]))} seeded messages set to 10:00`);
 
   log('Snapshot');
   rmSync(SNAPSHOT_DIR, { recursive: true, force: true });

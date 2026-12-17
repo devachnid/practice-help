@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { TIDY_RULES, tidyScript, type TidyRule } from '../../capture/tidy';
+import { TIDY_RULES, settleMessagesScript, tidyScript, type TidyRule } from '../../capture/tidy';
+import { CAPTURE_NOW } from '../../capture/apps';
 
 const all: TidyRule[] = [...TIDY_RULES['shift-central'], ...TIDY_RULES['practice-hr']];
 
@@ -54,5 +55,17 @@ describe('tidyScript', () => {
     expect(script).toContain('.update(');
     expect(script).not.toMatch(/\.save\(|\.delete\(/);
     expect(script.trim().split('\n').pop()).toBe('print(n)');
+  });
+});
+
+describe('settleMessagesScript', () => {
+  const script = settleMessagesScript();
+  it('stamps the seeded messages at the capture time exactly, so a scenario message is always newer', () => {
+    expect(script).toContain(`datetime.fromisoformat("${CAPTURE_NOW}")`);
+    expect(script).toContain('Message.objects.exclude(created_at=NOW).update(created_at=NOW)');
+  });
+  it('changes data with a queryset update only and prints the row count', () => {
+    expect(script).not.toMatch(/\.save\(|\.delete\(/);
+    expect(script.trim().split('\n').pop()).toMatch(/^print\(/);
   });
 });
