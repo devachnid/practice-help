@@ -116,6 +116,53 @@ test.describe('components fixture', () => {
     const seg = page.locator('.timeline').nth(1).locator('rect.seg').first();
     expect(await seg.evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
     expect(await seg.evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+    // Nothing to replay when nothing moves.
+    await expect(page.locator('.timeline.animate button.replay')).toBeHidden();
+    await ctx.close();
+  });
+
+  test('animated Timeline waits until it is in view, then plays', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 400 });
+    await page.goto(PAGE);
+    const tl = page.locator('.timeline.animate');
+    await expect(tl).toHaveClass(/\bwaiting\b/);
+    await expect(tl).not.toHaveClass(/\bplaying\b/);
+    await tl.scrollIntoViewIfNeeded();
+    await expect(tl).toHaveClass(/\bplaying\b/);
+    await expect(tl).not.toHaveClass(/\bwaiting\b/);
+  });
+
+  test('Replay plays the animated Timeline again', async ({ page }) => {
+    await page.goto(PAGE);
+    const tl = page.locator('.timeline.animate');
+    await tl.scrollIntoViewIfNeeded();
+    await expect(tl).toHaveClass(/\bplaying\b/);
+    const replay = tl.getByRole('button', { name: 'Replay' });
+    await expect(replay).toBeVisible();
+    const seg = tl.locator('rect.seg').first();
+    // Let the first play finish.
+    await expect.poll(() => seg.evaluate((e) => e.getAnimations().map((a) => a.playState).join(','))).not.toContain('running');
+    const after = await replay.evaluate(async (button) => {
+      (button as HTMLButtonElement).click();
+      await new Promise(requestAnimationFrame);
+      const rect = button.closest('.timeline')!.querySelector('rect.seg')!;
+      return rect.getAnimations().map((a) => a.playState).join(',');
+    });
+    expect(after).toContain('running');
+  });
+
+  test('a Timeline that does not animate has no Replay button', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('.timeline').first().locator('button')).toHaveCount(0);
+  });
+
+  test('animated Timeline shows every segment without JavaScript', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto(`http://localhost:4321${PAGE}`);
+    const tl = page.locator('.timeline.animate');
+    expect(await tl.locator('rect.seg').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+    await expect(tl.locator('button.replay')).toBeHidden();
     await ctx.close();
   });
 

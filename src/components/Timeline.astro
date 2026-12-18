@@ -96,8 +96,40 @@ const bars = lanes.flatMap((lane, li) =>
       ))}
     </ul>
   )}
-  <p class="caption" id={captionId} aria-hidden="true">{caption}</p>
+  <div class="foot">
+    <p class="caption" id={captionId} aria-hidden="true">{caption}</p>
+    {animate && (
+      <button type="button" class="replay" hidden><span aria-hidden="true">↻</span> Replay</button>
+    )}
+  </div>
 </div>
+
+<script>
+  // An animated timeline plays when it is first scrolled into view, so it is not over before
+  // the reader reaches it, and Replay plays it again. With motion turned off, or no JavaScript,
+  // every bar simply shows and there is no button.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const timeline of document.querySelectorAll<HTMLElement>('.timeline.animate')) {
+      const play = () => {
+        timeline.classList.remove('waiting', 'playing');
+        void timeline.offsetWidth; // restart the CSS animation
+        timeline.classList.add('playing');
+      };
+      timeline.classList.add('waiting');
+      const replay = timeline.querySelector<HTMLButtonElement>('button.replay');
+      if (replay) {
+        replay.hidden = false;
+        replay.addEventListener('click', play);
+      }
+      const seen = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        seen.disconnect();
+        play();
+      }, { threshold: 0.5 });
+      seen.observe(timeline);
+    }
+  }
+</script>
 
 <style>
   .timeline {
@@ -167,8 +199,15 @@ const bars = lanes.flatMap((lane, li) =>
   .tone-half { fill: #e3f0b5; stroke-dasharray: 5 2; }
   .tone-ssp { fill: #f6dda8; stroke-dasharray: 2 2; }
   .tone-neutral { fill: #d5dee3; }
-  .caption {
+  .foot {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
     margin-top: 0.4rem;
+  }
+  .caption {
+    flex: 1;
+    margin: 0;
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-2);
   }
@@ -177,13 +216,33 @@ const bars = lanes.flatMap((lane, li) =>
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  .animate :is(.seg, .seg-label) {
-    animation: reveal 0.4s ease-out both;
-    animation-delay: calc(var(--i) * 0.35s);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .animate :is(.seg, .seg-label) {
-      animation: none;
+  @media (prefers-reduced-motion: no-preference) {
+    .animate.waiting :is(.seg, .seg-label) {
+      opacity: 0;
     }
+    .animate.playing :is(.seg, .seg-label) {
+      animation: reveal 0.6s ease-out both;
+      animation-delay: calc(var(--i) * 0.6s);
+    }
+  }
+  .replay {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.75rem;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-text-accent);
+    background: transparent;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .replay:hover {
+    border-color: var(--sl-color-text-accent);
+  }
+  .replay[hidden] {
+    display: none;
   }
 </style>
