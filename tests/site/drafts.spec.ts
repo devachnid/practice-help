@@ -114,7 +114,11 @@ test.describe('drafts build', () => {
     expect(res?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name: 'Review status' })).toBeVisible();
     const rules = page.getByRole('region', { name: 'Table: How the rules work' });
-    await expect(rules.getByRole('row', { name: /Sick pay Draft/ })).toHaveCount(1);
+    await expect(rules.getByRole('row', { name: /^Sick pay Approved \d{4}-\d{2}-\d{2}, \S/ })).toHaveCount(1);
+    // Every page has a status: Draft, or Approved with the date and who approved it.
+    const statuses = await page.locator('main tbody tr td:nth-child(2)').allInnerTexts();
+    expect(statuses.length).toBeGreaterThan(50);
+    for (const s of statuses) expect(s.trim()).toMatch(/^(Draft|Approved)$/);
     await expect(page.locator('nav[aria-label="Main"]').getByRole('link', { name: 'Review status' })).toHaveCount(1);
     const titles = await page.evaluate(async (url) => {
       const pagefind = await import(/* @vite-ignore */ url);
