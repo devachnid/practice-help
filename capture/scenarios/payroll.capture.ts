@@ -79,6 +79,22 @@ async function owenLeaves(asPersona: AsPersona, day: string): Promise<void> {
   await runSync();
 }
 
+/** Owen's shifts after his last day are cleared, as the payroll page tells a
+ *  manager to do before sending: the rota keeps them, and the report counts
+ *  every shift in the month as Worked. */
+function clearOwenAfter(day: string): void {
+  appShell(
+    'shift-central',
+    [
+      'from datetime import date',
+      'from people.models import Person',
+      'from shifts.models import Entry',
+      'p = Person.objects.get(first_name="Owen", last_name="Pryce")',
+      `print(Entry.objects.filter(person=p, kind=Entry.Kind.SHIFT, day__gt=date.fromisoformat("${day}")).delete()[0])`,
+    ].join('\n'),
+  );
+}
+
 /** A rect round a pop-up with a margin, so a badge just outside it is not cut
  *  off. The page behind is hidden for the picture, so the margin is plain. */
 async function aroundDialog(dialog: Locator, margin = 20) {
@@ -117,12 +133,13 @@ test('run-the-monthly-payroll-report: March 2027, then Mark as sent', async ({ a
   await giveGraceSickPay();
   await addTimeOff(page, { person: 'Grace Tanaka', type: 'Sick leave', first: '2027-03-01', last: '2027-03-02' });
   tomaszOvertime();
-  await owenLeaves(asPersona, '31/03/2027');
+  await owenLeaves(asPersona, '05/03/2027');
+  clearOwenAfter('2027-03-05');
 
   await payroll(page, '2027-03');
   const nursing = block(page, 'Nursing');
   await expect(nursing).toContainText('full pay 15 h');
-  await expect(nursing).toContainText('Leaves 31 Mar');
+  await expect(nursing).toContainText('Leaves 5 Mar');
   await blur(page);
   const r1 = await spanRect(page, topbar(page), page.locator('main p.field-help').first(), 10);
   await highlight(page, page.locator('form.filters label', { hasText: 'Month' }), '2', { offset: 10 });
